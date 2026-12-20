@@ -10,11 +10,12 @@ from ..config import Settings
 from ..copywriter import build_short_script, format_eur
 from ..models import Deal
 
-GRAPH_API = "https://graph.facebook.com/v21.0"
+GRAPH_FB_API = "https://graph.facebook.com/v21.0"
+GRAPH_IG_API = "https://graph.instagram.com/v21.0"
 
 
-def _graph_request(path: str, params: dict[str, str], method: str = "POST") -> dict:
-    url = f"{GRAPH_API}/{path.lstrip('/')}"
+def _graph_request(path: str, params: dict[str, str], method: str = "POST", base_url: str = GRAPH_FB_API) -> dict:
+    url = f"{base_url}/{path.lstrip('/')}"
     if method == "GET":
         qs = urllib.parse.urlencode(params)
         req = urllib.request.Request(f"{url}?{qs}", method="GET")
@@ -83,25 +84,32 @@ def publish_to_instagram_reel(
     settings: Settings,
     dry_run: bool = False,
 ) -> str | None:
-    """Publica el vídeo-spot MP4 como Instagram Reel vía Meta Graph API oficial."""
+    """Publica el vídeo-spot MP4 como Instagram Reel vía API oficial (Instagram Login o Graph FB)."""
     if dry_run or not settings.has_instagram or not public_video_url:
         status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
         print(f"[Instagram Reels:{status}] {deal.title[:55]}...")
         return None
 
+    # Preferir Instagram API con Instagram Login (graph.instagram.com) si existe IG_ACCESS_TOKEN
+    use_ig_login = bool(settings.ig_access_token)
+    token = settings.ig_access_token if use_ig_login else settings.meta_access_token
+    base_url = GRAPH_IG_API if use_ig_login else GRAPH_FB_API
+    ig_target = settings.ig_user_id or "me"
+
     caption = _build_social_caption(deal, settings)
     try:
         # 1. Crear contenedor de Reel
         container = _graph_request(
-            f"{settings.ig_user_id}/media",
+            f"{ig_target}/media",
             {
                 "media_type": "REELS",
                 "video_url": public_video_url,
                 "caption": caption,
                 "share_to_feed": "true",
-                "access_token": settings.meta_access_token,
+                "access_token": token,
             },
             method="POST",
+            base_url=base_url,
         )
         creation_id = container.get("id")
         if not creation_id:
@@ -113,8 +121,9 @@ def publish_to_instagram_reel(
             time.sleep(5)
             status_res = _graph_request(
                 creation_id,
-                {"fields": "status_code", "access_token": settings.meta_access_token},
+                {"fields": "status_code", "access_token": token},
                 method="GET",
+                base_url=base_url,
             )
             code = status_res.get("status_code", "")
             if code == "FINISHED":
@@ -125,12 +134,13 @@ def publish_to_instagram_reel(
 
         # 3. Publicar Reel en el feed y pestaña Reels
         pub = _graph_request(
-            f"{settings.ig_user_id}/media_publish",
+            f"{ig_target}/media_publish",
             {
                 "creation_id": creation_id,
-                "access_token": settings.meta_access_token,
+                "access_token": token,
             },
             method="POST",
+            base_url=base_url,
         )
         media_id = pub.get("id")
         print(f"[OK Instagram Reel] Publicado (media_id={media_id})")

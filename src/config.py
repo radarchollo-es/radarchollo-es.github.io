@@ -50,6 +50,7 @@ class Settings:
     youtube_refresh_token: str
     meta_access_token: str
     fb_page_id: str
+    ig_access_token: str
     ig_user_id: str
     tiktok_access_token: str
     tiktok_direct_publish: bool
@@ -90,7 +91,7 @@ class Settings:
 
     @property
     def has_instagram(self) -> bool:
-        return bool(self.meta_access_token and self.ig_user_id)
+        return bool(self.ig_access_token or (self.meta_access_token and self.ig_user_id))
 
     @property
     def has_tiktok(self) -> bool:
@@ -125,6 +126,7 @@ def load_settings() -> Settings:
         youtube_refresh_token=os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip(),
         meta_access_token=os.getenv("META_ACCESS_TOKEN", "").strip(),
         fb_page_id=os.getenv("FB_PAGE_ID", "").strip(),
+        ig_access_token=os.getenv("IG_ACCESS_TOKEN", "").strip(),
         ig_user_id=os.getenv("IG_USER_ID", "").strip(),
         tiktok_access_token=os.getenv("TIKTOK_ACCESS_TOKEN", "").strip(),
         tiktok_direct_publish=os.getenv("TIKTOK_DIRECT_PUBLISH", "").strip().lower() in ("1", "true", "yes"),
