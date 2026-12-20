@@ -6,6 +6,11 @@ import re
 from .config import Settings
 from .models import Deal
 
+LEADING_CLICKBAIT_RE = re.compile(
+    r"^\s*(?:¡?\s*(?:ofert[oó]n|preciazo|chollazo|chollo|descuento|rebaja|bajada|m[ií]nimo(?:\s+hist[oó]rico)?)(?:\s+(?:en\s+)?amazon)?\s*[!¡:\-–—]+)+\s*",
+    re.IGNORECASE,
+)
+
 NOISE_PATTERNS = [
     re.compile(r"\([^)]*\)"),
     re.compile(r"\[[^\]]*\]"),
@@ -37,7 +42,7 @@ def speak_eur(amount: float | None) -> str:
 
 def humanize_product_title(title: str, max_chars: int = 44) -> str:
     """Limpia títulos largos de Amazon para que suenen naturales en un anuncio corto."""
-    cleaned = title.strip()
+    cleaned = LEADING_CLICKBAIT_RE.sub("", title.strip())
     for pat in NOISE_PATTERNS:
         cleaned = pat.sub(" ", cleaned)
 
@@ -185,9 +190,10 @@ def build_short_script(deal: Deal, settings: Settings) -> dict[str, str]:
     else:
         body_voice = f"{short_name}, ahora por solo {price_now_spoken}."
 
+    tg_spoken = "RadarChollo guion bajo es"
     cta_voice = (
         f"Guárdalo antes de que suba, menciona a quien lo necesite, compártelo y síguenos para más chollos. "
-        f"Tienes el enlace en la descripción y en Telegram {settings.brand_name}."
+        f"Tienes el enlace en la descripción y en Telegram arroba {tg_spoken}."
     )
     voiceover = f"{hook_voice} {body_voice} {cta_voice}"
 
