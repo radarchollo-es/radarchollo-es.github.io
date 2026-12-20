@@ -40,9 +40,9 @@ def main() -> int:
             }
         )
     )
-    print("\nAbre esta URL en tu navegador y elige el canal de marca 'RadarChollo':\n")
-    print(auth_url)
-    print("\nEsperando confirmación en http://localhost:8765/callback ...")
+    print("\nAbre esta URL en tu navegador y elige el canal de marca 'RadarChollo':\n", flush=True)
+    print(auth_url, flush=True)
+    print("\nEsperando confirmación en http://localhost:8765/callback ...", flush=True)
 
     auth_code: dict[str, str] = {}
 
@@ -91,8 +91,22 @@ def main() -> int:
         print("Respuesta sin refresh_token:", tokens)
         return 1
 
-    print("\n✅ YOUTUBE_REFRESH_TOKEN obtenido correctamente:")
-    print(refresh_token)
+    env_path = ROOT / ".env"
+    if env_path.exists():
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+        updated = []
+        replaced = False
+        for line in lines:
+            if line.startswith("YOUTUBE_REFRESH_TOKEN="):
+                updated.append(f"YOUTUBE_REFRESH_TOKEN={refresh_token}")
+                replaced = True
+            else:
+                updated.append(line)
+        if not replaced:
+            updated.append(f"YOUTUBE_REFRESH_TOKEN={refresh_token}")
+        env_path.write_text("\n".join(updated) + "\n", encoding="utf-8")
+
+    print("\n✅ YOUTUBE_REFRESH_TOKEN obtenido y guardado en .env correctamente.")
     return 0
 
 
