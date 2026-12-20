@@ -12,10 +12,28 @@ from ..affiliate import USER_AGENT, extract_asin
 from ..models import Deal
 
 PRICE_RE = re.compile(r"(\d{1,4}(?:\.\d{3})*(?:[.,]\d{1,2})?)\s*€")
-DISCOUNT_RE = re.compile(r"-\s*(\d{1,2})\s*%")
+DISCOUNT_PATTERNS = [
+    re.compile(r"-\s*(\d{2})\s*%"),
+    re.compile(r"(\d{2})\s*%\s*(?:de\s+)?(?:descuento|dto\.?|rebaja|menos|off)", re.IGNORECASE),
+    re.compile(r"(?:ahorra|descuento|rebaja|baja)\s+(?:un\s+|del\s+)?(\d{2})\s*%", re.IGNORECASE),
+]
+AMAZON_LINK_RE = re.compile(
+    r"https?://(?:www\.)?(?:amazon\.es|amzn\.to|amzn\.eu)/[^\s\"'<>]+",
+    re.IGNORECASE,
+)
 TEMP_PREFIX_RE = re.compile(r"^\s*(-?\d+)\s*°\s*[-–—:]\s*")
 IMG_SRC_RE = re.compile(r'<img[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
+CHOLLOMETRO_THUMB_RE = re.compile(r"/re/\d+x\d+/qt/\d+/")
 TAG_RE = re.compile(r"<[^>]+>")
+
+
+def upgrade_image_url(url: str) -> str:
+    """Convierte miniaturas 150x150 de Chollometro a imágenes HD 1024x1024."""
+    if not url:
+        return ""
+    if "static.chollometro.com" in url:
+        return CHOLLOMETRO_THUMB_RE.sub("/re/1024x1024/qt/90/", url)
+    return url
 CAMEL_TITLE_RE = re.compile(
     r"^(.*?)\s+down\s+([\d.,]+%)\s+to\s+€?([\d.,]+)\s+from\s+€?([\d.,]+)",
     re.IGNORECASE,
@@ -60,11 +78,11 @@ def _extract_image(item: ET.Element, raw_description: str) -> str:
         if local in ("content", "thumbnail", "enclosure"):
             url = child.attrib.get("url", "").strip()
             if url.startswith(("http://", "https://")):
-                return url
+                return upgrade_image_url(url)
     # 2. <img src="..."> dentro de la descripción HTML
     match = IMG_SRC_RE.search(raw_description or "")
     if match:
-        return html.unescape(match.group(1).strip())
+        return upgrade_image_url(html.unescape(match.group(1).strip()))
     return ""
 
 
@@ -92,11 +110,18 @@ def _make_deal_id(source_name: str, guid: str, link: str, title: str) -> str:
     return f"{source_name}_{digest}"
 
 
+def _find_content_encoded(item: ET.Element) -> str:
+    for child in item:
+        if child.tag.split("}")[-1].lower() == "encoded" and child.text:
+            return child.text
+    return ""
+
+
 def parse_rss_xml(
     xml_bytes: bytes,
     feed_cfg: dict[str, Any],
 ) -> list[Deal]:
-    """Parsea un XML RSS de Chollometro, CamelCamelCamel ES o genérico."""
+    """Parsea un XML RSS de Chollometro, blogs españoles (Ofertitas, Blogdechollos...) o genérico."""
     deals: list[Deal] = []
     source_name = str(feed_cfg.get("name", "rss"))
     feed_type = str(feed_cfg.get("type", "generic")).lower()
@@ -109,8 +134,11 @@ def parse_rss_xml(
         link = _find_text(item, ("link",))
         guid = _find_text(item, ("guid",))
         raw_desc = _find_text(item, ("description",))
+        raw_content = _find_content_encoded(item)
+        full_raw_html = f"{raw_desc}\n{raw_content}"
         clean_desc = strip_html(raw_desc)
-        image_url = _extract_image(item, raw_desc)
+        full_clean_text = strip_html(full_raw_html)
+        image_url = _extract_image(item, full_raw_html)
 
         if not raw_title or not link:
             continue
@@ -126,8 +154,20 @@ def parse_rss_xml(
             except ValueError:
                 community_temp = None
             title = TEMP_PREFIX_RE.sub("", title).strip()
+
         discount_pct: int | None = None
-        asin = extract_asin(target_url) or extract_asin(raw_desc)
+        asin = extract_asin(target_url) or extract_asin(full_raw_html)
+        if not asin:
+            amz_match = AMAZON_LINK_RE.search(full_raw_html)
+            if amz_match:
+                candidate_amz = html.unescape(amz_match.group(0))
+                asin = extract_asin(candidate_amz)
+                if asin:
+                    target_url = f"https://www.amazon.es/dp/{asin}"
+                elif "amzn." in candidate_amz or "amazon.es" in candidate_amz:
+                    target_url = candidate_amz
+        elif "amazon.es" not in target_url and feed_type == "blog":
+            target_url = f"https://www.amazon.es/dp/{asin}"
 
         # Caso especial: CamelCamelCamel España
         if feed_type == "camel" or "camelcamelcamel.com" in link:
@@ -137,32 +177,38 @@ def parse_rss_xml(
                 title = camel_match.group(1).strip()
                 price = parse_eur(camel_match.group(3)) or price
                 old_price = parse_eur(camel_match.group(4)) or old_price
-            # Camel incluye el ASIN en la URL /product/B0XXXXXXXX
             if not asin:
                 asin = extract_asin(link)
             if asin:
                 target_url = f"https://www.amazon.es/dp/{asin}"
 
-        # Extracción de precios desde el título / descripción si faltan
+        # Extracción de precios desde título + texto completo
+        search_text = f"{raw_title} {full_clean_text[:900]}"
         if price is None or old_price is None:
             found_prices = [
-                p for p in (parse_eur(m.group(1)) for m in PRICE_RE.finditer(f"{raw_title} {clean_desc}"))
+                p for p in (parse_eur(m.group(1)) for m in PRICE_RE.finditer(search_text))
                 if p is not None
             ]
             if found_prices:
                 if price is None:
                     price = found_prices[0]
                 if old_price is None and len(found_prices) >= 2:
-                    higher = [p for p in found_prices[1:] if p > price]
+                    higher = [p for p in found_prices if p > price and p <= price * 6]
                     if higher:
                         old_price = max(higher)
 
-        # Descuento explícito en texto (ej. "-42%")
-        disc_match = DISCOUNT_RE.search(f"{raw_title} {clean_desc}")
-        if disc_match:
-            val = int(disc_match.group(1))
-            if 1 <= val <= 95:
-                discount_pct = val
+        # Descuento explícito en texto (ej. "-62%", "60% de descuento", "ahorra un 65%")
+        for dpat in DISCOUNT_PATTERNS:
+            disc_match = dpat.search(search_text)
+            if disc_match:
+                val = int(disc_match.group(1))
+                if 10 <= val <= 90:
+                    discount_pct = val
+                    break
+
+        # Si tenemos precio + % explícito pero falta old_price, calcular PVP aproximado
+        if price is not None and old_price is None and discount_pct is not None and 15 <= discount_pct <= 85:
+            old_price = round(price / (1.0 - discount_pct / 100.0), 2)
 
         # Si el título trae "en Amazon"
         if not merchant:

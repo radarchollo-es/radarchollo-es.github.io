@@ -77,8 +77,8 @@ class DealStorage:
     def get_published_deals(self) -> list[Deal]:
         return [Deal.from_dict(d) for d in self.data.get("published_deals", [])]
 
-    def pick_best_deal_for_short(self) -> Deal | None:
-        """Elige el mejor chollo reciente que aún no tenga YouTube Short generado."""
+    def pick_best_deal_for_short(self, preferred_min_discount: int = 60) -> Deal | None:
+        """Elige el mejor chollo reciente para Short priorizando descuentos >= 60% con foto y precio real."""
         candidates = [
             Deal.from_dict(d)
             for d in self.data.get("published_deals", [])
@@ -87,7 +87,16 @@ class DealStorage:
         if not candidates:
             return None
         candidates.sort(
-            key=lambda d: (d.is_monetized, d.score, d.discount_pct or 0), reverse=True
+            key=lambda d: (
+                (d.discount_pct or 0) >= preferred_min_discount,
+                (d.discount_pct or 0) >= 45,
+                d.old_price is not None and d.price is not None,
+                bool(d.image_url),
+                d.is_monetized,
+                d.discount_pct or 0,
+                d.score,
+            ),
+            reverse=True,
         )
         return candidates[0]
 

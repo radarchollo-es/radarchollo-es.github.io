@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0a0a0c;
+    color: #ffffff;
+    font-family: 'Montserrat', 'Avenir Next', 'Helvetica Neue', 'Liberation Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 24%, #2d160c 0%, #121114 48%, #070709 100%);
+  }
+
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    z-index: 1;
+  }
+
+  /* Tipografía editorial gigante moviéndose al fondo */
+  .kinetic-bg-text {
+    position: absolute;
+    left: -120px;
+    right: -120px;
+    top: 380px;
+    z-index: 2;
+    font-size: 270px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.88;
+    letter-spacing: -10px;
+    color: rgba(255, 255, 255, 0.032);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .kinetic-bg-text .orange-ghost {
+    color: rgba(234, 114, 61, 0.055);
+  }
+
+  /* Barra de progreso superior */
+  .progress-track {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    z-index: 50;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ea5819 0%, #ff9357 100%);
+    box-shadow: 0 0 22px rgba(234, 114, 61, 0.95);
+  }
+
+  /* HUD Superior Minimalista */
+  .hud-top {
+    position: absolute;
+    top: 52px;
+    left: 58px;
+    right: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+  }
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(14, 14, 18, 0.65);
+    border: 1.5px solid rgba(234, 114, 61, 0.45);
+    padding: 10px 24px 10px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(14px);
+  }
+  .hud-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ea723d;
+  }
+  .hud-brand-text {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .hud-brand-text span { color: #ea723d; }
+
+  .hud-live {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(234, 88, 25, 0.22);
+    border: 1.5px solid rgba(234, 114, 61, 0.7);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #ffe3d5;
+  }
+  .live-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ff5722;
+    box-shadow: 0 0 14px #ff5722;
+  }
+
+  /* Escenas */
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 165px 68px 420px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== ESCENARIO 3D FLOTANTE (SIN CAJA BLANCA FEA) ==================== */
+  .studio-pedestal {
+    position: relative;
+    width: 780px;
+    height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .studio-halo {
+    position: absolute;
+    width: 580px;
+    height: 580px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 114, 61, 0.34) 0%, rgba(234, 88, 25, 0.10) 48%, transparent 72%);
+    filter: blur(18px);
+    z-index: 1;
+  }
+  .studio-ring-floor {
+    position: absolute;
+    bottom: 24px;
+    width: 560px;
+    height: 92px;
+    border-radius: 50%;
+    border: 3px solid rgba(234, 114, 61, 0.42);
+    background: radial-gradient(ellipse at center, rgba(234, 114, 61, 0.24) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: 2;
+  }
+  .studio-shadow {
+    position: absolute;
+    bottom: 44px;
+    width: 340px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.72);
+    filter: blur(16px);
+    z-index: 3;
+  }
+  .floating-product {
+    position: relative;
+    z-index: 5;
+    max-width: 620px;
+    max-height: 510px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 28px rgba(234, 114, 61, 0.22));
+  }
+  /* Si la foto NO tiene fondo blanco (escena lifestyle), marco editorial elegante */
+  .editorial-photo {
+    position: relative;
+    z-index: 5;
+    max-width: 660px;
+    max-height: 500px;
+    border-radius: 36px;
+    object-fit: cover;
+    border: 3px solid rgba(234, 114, 61, 0.7);
+    box-shadow: 0 32px 75px rgba(0,0,0,0.8), 0 0 60px rgba(234, 114, 61, 0.28);
+  }
+
+  /* ==================== ESCENA 1: GANCHO DE IMPACTO ==================== */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(90deg, #ea5819, #ff7e3d);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    padding: 16px 38px;
+    border-radius: 999px;
+    box-shadow: 0 14px 44px rgba(234, 88, 25, 0.6);
+    text-transform: uppercase;
+  }
+  .giant-pct {
+    margin-top: 18px;
+    font-size: 240px;
+    line-height: 0.92;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -9px;
+    background: linear-gradient(180deg, #ffffff 18%, #ff9d66 72%, #ea5819 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 22px 36px rgba(234, 88, 25, 0.55));
+  }
+  .hook-sub {
+    margin-top: 6px;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 8px 28px rgba(0,0,0,0.85);
+  }
+  .s1-stage-wrap {
+    margin-top: 14px;
+  }
+
+  /* ==================== ESCENA 2: HERO FLOTANTE + PRECIO IMPACTO ==================== */
+  .s2-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    padding: 11px 28px;
+    border-radius: 999px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #f4f4f5;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+  .s2-meta .dot { color: #ea723d; }
+
+  .s2-pedestal {
+    height: 550px;
+    margin-top: 8px;
+  }
+  .orbit-badge {
+    position: absolute;
+    top: 28px;
+    right: 54px;
+    z-index: 12;
+    background: linear-gradient(135deg, #ea5819, #ff8142);
+    color: #ffffff;
+    font-size: 46px;
+    font-weight: 900;
+    font-style: italic;
+    padding: 14px 30px;
+    border-radius: 24px;
+    box-shadow: 0 16px 38px rgba(234, 88, 25, 0.6);
+    transform: rotate(6deg);
+  }
+
+  .s2-title {
+    margin-top: 10px;
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 900;
+    text-align: center;
+    max-width: 900px;
+    color: #ffffff;
+    text-shadow: 0 8px 28px rgba(0,0,0,0.8);
+  }
+
+  /* Bloque de precio flotante minimalista (sin caja pesada) */
+  .price-hero {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .old-price-box {
+    position: relative;
+    display: inline-block;
+    font-size: 54px;
+    font-weight: 800;
+    color: #a1a1aa;
+    padding: 0 18px;
+  }
+  .strike-bar {
+    position: absolute;
+    left: 0;
+    top: 52%;
+    height: 9px;
+    width: 0%;
+    background: #ff4526;
+    border-radius: 9px;
+    transform: translateY(-50%) rotate(-5deg);
+    box-shadow: 0 0 22px rgba(255, 69, 38, 0.95);
+  }
+  .new-price {
+    margin-top: 4px;
+    font-size: 162px;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -6px;
+    background: linear-gradient(180deg, #ffffff 10%, #ff9357 65%, #ea5819 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 16px 36px rgba(234, 114, 61, 0.6));
+  }
+  .savings-pill {
+    margin-top: 16px;
+    background: #ffffff;
+    color: #111114;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 13px 38px;
+    border-radius: 999px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.6), 0 0 28px rgba(234, 114, 61, 0.35);
+    text-transform: uppercase;
+  }
+
+  /* ==================== ESCENA 3: VIRAL ENGAGEMENT + CTA ==================== */
+  .s3-logo-wrap {
+    position: relative;
+    margin-top: 26px;
+    width: 210px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .s3-logo-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 4px dashed rgba(234, 114, 61, 0.8);
+  }
+  .s3-logo {
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ea723d;
+    box-shadow: 0 0 75px rgba(234, 114, 61, 0.7);
+  }
+  .s3-headline {
+    margin-top: 38px;
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-align: center;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .s3-headline span { color: #ea723d; }
+
+  /* Fila Viral: GUARDA · MENCIONA · COMPARTE */
+  .engage-row {
+    margin-top: 36px;
+    width: 880px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .engage-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(234, 114, 61, 0.65);
+    border-radius: 28px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  }
+  .engage-pill span {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+  .engage-pill small {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffb18a;
+  }
+
+  .cta-stack {
+    margin-top: 34px;
+    width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 28px 34px;
+    border-radius: 28px;
+    font-size: 33px;
+    font-weight: 900;
+  }
+  .cta-primary {
+    background: linear-gradient(90deg, #ea5819 0%, #ff8243 100%);
+    color: #ffffff;
+    box-shadow: 0 20px 55px rgba(234, 88, 25, 0.6);
+  }
+  .cta-telegram {
+    background: #ffffff;
+    color: #141416;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+  }
+  .cta-telegram span { color: #ea5819; }
+  .follow-ribbon {
+    margin-top: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffd3bd;
+    text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(234, 114, 61, 0.55);
+  }
+  .glint {
+    position: absolute;
+    top: -30%;
+    left: -60%;
+    width: 45%;
+    height: 170%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.65) 50%, transparent 100%);
+    transform: skewX(-22deg);
+    pointer-events: none;
+  }
+
+  /* ==================== SUBTÍTULOS DINÁMICOS TIKTOK/SHORTS ==================== */
+  .captions-zone {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    bottom: 245px;
+    min-height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 45;
+    text-align: center;
+  }
+  .caption-line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px 34px;
+    background: rgba(8, 8, 12, 0.72);
+    border: 2px solid rgba(255,255,255,0.13);
+    border-radius: 26px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+  }
+  .cap-word {
+    font-size: 52px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+    text-shadow:
+      -3px -3px 0 #070709,
+       3px -3px 0 #070709,
+      -3px  3px 0 #070709,
+       3px  3px 0 #070709,
+       0px  6px 16px rgba(0,0,0,0.92);
+    display: inline-block;
+  }
+  .cap-word.active {
+    color: #ff7c3e;
+    transform: scale(1.09);
+    padding: 0 4px;
+    text-shadow:
+      -3px -3px 0 #070709,
+       3px -3px 0 #070709,
+      -3px  3px 0 #070709,
+       3px  3px 0 #070709,
+       0px  0px 26px rgba(234, 114, 61, 0.9);
+  }
+
+  /* Viñeta cinematográfica */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 32;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.68) 100%);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+
+  <div class="kinetic-bg-text" id="bg-text">
+    <div id="bg-row1">-62% · AMAZON · -62%</div>
+    <div class="orange-ghost" id="bg-row2">RADARCHOLLO · HOY</div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- HUD superior -->
+  <div class="hud-top">
+    <div class="hud-brand">
+      <img class="hud-logo" id="hud-logo" alt="RadarChollo" />
+      <div class="hud-brand-text">RADAR<span>CHOLLO</span></div>
+    </div>
+    <div class="hud-live">
+      <div class="live-dot" id="live-dot"></div>
+      <span id="hud-tag">OFERTA HOY</span>
+    </div>
+  </div>
+
+  <!-- ESCENA 1: GANCHO DE RETENCIÓN -->
+  <section class="scene" id="scene1">
+    <div class="eyebrow" id="s1-eyebrow">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      <span id="s1-eyebrow-text">¿ERROR DE PRECIO?</span>
+    </div>
+    <div class="giant-pct" id="s1-pct">-62%</div>
+    <div class="hook-sub" id="s1-sub">SE DESPLOMA HOY</div>
+
+    <div class="studio-pedestal s1-stage-wrap" id="s1-pedestal">
+      <div class="studio-halo"></div>
+      <div class="studio-ring-floor"></div>
+      <div class="studio-shadow" id="s1-shadow"></div>
+      <div id="s1-media"></div>
+    </div>
+  </section>
+
+  <!-- ESCENA 2: PRODUCTO 3D FLOTANTE + PRECIO IMPACTO -->
+  <section class="scene" id="scene2">
+    <div class="s2-meta" id="s2-meta">
+      <span id="s2-merchant">AMAZON</span>
+      <span class="dot">•</span>
+      <span id="s2-cat">HOGAR Y COCINA</span>
+    </div>
+
+    <div class="studio-pedestal s2-pedestal" id="s2-pedestal">
+      <div class="orbit-badge" id="s2-badge">-62%</div>
+      <div class="studio-halo"></div>
+      <div class="studio-ring-floor"></div>
+      <div class="studio-shadow" id="s2-shadow"></div>
+      <div id="s2-media"></div>
+    </div>
+
+    <h1 class="s2-title" id="s2-title">COSORI Freidora de Aire 5.5L</h1>
+
+    <div class="price-hero" id="s2-price-hero">
+      <div class="old-price-box" id="s2-old-wrap">
+        <span id="s2-old-price">Antes 139,99€</span>
+        <div class="strike-bar" id="s2-strike"></div>
+      </div>
+      <div class="new-price" id="s2-new-price">52,99€</div>
+      <div class="savings-pill" id="s2-savings">AHORRAS 87€</div>
+    </div>
+  </section>
+
+  <!-- ESCENA 3: MENCIONA · COMPARTE · GUARDA + ENLACE -->
+  <section class="scene" id="scene3">
+    <div class="s3-logo-wrap" id="s3-logo-wrap">
+      <div class="s3-logo-ring" id="s3-ring"></div>
+      <img class="s3-logo" id="s3-logo" alt="RadarChollo" />
+    </div>
+    <div class="s3-headline" id="s3-headline">ANTES DE QUE <span>SUBA</span></div>
+
+    <div class="engage-row">
+      <div class="engage-pill" id="eng-1">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ea723d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>GUARDA</span>
+        <small>este chollo</small>
+      </div>
+      <div class="engage-pill" id="eng-2">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ea723d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+        <span>MENCIONA</span>
+        <small>a quien lo busca</small>
+      </div>
+      <div class="engage-pill" id="eng-3">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ea723d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>COMPARTE</span>
+        <small>antes que vuele</small>
+      </div>
+    </div>
+
+    <div class="cta-stack">
+      <div class="cta-card cta-primary" id="cta-1">
+        <div class="glint" id="cta-glint"></div>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>ENLACE DIRECTO EN LA DESCRIPCIÓN</span>
+      </div>
+      <div class="cta-card cta-telegram" id="cta-2">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="#ea5819"><path d="M21.9 3.6c.3-1.2-.8-2.1-1.9-1.6L2.4 9.1c-1.2.5-1.1 2.2.1 2.6l4.6 1.5 1.8 5.6c.4 1.1 1.8 1.4 2.6.6l2.6-2.5 4.8 3.5c1 .7 2.4.2 2.6-1L21.9 3.6zM9.2 13.6l9-5.7-7.1 6.8-.3 3-1.6-4.1z"/></svg>
+        <div>TELEGRAM: <span id="cta-tg">@RadarChollo_es</span></div>
+      </div>
+    </div>
+
+    <div class="follow-ribbon" id="cta-follow">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ea723d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>SÍGUENOS PARA MÁS CHOLLOS</span>
+    </div>
+  </section>
+
+  <!-- SUBTÍTULOS DINÁMICOS -->
+  <div class="captions-zone" id="captions-zone"></div>
+</div>
+
+<script>
+window.SPOT_DATA = __SPOT_DATA_JSON__;
+
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function easeOutCubic(x) { x = clamp01(x); return 1 - Math.pow(1 - x, 3); }
+function easeOutExpo(x) { x = clamp01(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+function easeOutBack(x) {
+  x = clamp01(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+const particles = Array.from({ length: 48 }, (_, i) => {
+  const seed = (i * 9301 + 49297) % 233280;
+  const r1 = seed / 233280;
+  const r2 = ((seed * 37) % 233280) / 233280;
+  const r3 = ((seed * 73) % 233280) / 233280;
+  return {
+    x: r1 * 1080,
+    y: r2 * 1920,
+    size: 1.8 + r3 * 5.2,
+    speed: 24 + r2 * 60,
+    alpha: 0.14 + r3 * 0.42,
+    orange: i % 3 !== 0,
+  };
+});
+
+(function initDOM() {
+  const d = window.SPOT_DATA;
+  if (d.logo_uri) {
+    document.getElementById('hud-logo').src = d.logo_uri;
+    document.getElementById('s3-logo').src = d.logo_uri;
+  } else {
+    document.getElementById('hud-logo').style.display = 'none';
+    document.getElementById('s3-logo').style.display = 'none';
+  }
+
+  document.getElementById('s1-eyebrow-text').textContent = d.hook_eyebrow || 'ALERTA DE CHOLLO';
+  document.getElementById('s1-pct').textContent = d.discount_badge;
+  document.getElementById('s1-sub').textContent = d.hook_headline;
+  document.getElementById('bg-row1').textContent = `${d.discount_badge} · ${d.merchant.toUpperCase()} · ${d.discount_badge}`;
+  document.getElementById('bg-row2').textContent = `${d.brand_name.toUpperCase()} · CHOLLO HOY`;
+
+  document.getElementById('s2-merchant').textContent = d.merchant.toUpperCase();
+  document.getElementById('s2-cat').textContent = d.category_label.toUpperCase();
+  document.getElementById('s2-badge').textContent = d.discount_badge;
+  document.getElementById('s2-title').textContent = d.short_name;
+  document.getElementById('s2-new-price').textContent = d.price_now;
+
+  if (d.price_old) {
+    document.getElementById('s2-old-price').textContent = 'Antes ' + d.price_old;
+  } else {
+    document.getElementById('s2-old-wrap').style.display = 'none';
+  }
+  if (d.savings_text) {
+    document.getElementById('s2-savings').textContent = d.savings_text;
+  } else {
+    document.getElementById('s2-savings').style.display = 'none';
+  }
+
+  document.getElementById('cta-tg').textContent = d.telegram_handle;
+
+  const imgClass = d.is_cutout ? 'floating-product' : 'editorial-photo';
+  const mediaHtml = d.product_uri
+    ? `<img class="${imgClass}" src="${d.product_uri}" alt="Producto" />`
+    : `<div style="font-size:64px;font-weight:900;color:#ea723d;">${d.merchant.toUpperCase()}</div>`;
+  document.getElementById('s1-media').innerHTML = mediaHtml;
+  document.getElementById('s2-media').innerHTML = mediaHtml;
+})();
+
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function drawBackdrop(t, d) {
+  ctx.clearRect(0, 0, 1080, 1920);
+
+  // Cono de foco de estudio cinematográfico cayendo desde arriba
+  ctx.save();
+  const coneGrad = ctx.createLinearGradient(540, 0, 540, 1400);
+  coneGrad.addColorStop(0, 'rgba(234, 114, 61, 0.22)');
+  coneGrad.addColorStop(0.55, 'rgba(234, 114, 61, 0.06)');
+  coneGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = coneGrad;
+  ctx.beginPath();
+  ctx.moveTo(280, 0);
+  ctx.lineTo(800, 0);
+  ctx.lineTo(1080, 1450);
+  ctx.lineTo(0, 1450);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Radar arquitectónico sutil
+  const cx = 540, cy = 780;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+  ctx.lineWidth = 2;
+  [220, 400, 590, 790].forEach(r => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Haz de barrido del radar
+  const angle = t * 1.05 - Math.PI * 0.5;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  for (let i = 0; i < 16; i++) {
+    const a0 = -i * 0.045;
+    const a1 = a0 - 0.048;
+    const alpha = (1 - i / 16) * 0.13;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 780, a1, a0);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(234, 114, 61, ${alpha})`;
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Ondas expansivas en golpes de sonido
+  [0.18, d.price_slam_sec, d.scene3_sec].forEach(ts => {
+    const dt = t - ts;
+    if (dt >= 0 && dt < 0.75) {
+      const p = easeOutExpo(dt / 0.75);
+      const radius = 90 + p * 780;
+      const alpha = (1 - dt / 0.75) * 0.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(234, 114, 61, ${alpha})`;
+      ctx.lineWidth = 11 * (1 - p) + 2;
+      ctx.stroke();
+    }
+  });
+
+  // Partículas cálidas flotando
+  particles.forEach(p => {
+    const py = ((p.y - t * p.speed) % 1920 + 1920) % 1920;
+    const px = p.x + Math.sin(t * 1.5 + p.y * 0.01) * 20;
+    ctx.beginPath();
+    ctx.arc(px, py, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.orange
+      ? `rgba(234, 114, 61, ${p.alpha})`
+      : `rgba(255, 255, 255, ${p.alpha * 0.6})`;
+    ctx.fill();
+  });
+}
+
+function renderCaptions(t, d) {
+  const zone = document.getElementById('captions-zone');
+  const chunks = d.caption_chunks || [];
+  let activeChunk = null;
+  for (let i = 0; i < chunks.length; i++) {
+    const c = chunks[i];
+    if (t >= c.start - 0.05 && t <= c.end + 0.28) {
+      activeChunk = c;
+      break;
+    }
+  }
+  if (!activeChunk) {
+    zone.innerHTML = '';
+    return;
+  }
+  const pop = easeOutBack((t - activeChunk.start) / 0.16);
+  const scale = 0.88 + 0.12 * pop;
+  const wordsHtml = activeChunk.words.map(w => {
+    const isNow = t >= w.start - 0.03 && t <= w.end + 0.07;
+    return `<span class="cap-word${isNow ? ' active' : ''}">${w.text}</span>`;
+  }).join('');
+  zone.innerHTML = `<div class="caption-line" style="transform:scale(${scale.toFixed(3)})">${wordsHtml}</div>`;
+}
+
+window.renderAt = function(t) {
+  const d = window.SPOT_DATA;
+  const total = d.duration_sec;
+  const t2 = d.scene2_sec;
+  const tSlam = d.price_slam_sec;
+  const t3 = d.scene3_sec;
+
+  drawBackdrop(t, d);
+
+  // Texto editorial de fondo moviéndose en direcciones opuestas
+  document.getElementById('bg-row1').style.transform = `translateX(${(-t * 28).toFixed(1)}px)`;
+  document.getElementById('bg-row2').style.transform = `translateX(${(-180 + t * 24).toFixed(1)}px)`;
+
+  document.getElementById('progress-fill').style.width = `${clamp01(t / total) * 100}%`;
+  const dotAlpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 7.5));
+  document.getElementById('live-dot').style.opacity = dotAlpha.toFixed(2);
+
+  const s1 = document.getElementById('scene1');
+  const s2 = document.getElementById('scene2');
+  const s3 = document.getElementById('scene3');
+
+  // --- ESCENA 1: GANCHO ---
+  if (t < t2 + 0.32) {
+    const outP = t > t2 - 0.12 ? easeOutCubic((t - (t2 - 0.12)) / 0.34) : 0;
+    s1.style.opacity = (1 - outP).toFixed(3);
+    s1.style.transform = `scale(${(1 + outP * 0.12).toFixed(3)})`;
+
+    const pEyebrow = easeOutBack(t / 0.30);
+    document.getElementById('s1-eyebrow').style.transform = `translateY(${((1 - pEyebrow) * -55).toFixed(1)}px) scale(${(0.76 + 0.24 * pEyebrow).toFixed(3)})`;
+
+    const pPct = easeOutBack((t - 0.10) / 0.36);
+    document.getElementById('s1-pct').style.transform = `scale(${(0.28 + 0.72 * pPct).toFixed(3)})`;
+    document.getElementById('s1-pct').style.opacity = clamp01((t - 0.06) / 0.14).toFixed(3);
+
+    const pSub = easeOutCubic((t - 0.22) / 0.28);
+    document.getElementById('s1-sub').style.opacity = pSub.toFixed(3);
+    document.getElementById('s1-sub').style.transform = `translateY(${((1 - pSub) * 26).toFixed(1)}px)`;
+
+    // Producto flotante entrando con misterio -> nitidez
+    const pProd = easeOutExpo((t - 0.18) / 0.55);
+    const floatY = Math.sin(t * 2.8) * 14;
+    const tilt = Math.sin(t * 1.9) * 2.2;
+    const blurPx = Math.max(0, (1 - pProd) * 12);
+    const s1Media = document.getElementById('s1-media');
+    s1Media.style.opacity = pProd.toFixed(3);
+    s1Media.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+    s1Media.style.transform = `translateY(${((1 - pProd) * 90 + floatY).toFixed(1)}px) scale(${(0.84 + 0.18 * pProd).toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+    const shadowScale = 0.92 + (floatY / 14) * 0.08;
+    document.getElementById('s1-shadow').style.transform = `scaleX(${shadowScale.toFixed(3)})`;
+  } else {
+    s1.style.opacity = '0';
+  }
+
+  // --- ESCENA 2: HERO FLOTANTE + PRECIO ---
+  if (t >= t2 - 0.12 && t < t3 + 0.32) {
+    const dt = t - t2;
+    const inP = easeOutExpo((dt + 0.12) / 0.40);
+    const outP = t > t3 - 0.12 ? easeOutCubic((t - (t3 - 0.12)) / 0.34) : 0;
+    s2.style.opacity = Math.min(inP, 1 - outP).toFixed(3);
+
+    // Push-in continuo cinematográfico sobre el producto flotante
+    const pushIn = 1.0 + clamp01(dt / Math.max(2, t3 - t2)) * 0.08;
+    const float2 = Math.sin(t * 2.6) * 13;
+    const tilt2 = Math.sin(t * 1.6) * 2.0;
+    const s2Media = document.getElementById('s2-media');
+    s2Media.style.transform = `translateY(${float2.toFixed(1)}px) scale(${(pushIn * (0.9 + 0.1 * inP)).toFixed(3)}) rotate(${tilt2.toFixed(2)}deg)`;
+    document.getElementById('s2-shadow').style.transform = `scaleX(${(0.92 + (float2 / 13) * 0.08).toFixed(3)})`;
+
+    const badgeP = easeOutBack((dt - 0.15) / 0.36);
+    document.getElementById('s2-badge').style.transform = `rotate(6deg) scale(${(0.4 + 0.6 * badgeP).toFixed(3)})`;
+
+    const pTitle = easeOutCubic((dt - 0.10) / 0.34);
+    document.getElementById('s2-title').style.opacity = pTitle.toFixed(3);
+    document.getElementById('s2-title').style.transform = `translateY(${((1 - pTitle) * 28).toFixed(1)}px)`;
+
+    const strikeP = easeOutExpo((t - (tSlam - 0.25)) / 0.28);
+    document.getElementById('s2-strike').style.width = `${(strikeP * 100).toFixed(1)}%`;
+
+    const slamP = easeOutBack((t - tSlam) / 0.38);
+    const newPriceEl = document.getElementById('s2-new-price');
+    newPriceEl.style.opacity = clamp01((t - (tSlam - 0.04)) / 0.14).toFixed(3);
+    newPriceEl.style.transform = `scale(${(0.32 + 0.68 * slamP).toFixed(3)})`;
+
+    const savP = easeOutBack((t - (tSlam + 0.20)) / 0.35);
+    const savEl = document.getElementById('s2-savings');
+    savEl.style.opacity = clamp01((t - (tSlam + 0.16)) / 0.16).toFixed(3);
+    savEl.style.transform = `scale(${(0.55 + 0.45 * savP).toFixed(3)})`;
+  } else {
+    s2.style.opacity = '0';
+  }
+
+  // --- ESCENA 3: GUARDA · MENCIONA · COMPARTE + ENLACE ---
+  if (t >= t3 - 0.12) {
+    const dt = t - t3;
+    const inP = easeOutExpo((dt + 0.12) / 0.38);
+    s3.style.opacity = inP.toFixed(3);
+
+    const pLogo = easeOutBack(dt / 0.42);
+    document.getElementById('s3-logo-wrap').style.transform = `scale(${(0.45 + 0.55 * pLogo).toFixed(3)})`;
+    document.getElementById('s3-ring').style.transform = `rotate(${(t * 38).toFixed(1)}deg)`;
+
+    const pHead = easeOutCubic((dt - 0.08) / 0.32);
+    document.getElementById('s3-headline').style.opacity = pHead.toFixed(3);
+    document.getElementById('s3-headline').style.transform = `translateY(${((1 - pHead) * 28).toFixed(1)}px)`;
+
+    // 3 tarjetas de engagement entrando en cascada (Guarda, Menciona, Comparte)
+    ['eng-1', 'eng-2', 'eng-3'].forEach((id, idx) => {
+      const p = easeOutBack((dt - (0.16 + idx * 0.24)) / 0.38);
+      const el = document.getElementById(id);
+      el.style.opacity = clamp01((dt - (0.14 + idx * 0.24)) / 0.16).toFixed(3);
+      el.style.transform = `translateY(${((1 - p) * 44).toFixed(1)}px) scale(${(0.75 + 0.25 * p).toFixed(3)})`;
+    });
+
+    ['cta-1', 'cta-2', 'cta-follow'].forEach((id, idx) => {
+      const p = easeOutExpo((dt - (0.52 + idx * 0.16)) / 0.42);
+      const el = document.getElementById(id);
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateY(${((1 - p) * 58).toFixed(1)}px)`;
+    });
+
+    const gCta = clamp01((dt - 1.0) / 0.95);
+    document.getElementById('cta-glint').style.left = `${-65 + gCta * 230}%`;
+  } else {
+    s3.style.opacity = '0';
+  }
+
+  renderCaptions(t, d);
+};
+</script>
+</body>
+</html>

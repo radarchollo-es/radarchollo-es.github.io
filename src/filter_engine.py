@@ -56,14 +56,16 @@ def classify_and_score(
     score += int(cat_info.get("bonus_score", 0))
 
     if deal.discount_pct is not None:
-        if deal.discount_pct >= 50:
-            score += 30
+        if deal.discount_pct >= 60:
+            score += 40
+        elif deal.discount_pct >= 50:
+            score += 32
         elif deal.discount_pct >= 35:
             score += 22
         elif deal.discount_pct >= 25:
-            score += 15
+            score += 14
         elif deal.discount_pct >= 15:
-            score += 8
+            score += 6
 
     # Bonus por Amazon (mejor conversión y carrito 24h)
     if deal.merchant.lower() == "amazon":

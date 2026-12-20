@@ -11,26 +11,55 @@
   "pinterest_profile_url": "",
   "max_deals_per_run": 3,
   "max_deals_on_site": 60,
-  "min_score": 45,
-  "min_discount_pct": 15,
-  "min_price_eur": 8.0,
+  "min_score": 50,
+  "min_discount_pct": 25,
+  "short_preferred_min_discount": 60,
+  "min_price_eur": 10.0,
   "max_price_eur": 1500.0,
   "prefer_amazon": true,
   "only_monetized_when_live": true,
   "feeds": [
     {
+      "name": "ofertitas",
+      "type": "blog",
+      "url": "https://www.ofertitas.es/feed/",
+      "enabled": true,
+      "weight": 18
+    },
+    {
+      "name": "blogdechollos",
+      "type": "blog",
+      "url": "https://www.blogdechollos.com/feed/",
+      "enabled": true,
+      "weight": 16
+    },
+    {
       "name": "chollometro_populares",
       "type": "chollometro",
       "url": "https://www.chollometro.com/rss/populares",
       "enabled": true,
-      "weight": 15
+      "weight": 16
     },
     {
       "name": "chollometro_nuevos",
       "type": "chollometro",
       "url": "https://www.chollometro.com/rss",
       "enabled": true,
-      "weight": 5
+      "weight": 8
+    },
+    {
+      "name": "compradiccion",
+      "type": "blog",
+      "url": "https://www.compradiccion.com/index.xml",
+      "enabled": true,
+      "weight": 12
+    },
+    {
+      "name": "nolodejesescapar",
+      "type": "blog",
+      "url": "https://www.nolodejesescapar.com/feed/",
+      "enabled": true,
+      "weight": 12
     }
   ],
   "categories": {

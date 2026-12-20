@@ -174,7 +174,8 @@ def run_short_pipeline(
     storage: DealStorage,
     dry_run: bool = False,
 ) -> int:
-    deal = storage.pick_best_deal_for_short()
+    pref_min = int(settings.brand.get("short_preferred_min_discount", 60))
+    deal = storage.pick_best_deal_for_short(preferred_min_discount=pref_min)
     if deal is None:
         print("▶ No hay chollos pendientes para generar YouTube Short.")
         return 0
