@@ -1,5 +1,80 @@
 [
   {
+    "deal_id": "nolodejesescapar_f06b1a187bae0e",
+    "title": "Ofertón Amazon! Plancha de vapor vertical Philips 3000 STH3010/70 de mano, plegable y de 1000 W a 25,6€",
+    "source_name": "nolodejesescapar",
+    "original_url": "https://www.amazon.es/dp/B09D9HBKFJ",
+    "affiliate_url": "https://www.amazon.es/dp/B09D9HBKFJ?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B09D9HBKFJ",
+    "price": 25.6,
+    "old_price": 57.69,
+    "discount_pct": 56,
+    "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+    "description": "Vaporizador vertical de mano de 1000 W, listo en 30 segundos y con hasta 20 g/min de vapor continuo. Se pliega e incluye un depósito extraíble de 100 ml y una bolsa de viaje. La entrada Ofertón Amazon! Plancha de vapor vertical Philips 3000 STH3010/70 de mano, plegable y de 1000 W a 25,6€ se publicó primero en No lo de",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-20T13:14:03+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
+    "deal_id": "nolodejesescapar_b498d0ee86c934",
+    "title": "Descuento! Robot aspirador y fregasuelos iRobot Roomba 115 Combo con base de autovaciado a 142€",
+    "source_name": "nolodejesescapar",
+    "original_url": "https://www.amazon.es/dp/B0GQVG2D3Z",
+    "affiliate_url": "https://www.amazon.es/dp/B0GQVG2D3Z?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0GQVG2D3Z",
+    "price": 142.0,
+    "old_price": 349.0,
+    "discount_pct": 59,
+    "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+    "description": "El iRobot Roomba 115 Combo aspira con 15.000 Pa y friega con mopa lavable. Cuenta con navegación LiDAR, guarda 3 mapas e incluye base de autovaciado y un pack de tres bolsas. La entrada Descuento! Robot aspirador y fregasuelos iRobot Roomba 115 Combo con base de autovaciado a 142€ se publicó primero en No lo dejes esca",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-20T13:14:03+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
+    "deal_id": "chollometro_nuevos_bcafb02acd91fb",
+    "title": "Selección Cazachollos Amazon Segunda Mano 44 (Descuentos del 88% al 50% · Como Nuevo, Muy Bueno y Bueno)",
+    "source_name": "chollometro_nuevos",
+    "original_url": "https://www.chollometro.com/ofertas/seleccion-cazachollos-amazon-segunda-mano-44-descuentos-del-88-al-50-como-nuevo-muy-bueno-y-bueno-2124359?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=seleccion-cazachollos-amazon-segunda-mano-44-descuentos-del-88-al-50-como-nuevo-muy-bueno-y-bueno-2124359",
+    "affiliate_url": "https://www.amazon.es/dp/B0DM2HXF8S?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0DM2HXF8S",
+    "price": 25.95,
+    "old_price": 134.6,
+    "discount_pct": 81,
+    "image_url": "https://static.chollometro.com/threads/raw/25tLh/2124359_1/re/1024x1024/qt/90/2124359_1.jpg",
+    "description": "Amazon ¡Nueva entrega #45 de nuestra selección diaria de Amazon Segunda Mano (Reacondicionados) con rebajas desde el -88% hasta el -50%! Guía rápida de compra: - Leyenda de estado: CN (Como Nuevo), MB (Muy Bueno) y B (Bueno). - ¿Dónde está el precio rebajado? Dentro de la ficha de Amazon, pulsa en «Nuevos y usados» u «",
+    "category": "otros_top",
+    "category_label": "Otros Chollos Top",
+    "category_emoji": "🔥",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-20T13:14:00+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_populares_a7dcc6bba2d1fa",
     "title": "Bosch Professional 25x Discos",
     "source_name": "chollometro_populares",
@@ -72,7 +147,7 @@
     "channels_posted": [
       "telegram"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_populares_bd4f5ea2f7f53e",
