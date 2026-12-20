@@ -27,15 +27,25 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           pip install -r requirements.txt
 
-      - name: Generar vídeo 9:16 con voz IA y subir a YouTube Shorts
+      - name: Generar vídeo-spot 9:16 con voz IA y subir a YouTube Shorts
         env:
           AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           SITE_URL: ${{ secrets.SITE_URL }}
           TELEGRAM_CHANNEL_URL: ${{ secrets.TELEGRAM_CHANNEL_URL }}
         run: python3 scripts/run_pipeline.py --mode short
+
+      - name: Guardar vídeo-spot generado como artefacto descargable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radarchollo-video-spot
+          path: output/
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Guardar registro de Short publicado
         run: |

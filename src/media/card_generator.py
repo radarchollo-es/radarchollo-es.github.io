@@ -42,6 +42,47 @@ def _download_image(url: str) -> bytes | None:
         return None
 
 
+def _draw_gradient(img, top_rgb: tuple[int, int, int], bot_rgb: tuple[int, int, int]) -> None:
+    from PIL import ImageDraw
+
+    draw = ImageDraw.Draw(img)
+    w, h = img.size
+    for y in range(h):
+        ratio = y / max(h - 1, 1)
+        r = int(top_rgb[0] + (bot_rgb[0] - top_rgb[0]) * ratio)
+        g = int(top_rgb[1] + (bot_rgb[1] - top_rgb[1]) * ratio)
+        b = int(top_rgb[2] + (bot_rgb[2] - top_rgb[2]) * ratio)
+        draw.line([(0, y), (w, y)], fill=(r, g, b))
+
+
+def _paste_product(img, img_bytes: bytes | None, box: tuple[int, int, int, int], deal: Deal) -> None:
+    from PIL import Image, ImageDraw
+
+    draw = ImageDraw.Draw(img)
+    x1, y1, x2, y2 = box
+    draw.rounded_rectangle([x1, y1, x2, y2], radius=44, fill=(255, 255, 255))
+    bw, bh = x2 - x1, y2 - y1
+
+    if img_bytes:
+        try:
+            prod = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
+            prod.thumbnail((bw - 80, bh - 80))
+            px = x1 + (bw - prod.width) // 2
+            py = y1 + (bh - prod.height) // 2
+            bg_white = Image.new("RGB", prod.size, (255, 255, 255))
+            bg_white.paste(prod, mask=prod.split()[3] if prod.mode == "RGBA" else None)
+            img.paste(bg_white, (px, py))
+            return
+        except Exception:
+            pass
+
+    f_store = _load_font(56)
+    f_cat = _load_font(34)
+    cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+    draw.text((cx, cy - 30), deal.merchant.upper(), fill=(15, 23, 42), font=f_store, anchor="mm")
+    draw.text((cx, cy + 40), deal.category_label, fill=(100, 116, 139), font=f_cat, anchor="mm")
+
+
 def generate_vertical_card_svg(deal: Deal, settings: Settings, out_path: Path) -> Path:
     """Fallback SVG 1080x1920 si Pillow no está instalado en local."""
     title_lines = textwrap.wrap(deal.title, width=28)[:3]
@@ -86,103 +127,127 @@ def generate_vertical_card_svg(deal: Deal, settings: Settings, out_path: Path) -
     return out_path
 
 
-def generate_vertical_card(
+def generate_spot_frames(
     deal: Deal,
     settings: Settings,
     output_dir: Path | None = None,
-) -> Path:
-    """Genera una tarjeta vertical 1080x1920 lista para YouTube Shorts, Reels o Pinterest."""
+) -> list[Path]:
+    """Genera 3 escenas 1080x1920 estilo vídeo-spot comercial (Gancho, Producto+Precio, CTA)."""
     dest_dir = output_dir or OUTPUT_DIR
     dest_dir.mkdir(parents=True, exist_ok=True)
 
     try:
         from PIL import Image, ImageDraw
     except ImportError:
-        return generate_vertical_card_svg(deal, settings, dest_dir / f"{deal.deal_id}.svg")
+        return [generate_vertical_card_svg(deal, settings, dest_dir / f"{deal.deal_id}.svg")]
 
     W, H = 1080, 1920
-    img = Image.new("RGB", (W, H), (15, 23, 42))
-    draw = ImageDraw.Draw(img)
-
-    # Fondo degradado oscuro moderno
-    for y in range(H):
-        ratio = y / H
-        r = int(15 + (30 - 15) * ratio)
-        g = int(23 + (27 - 23) * ratio)
-        b = int(42 + (75 - 42) * ratio)
-        draw.line([(0, y), (W, y)], fill=(r, g, b))
-
-    # Pastilla superior de descuento
-    badge_text = f"-{deal.discount_pct}% CHOLLO" if deal.discount_pct else "OFERTA TOP"
-    draw.rounded_rectangle([240, 110, 840, 215], radius=52, fill=(239, 68, 68))
-    f_badge = _load_font(50)
-    draw.text((W // 2, 162), badge_text, fill=(255, 255, 255), font=f_badge, anchor="mm")
-
-    # Tarjeta blanca de imagen de producto
-    card_box = [110, 270, 970, 930]
-    draw.rounded_rectangle(card_box, radius=42, fill=(255, 255, 255))
-
     img_bytes = _download_image(deal.image_url)
-    if img_bytes:
-        try:
-            prod = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-            prod.thumbnail((780, 580))
-            px = (W - prod.width) // 2
-            py = 270 + (660 - prod.height) // 2
-            bg_white = Image.new("RGB", prod.size, (255, 255, 255))
-            bg_white.paste(prod, mask=prod.split()[3] if prod.mode == "RGBA" else None)
-            img.paste(bg_white, (px, py))
-        except Exception:
-            img_bytes = None
-
-    if not img_bytes:
-        f_store = _load_font(54)
-        f_cat = _load_font(34)
-        draw.text((W // 2, 570), deal.merchant.upper(), fill=(15, 23, 42), font=f_store, anchor="mm")
-        draw.text((W // 2, 645), deal.category_label, fill=(100, 116, 139), font=f_cat, anchor="mm")
-
-    # Título envuelto
-    f_title = _load_font(46)
-    lines = textwrap.wrap(deal.title, width=30)[:3]
-    y_cursor = 1020
-    for line in lines:
-        draw.text((W // 2, y_cursor), line, fill=(248, 250, 252), font=f_title, anchor="mm")
-        y_cursor += 64
-
-    # Precio actual enorme + anterior tachado
     price_now = format_eur(deal.price) or "VER PRECIO"
-    f_price = _load_font(126)
-    draw.text((W // 2, 1320), price_now, fill=(34, 197, 94), font=f_price, anchor="mm")
+    badge_text = f"-{deal.discount_pct}% HOY" if deal.discount_pct else "CHOLLO FLASH"
+
+    # --- ESCENA 1: GANCHO VIRAL DE IMPACTO ---
+    s1 = Image.new("RGB", (W, H), (15, 23, 42))
+    _draw_gradient(s1, (127, 29, 29), (15, 23, 42))
+    d1 = ImageDraw.Draw(s1)
+
+    d1.rounded_rectangle([140, 150, 940, 275], radius=62, fill=(250, 204, 21))
+    d1.text((W // 2, 212), "ALERTA DE CHOLLO EN AMAZON", fill=(15, 23, 42), font=_load_font(44), anchor="mm")
+
+    d1.text((W // 2, 410), badge_text, fill=(255, 255, 255), font=_load_font(128), anchor="mm")
+    _paste_product(s1, img_bytes, (120, 540, 960, 1280), deal)
+
+    hook_lines = textwrap.wrap(deal.title, width=26)[:2]
+    y_h = 1410
+    for line in hook_lines:
+        d1.text((W // 2, y_h), line, fill=(248, 250, 252), font=_load_font(50), anchor="mm")
+        y_h += 68
+
+    d1.rounded_rectangle([240, 1620, 840, 1720], radius=50, fill=(34, 197, 94))
+    d1.text((W // 2, 1670), "MIRA ESTE PRECIO 👇", fill=(5, 46, 22), font=_load_font(42), anchor="mm")
+
+    p1 = dest_dir / f"{deal.deal_id}_scene1.png"
+    s1.save(p1, format="PNG", optimize=True)
+
+    # --- ESCENA 2: PRODUCTO + PRECIO TACHADO + AHORRO ---
+    s2 = Image.new("RGB", (W, H), (15, 23, 42))
+    _draw_gradient(s2, (15, 23, 42), (30, 27, 75))
+    d2 = ImageDraw.Draw(s2)
+
+    d2.rounded_rectangle([240, 110, 840, 210], radius=50, fill=(239, 68, 68))
+    d2.text((W // 2, 160), f"{badge_text} · {deal.merchant.upper()}", fill=(255, 255, 255), font=_load_font(44), anchor="mm")
+
+    _paste_product(s2, img_bytes, (110, 265, 970, 910), deal)
+
+    f_title = _load_font(44)
+    lines = textwrap.wrap(deal.title, width=30)[:3]
+    y_cursor = 1005
+    for line in lines:
+        d2.text((W // 2, y_cursor), line, fill=(248, 250, 252), font=f_title, anchor="mm")
+        y_cursor += 60
+
+    # Bloque de precio destacado
+    d2.rounded_rectangle([120, 1215, 960, 1525], radius=40, fill=(17, 24, 39), outline=(51, 65, 85), width=4)
+    d2.text((W // 2, 1325), price_now, fill=(34, 197, 94), font=_load_font(132), anchor="mm")
 
     if deal.old_price is not None and deal.price is not None and deal.old_price > deal.price:
         old_txt = f"Antes {format_eur(deal.old_price)}"
         f_old = _load_font(48)
-        draw.text((W // 2, 1435), old_txt, fill=(148, 163, 184), font=f_old, anchor="mm")
-        bbox = draw.textbbox((W // 2, 1435), old_txt, font=f_old, anchor="mm")
+        d2.text((W // 2, 1455), old_txt, fill=(148, 163, 184), font=f_old, anchor="mm")
+        bbox = d2.textbbox((W // 2, 1455), old_txt, font=f_old, anchor="mm")
         mid_y = (bbox[1] + bbox[3]) // 2
-        draw.line([(bbox[0] - 10, mid_y), (bbox[2] + 10, mid_y)], fill=(239, 68, 68), width=5)
+        d2.line([(bbox[0] - 12, mid_y), (bbox[2] + 12, mid_y)], fill=(239, 68, 68), width=6)
 
-    # CTA inferior
-    draw.rounded_rectangle([110, 1555, 970, 1685], radius=64, fill=(250, 204, 21))
-    f_cta = _load_font(38)
-    draw.text(
-        (W // 2, 1620),
-        f"LINK EN DESCRIPCIÓN · {settings.brand_name.upper()}",
-        fill=(15, 23, 42),
-        font=f_cta,
-        anchor="mm",
-    )
+    if deal.savings_eur and deal.savings_eur >= 3:
+        d2.rounded_rectangle([230, 1575, 850, 1675], radius=50, fill=(250, 204, 21))
+        d2.text(
+            (W // 2, 1625),
+            f"TE AHORRAS {format_eur(deal.savings_eur)}",
+            fill=(15, 23, 42),
+            font=_load_font(46),
+            anchor="mm",
+        )
 
-    # Pie de marca
-    f_foot = _load_font(30)
-    draw.text(
-        (W // 2, 1760),
-        f"Tienda: {deal.merchant} · Síguenos para más chollos diarios",
-        fill=(203, 213, 225),
-        font=f_foot,
-        anchor="mm",
-    )
+    d2.text((W // 2, 1770), settings.brand_name.upper(), fill=(148, 163, 184), font=_load_font(34), anchor="mm")
 
-    out_path = dest_dir / f"{deal.deal_id}.png"
-    img.save(out_path, format="PNG", optimize=True)
-    return out_path
+    p2 = dest_dir / f"{deal.deal_id}_scene2.png"
+    s2.save(p2, format="PNG", optimize=True)
+
+    # --- ESCENA 3: CIERRE COMERCIAL / CTA ---
+    s3 = Image.new("RGB", (W, H), (15, 23, 42))
+    _draw_gradient(s3, (15, 23, 42), (6, 78, 59))
+    d3 = ImageDraw.Draw(s3)
+
+    d3.text((W // 2, 340), f"⚡ {settings.brand_name.upper()}", fill=(250, 204, 21), font=_load_font(78), anchor="mm")
+    d3.text((W // 2, 460), "CORRE ANTES DE QUE SUBA", fill=(248, 250, 252), font=_load_font(48), anchor="mm")
+
+    d3.rounded_rectangle([110, 620, 970, 810], radius=42, fill=(34, 197, 94))
+    d3.text((W // 2, 685), "ENLACE DIRECTO AL CHOLLO", fill=(5, 46, 22), font=_load_font(44), anchor="mm")
+    d3.text((W // 2, 750), "EN LA DESCRIPCIÓN 👆", fill=(5, 46, 22), font=_load_font(42), anchor="mm")
+
+    tg_handle = settings.telegram_channel_id or "@RadarChollo_es"
+    d3.rounded_rectangle([110, 880, 970, 1110], radius=42, fill=(34, 158, 217))
+    d3.text((W // 2, 955), "ALERTAS AL INSTANTE EN TELEGRAM", fill=(255, 255, 255), font=_load_font(40), anchor="mm")
+    d3.text((W // 2, 1035), tg_handle, fill=(250, 204, 21), font=_load_font(56), anchor="mm")
+
+    site_clean = (settings.site_url or "radarchollo-es.github.io").replace("https://", "")
+    d3.rounded_rectangle([110, 1180, 970, 1340], radius=42, fill=(30, 41, 59), outline=(148, 163, 184), width=3)
+    d3.text((W // 2, 1260), f"🌐 {site_clean}", fill=(248, 250, 252), font=_load_font(40), anchor="mm")
+
+    d3.text((W // 2, 1560), "SUSCRÍBETE PARA NO PERDERTE", fill=(203, 213, 225), font=_load_font(38), anchor="mm")
+    d3.text((W // 2, 1625), "LOS CHOLLOS DIARIOS 🔥", fill=(250, 204, 21), font=_load_font(44), anchor="mm")
+
+    p3 = dest_dir / f"{deal.deal_id}_scene3.png"
+    s3.save(p3, format="PNG", optimize=True)
+
+    return [p1, p2, p3]
+
+
+def generate_vertical_card(
+    deal: Deal,
+    settings: Settings,
+    output_dir: Path | None = None,
+) -> Path:
+    """Genera la tarjeta principal 1080x1920 (escena de producto+precio)."""
+    frames = generate_spot_frames(deal, settings, output_dir)
+    return frames[1] if len(frames) >= 2 else frames[0]
