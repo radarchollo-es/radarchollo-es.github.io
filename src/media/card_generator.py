@@ -146,13 +146,13 @@ def generate_spot_frames(
     price_now = format_eur(deal.price) or "VER PRECIO"
     badge_text = f"-{deal.discount_pct}% HOY" if deal.discount_pct else "CHOLLO FLASH"
 
-    # --- ESCENA 1: GANCHO VIRAL DE IMPACTO ---
-    s1 = Image.new("RGB", (W, H), (15, 23, 42))
-    _draw_gradient(s1, (127, 29, 29), (15, 23, 42))
+    # --- ESCENA 1: GANCHO VIRAL DE IMPACTO (PALETA OASSIUM: ANTRACITA + NARANJA + BLANCO) ---
+    s1 = Image.new("RGB", (W, H), (18, 18, 18))
+    _draw_gradient(s1, (48, 22, 12), (18, 18, 18))
     d1 = ImageDraw.Draw(s1)
 
-    d1.rounded_rectangle([140, 150, 940, 275], radius=62, fill=(250, 204, 21))
-    d1.text((W // 2, 212), "ALERTA DE CHOLLO EN AMAZON", fill=(15, 23, 42), font=_load_font(44), anchor="mm")
+    d1.rounded_rectangle([140, 150, 940, 275], radius=62, fill=(234, 114, 61))
+    d1.text((W // 2, 212), "ALERTA DE CHOLLO EN AMAZON", fill=(255, 255, 255), font=_load_font(44), anchor="mm")
 
     d1.text((W // 2, 410), badge_text, fill=(255, 255, 255), font=_load_font(128), anchor="mm")
     _paste_product(s1, img_bytes, (120, 540, 960, 1280), deal)
@@ -160,21 +160,21 @@ def generate_spot_frames(
     hook_lines = textwrap.wrap(deal.title, width=26)[:2]
     y_h = 1410
     for line in hook_lines:
-        d1.text((W // 2, y_h), line, fill=(248, 250, 252), font=_load_font(50), anchor="mm")
+        d1.text((W // 2, y_h), line, fill=(255, 255, 255), font=_load_font(50), anchor="mm")
         y_h += 68
 
-    d1.rounded_rectangle([240, 1620, 840, 1720], radius=50, fill=(34, 197, 94))
-    d1.text((W // 2, 1670), "MIRA ESTE PRECIO 👇", fill=(5, 46, 22), font=_load_font(42), anchor="mm")
+    d1.rounded_rectangle([240, 1620, 840, 1720], radius=50, fill=(255, 255, 255))
+    d1.text((W // 2, 1670), "MIRA ESTE PRECIO 👇", fill=(26, 26, 26), font=_load_font(42), anchor="mm")
 
     p1 = dest_dir / f"{deal.deal_id}_scene1.png"
     s1.save(p1, format="PNG", optimize=True)
 
     # --- ESCENA 2: PRODUCTO + PRECIO TACHADO + AHORRO ---
-    s2 = Image.new("RGB", (W, H), (15, 23, 42))
-    _draw_gradient(s2, (15, 23, 42), (30, 27, 75))
+    s2 = Image.new("RGB", (W, H), (18, 18, 18))
+    _draw_gradient(s2, (26, 26, 26), (14, 14, 14))
     d2 = ImageDraw.Draw(s2)
 
-    d2.rounded_rectangle([240, 110, 840, 210], radius=50, fill=(239, 68, 68))
+    d2.rounded_rectangle([240, 110, 840, 210], radius=50, fill=(234, 88, 25))
     d2.text((W // 2, 160), f"{badge_text} · {deal.merchant.upper()}", fill=(255, 255, 255), font=_load_font(44), anchor="mm")
 
     _paste_product(s2, img_bytes, (110, 265, 970, 910), deal)
@@ -183,59 +183,59 @@ def generate_spot_frames(
     lines = textwrap.wrap(deal.title, width=30)[:3]
     y_cursor = 1005
     for line in lines:
-        d2.text((W // 2, y_cursor), line, fill=(248, 250, 252), font=f_title, anchor="mm")
+        d2.text((W // 2, y_cursor), line, fill=(255, 255, 255), font=f_title, anchor="mm")
         y_cursor += 60
 
     # Bloque de precio destacado
-    d2.rounded_rectangle([120, 1215, 960, 1525], radius=40, fill=(17, 24, 39), outline=(51, 65, 85), width=4)
-    d2.text((W // 2, 1325), price_now, fill=(34, 197, 94), font=_load_font(132), anchor="mm")
+    d2.rounded_rectangle([120, 1215, 960, 1525], radius=40, fill=(34, 34, 34), outline=(234, 114, 61), width=4)
+    d2.text((W // 2, 1325), price_now, fill=(234, 114, 61), font=_load_font(132), anchor="mm")
 
     if deal.old_price is not None and deal.price is not None and deal.old_price > deal.price:
         old_txt = f"Antes {format_eur(deal.old_price)}"
         f_old = _load_font(48)
-        d2.text((W // 2, 1455), old_txt, fill=(148, 163, 184), font=f_old, anchor="mm")
+        d2.text((W // 2, 1455), old_txt, fill=(163, 163, 163), font=f_old, anchor="mm")
         bbox = d2.textbbox((W // 2, 1455), old_txt, font=f_old, anchor="mm")
         mid_y = (bbox[1] + bbox[3]) // 2
-        d2.line([(bbox[0] - 12, mid_y), (bbox[2] + 12, mid_y)], fill=(239, 68, 68), width=6)
+        d2.line([(bbox[0] - 12, mid_y), (bbox[2] + 12, mid_y)], fill=(234, 88, 25), width=6)
 
     if deal.savings_eur and deal.savings_eur >= 3:
-        d2.rounded_rectangle([230, 1575, 850, 1675], radius=50, fill=(250, 204, 21))
+        d2.rounded_rectangle([230, 1575, 850, 1675], radius=50, fill=(255, 255, 255))
         d2.text(
             (W // 2, 1625),
             f"TE AHORRAS {format_eur(deal.savings_eur)}",
-            fill=(15, 23, 42),
+            fill=(26, 26, 26),
             font=_load_font(46),
             anchor="mm",
         )
 
-    d2.text((W // 2, 1770), settings.brand_name.upper(), fill=(148, 163, 184), font=_load_font(34), anchor="mm")
+    d2.text((W // 2, 1770), settings.brand_name.upper(), fill=(163, 163, 163), font=_load_font(34), anchor="mm")
 
     p2 = dest_dir / f"{deal.deal_id}_scene2.png"
     s2.save(p2, format="PNG", optimize=True)
 
     # --- ESCENA 3: CIERRE COMERCIAL / CTA ---
-    s3 = Image.new("RGB", (W, H), (15, 23, 42))
-    _draw_gradient(s3, (15, 23, 42), (6, 78, 59))
+    s3 = Image.new("RGB", (W, H), (18, 18, 18))
+    _draw_gradient(s3, (18, 18, 18), (54, 24, 12))
     d3 = ImageDraw.Draw(s3)
 
-    d3.text((W // 2, 340), f"⚡ {settings.brand_name.upper()}", fill=(250, 204, 21), font=_load_font(78), anchor="mm")
-    d3.text((W // 2, 460), "CORRE ANTES DE QUE SUBA", fill=(248, 250, 252), font=_load_font(48), anchor="mm")
+    d3.text((W // 2, 340), f"⚡ {settings.brand_name.upper()}", fill=(234, 114, 61), font=_load_font(78), anchor="mm")
+    d3.text((W // 2, 460), "CORRE ANTES DE QUE SUBA", fill=(255, 255, 255), font=_load_font(48), anchor="mm")
 
-    d3.rounded_rectangle([110, 620, 970, 810], radius=42, fill=(34, 197, 94))
-    d3.text((W // 2, 685), "ENLACE DIRECTO AL CHOLLO", fill=(5, 46, 22), font=_load_font(44), anchor="mm")
-    d3.text((W // 2, 750), "EN LA DESCRIPCIÓN 👆", fill=(5, 46, 22), font=_load_font(42), anchor="mm")
+    d3.rounded_rectangle([110, 620, 970, 810], radius=42, fill=(234, 114, 61))
+    d3.text((W // 2, 685), "ENLACE DIRECTO AL CHOLLO", fill=(255, 255, 255), font=_load_font(44), anchor="mm")
+    d3.text((W // 2, 750), "EN LA DESCRIPCIÓN 👆", fill=(255, 255, 255), font=_load_font(42), anchor="mm")
 
     tg_handle = settings.telegram_channel_id or "@RadarChollo_es"
-    d3.rounded_rectangle([110, 880, 970, 1110], radius=42, fill=(34, 158, 217))
-    d3.text((W // 2, 955), "ALERTAS AL INSTANTE EN TELEGRAM", fill=(255, 255, 255), font=_load_font(40), anchor="mm")
-    d3.text((W // 2, 1035), tg_handle, fill=(250, 204, 21), font=_load_font(56), anchor="mm")
+    d3.rounded_rectangle([110, 880, 970, 1110], radius=42, fill=(255, 255, 255))
+    d3.text((W // 2, 955), "ALERTAS AL INSTANTE EN TELEGRAM", fill=(26, 26, 26), font=_load_font(40), anchor="mm")
+    d3.text((W // 2, 1035), tg_handle, fill=(234, 88, 25), font=_load_font(56), anchor="mm")
 
     site_clean = (settings.site_url or "radarchollo-es.github.io").replace("https://", "")
-    d3.rounded_rectangle([110, 1180, 970, 1340], radius=42, fill=(30, 41, 59), outline=(148, 163, 184), width=3)
-    d3.text((W // 2, 1260), f"🌐 {site_clean}", fill=(248, 250, 252), font=_load_font(40), anchor="mm")
+    d3.rounded_rectangle([110, 1180, 970, 1340], radius=42, fill=(34, 34, 34), outline=(234, 114, 61), width=3)
+    d3.text((W // 2, 1260), f"🌐 {site_clean}", fill=(255, 255, 255), font=_load_font(40), anchor="mm")
 
-    d3.text((W // 2, 1560), "SUSCRÍBETE PARA NO PERDERTE", fill=(203, 213, 225), font=_load_font(38), anchor="mm")
-    d3.text((W // 2, 1625), "LOS CHOLLOS DIARIOS 🔥", fill=(250, 204, 21), font=_load_font(44), anchor="mm")
+    d3.text((W // 2, 1560), "SUSCRÍBETE PARA NO PERDERTE", fill=(212, 212, 212), font=_load_font(38), anchor="mm")
+    d3.text((W // 2, 1625), "LOS CHOLLOS DIARIOS 🔥", fill=(234, 114, 61), font=_load_font(44), anchor="mm")
 
     p3 = dest_dir / f"{deal.deal_id}_scene3.png"
     s3.save(p3, format="PNG", optimize=True)
