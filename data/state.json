@@ -655,7 +655,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_nuevos_bcafb02acd91fb",
@@ -985,7 +985,7 @@
   ],
   "stats": {
     "total_published": 30,
-    "total_shorts": 3,
-    "last_run_utc": "2026-12-20T17:31:05+00:00"
+    "total_shorts": 4,
+    "last_run_utc": "2026-12-20T17:48:57+00:00"
   }
 }
