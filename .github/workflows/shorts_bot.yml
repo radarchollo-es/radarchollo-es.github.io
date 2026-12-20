@@ -1,0 +1,46 @@
+name: RadarChollo — Fábrica Automática de YouTube Shorts
+
+on:
+  schedule:
+    # Dos Shorts diarios automáticos: 11:00 UTC (12:00/13:00 España) y 17:30 UTC (18:30/19:30 España)
+    - cron: "0 11,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-youtube-short:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar FFmpeg y dependencias de vídeo/voz
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Generar vídeo 9:16 con voz IA y subir a YouTube Shorts
+        env:
+          AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          TELEGRAM_CHANNEL_URL: ${{ secrets.TELEGRAM_CHANNEL_URL }}
+        run: python3 scripts/run_pipeline.py --mode short
+
+      - name: Guardar registro de Short publicado
+        run: |
+          git config user.name "RadarChollo Bot"
+          git config user.email "bot@radarchollo.local"
+          git add data/state.json
+          git diff --cached --quiet || git commit -m "chore: marcar YouTube Short publicado"
+          git push

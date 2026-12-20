@@ -1,0 +1,52 @@
+name: RadarChollo — Bot de Chollos 24/7
+
+on:
+  schedule:
+    # Se ejecuta cada 45 minutos automáticamente (0 € en GitHub Actions)
+    - cron: "*/45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-deals-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias ligeras
+        run: pip install requests requests-oauthlib
+
+      - name: Ejecutar rastreo, afiliados, publicación y web
+        env:
+          AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+          AWIN_AFF_ID: ${{ secrets.AWIN_AFF_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          TELEGRAM_CHANNEL_URL: ${{ secrets.TELEGRAM_CHANNEL_URL }}
+        run: python3 scripts/run_pipeline.py --mode deals
+
+      - name: Guardar estado y actualizar web en GitHub Pages
+        run: |
+          git config user.name "RadarChollo Bot"
+          git config user.email "bot@radarchollo.local"
+          git add data/state.json docs/
+          git diff --cached --quiet || git commit -m "chore: actualizar chollos y catálogo web"
+          git push

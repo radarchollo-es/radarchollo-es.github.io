@@ -1,0 +1,9 @@
+# El núcleo (rastreo, afiliados, Telegram, Bluesky, web estática) funciona solo con stdlib de Python.
+# Estas dependencias activan generación de tarjetas/vídeos Shorts y redes con OAuth/API:
+Pillow>=10.4.0
+edge-tts>=6.1.12
+requests>=2.32.0
+requests-oauthlib>=2.0.0
+google-api-python-client>=2.140.0
+google-auth>=2.34.0
+google-auth-oauthlib>=1.2.1

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RadarChollo — Chollos en tiempo real</title>
+    <link>https://radarchollo-es.github.io</link>
+    <description>Chollos reales y mínimos históricos de Hogar, Cocina y Tecnología — actualizados cada 30 min</description>
+    <language>es-es</language>
+    <lastBuildDate>Sun, 20 Dec 2026 10:46:10 +0000</lastBuildDate>
+    <item>
+      <title>Oral-B Pro 3 3500 Cepillo de Dientes Eléctrico con Sensor de Presión y Estuche de Viaje — 39,95€ (-50%)</title>
+      <link>https://www.amazon.es/dp/B08W59M47G</link>
+      <guid isPermaLink="false">demo_oralb_pro3</guid>
+      <description>50% de descuento en Amazon España. Incluye cabezal CrossAction y temporizador.</description>
+    </item>
+    <item>
+      <title>COSORI Freidora de Aire 5.5L Air Fryer 1700W con 13 Programas y Libro de Recetas — 79,99€ (-43%)</title>
+      <link>https://www.amazon.es/dp/B07N8N6C85</link>
+      <guid isPermaLink="false">demo_cosori_airfryer</guid>
+      <description>Mínimo histórico en Amazon España. Cesta antiadherente apta para lavavajillas.</description>
+    </item>
+    <item>
+      <title>Bosch Home and Garden Taladro Atornillador a Batería EasyDrill 18V-40 con Maletín — 64,90€ (-41%)</title>
+      <link>https://www.amazon.es/dp/B09K42C5K7</link>
+      <guid isPermaLink="false">demo_bosch_taladro</guid>
+      <description>Chollo en bricolaje y hogar. Batería 18V 2.0Ah + cargador incluidos.</description>
+    </item>
+    <item>
+      <title>Anker Soundcore Life Q30 Auriculares Bluetooth con Cancelación Activa de Ruido (40h) — 49,99€ (-38%)</title>
+      <link>https://www.amazon.es/dp/B08HMWZBXC</link>
+      <guid isPermaLink="false">demo_soundcore_q30</guid>
+      <description>Uno de los auriculares mejor valorados en calidad-precio con app ecualizador.</description>
+    </item>
+    <item>
+      <title>UGREEN Nexode Cargador USB-C 65W GaN 3 Puertos carga rápida portátil y móvil — 24,99€ (-46%)</title>
+      <link>https://www.amazon.es/dp/B091N7FVDL</link>
+      <guid isPermaLink="false">demo_ugreen_nexode</guid>
+      <description>Oferta flash Amazon. Compatible con MacBook, iPhone, Samsung y Steam Deck.</description>
+    </item>
+    <item>
+      <title>Roborock Q Revo Robot Aspirador y Fregasuelos con Base de Autovaciado y Autolimpieza — 499€ (-41%)</title>
+      <link>https://www.amazon.es/dp/B0C4F78K7N</link>
+      <guid isPermaLink="false">demo_roborock_qrevo</guid>
+      <description>Bajada brutal de 350€ en Amazon España. Navegación láser LiDAR y 5500 Pa.</description>
+    </item>
+  </channel>
+</rss>

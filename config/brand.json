@@ -1,0 +1,93 @@
+{
+  "brand_name": "RadarChollo",
+  "tagline": "Chollos reales y mínimos históricos de Hogar, Cocina y Tecnología — actualizados cada 30 min",
+  "niche": "hogar_tech",
+  "language": "es",
+  "currency": "€",
+  "site_url": "https://radarchollo-es.github.io",
+  "telegram_channel_url": "https://t.me/RadarChollo_es",
+  "youtube_channel_url": "",
+  "x_profile_url": "",
+  "pinterest_profile_url": "",
+  "max_deals_per_run": 3,
+  "max_deals_on_site": 60,
+  "min_score": 45,
+  "min_discount_pct": 15,
+  "min_price_eur": 8.0,
+  "max_price_eur": 1500.0,
+  "prefer_amazon": true,
+  "only_monetized_when_live": true,
+  "feeds": [
+    {
+      "name": "chollometro_populares",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/populares",
+      "enabled": true,
+      "weight": 15
+    },
+    {
+      "name": "chollometro_nuevos",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss",
+      "enabled": true,
+      "weight": 5
+    }
+  ],
+  "categories": {
+    "hogar_cocina": {
+      "label": "Hogar y Cocina",
+      "emoji": "🏠",
+      "bonus_score": 16,
+      "keywords": [
+        "freidora", "airfryer", "cosori", "cecofry", "cafetera", "nespresso", "delonghi",
+        "aspirador", "roomba", "roborock", "dyson", "dreame", "robot aspirador",
+        "sartén", "sarten", "olla", "bra", "tefal", "batidora", "tostadora",
+        "plancha", "vapor", "purificador", "deshumidificador", "calefactor", "ventilador",
+        "colchón", "almohada", "sábanas", "cocina", "horno", "microondas", "nevera",
+        "lavadora", "lavavajillas", "termo", "stanley", "brita", "filtro", "hogar",
+        "organizador", "lámpara", "lampara", "led", "bombilla", "enchufe inteligente",
+        "taladro", "bosch", "makita", "herramienta", "destornillador", "bricolaje"
+      ]
+    },
+    "tecnologia_gaming": {
+      "label": "Tecnología y Gaming",
+      "emoji": "⚡",
+      "bonus_score": 14,
+      "keywords": [
+        "auriculares", "airpods", "sony", "jbl", "bose", "anker", "soundcore",
+        "altavoz", "barra de sonido", "televisor", "smart tv", "oled", "qled", "lg", "samsung",
+        "monitor", "portátil", "portatil", "macbook", "ipad", "tablet", "kindle", "ebook",
+        "ssd", "nvme", "disco duro", "microsd", "sandisk", "crucial", "kingston", "ram",
+        "ratón", "raton", "teclado", "logitech", "razer", "corsair", "webcam", "micrófono",
+        "cargador", "ugreen", "powerbank", "batería externa", "usb-c", "hub", "router", "wifi",
+        "smartwatch", "garmin", "amazfit", "apple watch", "xiaomi", "pixel", "iphone",
+        "ps5", "nintendo", "switch", "xbox", "steam deck", "mando", "consola", "juego",
+        "fire tv", "echo", "alexa", "chromecast", "cámara", "camara", "tapo", "ring"
+      ]
+    },
+    "deporte_salud": {
+      "label": "Deporte y Cuidado",
+      "emoji": "🏃",
+      "bonus_score": 10,
+      "keywords": [
+        "zapatillas", "nike", "adidas", "asics", "new balance", "puma", "salomon", "skechers",
+        "cepillo eléctrico", "oral-b", "philips", "braun", "afeitadora", "recortadora",
+        "depiladora", "secador", "ghd", "báscula", "masaje", "mancuernas", "bicicleta",
+        "patinete", "mochila", "chaqueta", "sudadera", "running", "fitness"
+      ]
+    },
+    "otros_top": {
+      "label": "Otros Chollos Top",
+      "emoji": "🔥",
+      "bonus_score": 0,
+      "keywords": []
+    }
+  },
+  "blocked_keywords": [
+    "apuesta", "casino", "cripto", "bitcoin", "cuenta bancaria", "tarjeta de crédito",
+    "préstamo", "hipoteca", "seguro de coche", "tarifa móvil", "fibra óptica",
+    "muestra gratis", "sorteo", "concurso", "encuesta", "cashback app",
+    "solo nuevos usuarios", "código referido", "invita a un amigo",
+    "clientes seleccionados", "cuentas seleccionadas"
+  ]
+}
