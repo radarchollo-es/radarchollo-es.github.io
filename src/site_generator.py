@@ -137,16 +137,16 @@ def generate_site(
   <link rel="alternate" type="application/rss+xml" title="{brand} RSS" href="feed.xml" />
   <style>
     :root {{
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-dark: #16a34a;
-      --danger: #ef4444;
-      --gold: #facc15;
+      --bg: #121212;
+      --surface: #1a1a1a;
+      --card: #222222;
+      --border: #333333;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --accent: #ea723d;
+      --accent-dark: #ea5819;
+      --danger: #ea5819;
+      --gold: #ea723d;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -156,15 +156,15 @@ def generate_site(
       line-height: 1.5;
     }}
     header {{
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      background: linear-gradient(135deg, #121212 0%, #241812 100%);
       border-bottom: 1px solid var(--border);
       padding: 2.2rem 1.2rem 1.8rem;
       text-align: center;
     }}
     .brand-logo {{
-      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold); margin-bottom: 0.6rem;
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); margin-bottom: 0.6rem;
+      box-shadow: 0 0 28px rgba(234, 114, 61, 0.4);
     }}
     .brand-title {{ font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; }}
     .brand-title span {{ color: var(--gold); }}
@@ -267,11 +267,11 @@ def generate_site(
     .savings {{ font-size: 0.8rem; color: var(--gold); font-weight: 700; margin: 0.2rem 0 0.75rem; }}
     .cta-btn {{
       display: block; text-align: center; text-decoration: none;
-      background: var(--accent); color: #052e16; font-weight: 800;
+      background: var(--accent); color: #ffffff; font-weight: 800;
       padding: 0.7rem 1rem; border-radius: 10px; margin-top: 0.75rem;
       transition: background 0.15s ease;
     }}
-    .cta-btn:hover {{ background: #4ade80; }}
+    .cta-btn:hover {{ background: var(--accent-dark); }}
     footer {{
       border-top: 1px solid var(--border);
       padding: 2rem 1rem;
