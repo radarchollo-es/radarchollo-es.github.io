@@ -303,7 +303,30 @@
     "chollometro_nuevos_041b24aed3ba75",
     "chollometro_populares_9e4cb7d432fedb",
     "chollometro_populares_e73082e76c19c6",
-    "chollometro_populares_f3e75ebddc7da0"
+    "chollometro_populares_f3e75ebddc7da0",
+    "chollometro_populares_a79a4a2512ae6f",
+    "chollometro_populares_87806bf801c564",
+    "chollometro_populares_dd0797e233cdeb",
+    "chollometro_populares_bd59988a9f046d",
+    "chollometro_populares_c093de3d26e2bf",
+    "chollometro_populares_90aba0747d6d27",
+    "chollometro_populares_6daff17fc0dcf3",
+    "chollometro_populares_ef3727abb39f47",
+    "chollometro_nuevos_5a5064758a4e92",
+    "chollometro_nuevos_43771610825dc1",
+    "chollometro_nuevos_b8af2b44ba9ed9",
+    "chollometro_nuevos_b332f41cce842b",
+    "chollometro_nuevos_bc937f061e329a",
+    "chollometro_nuevos_9b809f0fa927eb",
+    "chollometro_nuevos_a6694fffd4290f",
+    "chollometro_nuevos_65451e4283fbd1",
+    "chollometro_nuevos_e7ca21bdf70b88",
+    "chollometro_nuevos_79743cf3552ba7",
+    "chollometro_nuevos_88cd8d4422e634",
+    "chollometro_nuevos_ee35eec72ea783",
+    "chollometro_populares_8f9e0a9c331792",
+    "chollometro_populares_f16f472ce4743a",
+    "chollometro_populares_3ee5c841206c63"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -357,9 +380,87 @@
     "B08JM5CRZM",
     "B0DS655136",
     "B0H4ZJ8W9Y",
-    "B000WCFZN8"
+    "B000WCFZN8",
+    "B0H4YRDJ1G",
+    "B0H6JSW8FC",
+    "B0D6GC21W1"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_3ee5c841206c63",
+      "title": "Asmodee Dixit Odyssey, Juego de Imaginación y Creatividad",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/asmodee-dixit-odyssey-juego-de-imaginacion-y-creatividad-2124762?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=asmodee-dixit-odyssey-juego-de-imaginacion-y-creatividad-2124762",
+      "affiliate_url": "https://www.amazon.es/dp/B0D6GC21W1?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0D6GC21W1",
+      "price": 24.79,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/FpUVy/2124762_1/re/1024x1024/qt/90/2124762_1.jpg",
+      "description": "24,79€ - Amazon UN JUEGO DE MESA ENCANTADOR: ¡Una imagen vale más que mil palabras! Dixit es un juego de mesa encantador que te invita a dejarte llevar por tu imaginación. Desc...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 88,
+      "community_temp": 251,
+      "is_monetized": true,
+      "published_at": "2026-12-20T23:18:46+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_f16f472ce4743a",
+      "title": "Coche Teledirigido 1:18, Monster Truck Teledirigido F1 Coches de Carreras RC rápido 2,4 GHz con Luces LED Spray",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/coche-teledirigido-118-monster-truck-teledirigido-f1-coches-de-carreras-rc-rapido-24-ghz-con-luces-led-spray-2124508?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=coche-teledirigido-118-monster-truck-teledirigido-f1-coches-de-carreras-rc-rapido-24-ghz-con-luces-led-spray-2124508",
+      "affiliate_url": "https://www.amazon.es/dp/B0H6JSW8FC?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H6JSW8FC",
+      "price": 19.48,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/93IHM/2124508_1/re/1024x1024/qt/90/2124508_1.jpg",
+      "description": "19,48€ - Amazon Coche Teledirigido 1:18, Monster Truck Teledirigido F1 Coches de Carreras RC rápido 2,4 GHz con Luces LED Spray. Precio: 19,48 €. Referencia de A...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 88,
+      "community_temp": 238,
+      "is_monetized": true,
+      "published_at": "2026-12-20T23:18:46+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_8f9e0a9c331792",
+      "title": "Retro Fighters Brawler64 Pro Wireless N64 Mando para Nintendo 64, Switch, Switch 2 & PC | 2.4GHz",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/retro-fighters-brawler64-pro-wireless-n64-mando-para-nintendo-64-switch-switch-2-pc-24ghz-2124747?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=retro-fighters-brawler64-pro-wireless-n64-mando-para-nintendo-64-switch-switch-2-pc-24ghz-2124747",
+      "affiliate_url": "https://www.amazon.es/dp/B0H4YRDJ1G?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H4YRDJ1G",
+      "price": 57.51,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/Fw5Xm/2124747_1/re/1024x1024/qt/90/2124747_1.jpg",
+      "description": "57,51€ - Amazon Conexión inalámbrica de 2,4 GHz: conexión inalámbrica optimizada para reducir el retraso DPAD táctil: incorpora interruptores Kailh para una entrada precis...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 210,
+      "is_monetized": true,
+      "published_at": "2026-12-20T23:18:46+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_f3e75ebddc7da0",
       "title": "STANLEY FATMAX 1-55-119 - Barra de demolicion",
@@ -1487,8 +1588,8 @@
     }
   ],
   "stats": {
-    "total_published": 45,
+    "total_published": 48,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-20T22:21:28+00:00"
+    "last_run_utc": "2026-12-20T23:18:58+00:00"
   }
 }
