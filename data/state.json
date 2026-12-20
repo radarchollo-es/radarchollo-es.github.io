@@ -111,7 +111,12 @@
     "nolodejesescapar_ce82d874cb701e",
     "chollometro_nuevos_bcafb02acd91fb",
     "nolodejesescapar_b498d0ee86c934",
-    "nolodejesescapar_f06b1a187bae0e"
+    "nolodejesescapar_f06b1a187bae0e",
+    "chollometro_nuevos_ab713b8b7f0e99",
+    "chollometro_nuevos_9f1d633b412708",
+    "nolodejesescapar_10742614ebcf19",
+    "nolodejesescapar_e7d645ef5a8c67",
+    "chollometro_populares_166ff34165c6eb"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -129,9 +134,88 @@
     "B009TO99TG",
     "B0DM2HXF8S",
     "B0GQVG2D3Z",
-    "B09D9HBKFJ"
+    "B09D9HBKFJ",
+    "B0G1MFQ94X",
+    "B01M6ZFBFQ",
+    "B00EKPVT10",
+    "B073RPMNL5"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_166ff34165c6eb",
+      "title": "Mochila Helly Hansen Loke Unisex (25L, Compartimento Portátil) | Negro",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/mochila-helly-hansen-loke-unisex-25l-compartimento-portatil-negro-2124176?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=mochila-helly-hansen-loke-unisex-25l-compartimento-portatil-negro-2124176",
+      "affiliate_url": "https://www.amazon.es/dp/B073RPMNL5?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B073RPMNL5",
+      "price": 40.95,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/WvjRM/2124176_1/re/1024x1024/qt/90/2124176_1.jpg",
+      "description": "40,95€ - Amazon La mochila unisex Helly Hansen Loke de 25 litros en color negro (990) se queda en 40,95 € en Amazon, sin necesidad de cupon...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 188,
+      "is_monetized": true,
+      "published_at": "2026-12-20T13:26:56+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "nolodejesescapar_e7d645ef5a8c67",
+      "title": "Descuento Amazon! Juego de brocas y puntas STANLEY STA7205-XJ de 100 piezas a 27€",
+      "source_name": "nolodejesescapar",
+      "original_url": "https://www.amazon.es/dp/B00EKPVT10",
+      "affiliate_url": "https://www.amazon.es/dp/B00EKPVT10?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B00EKPVT10",
+      "price": 27.0,
+      "old_price": 39.31,
+      "discount_pct": 31,
+      "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+      "description": "Maletín STANLEY de 100 piezas con brocas para madera, metal y mampostería, puntas de atornillado, cuatro sierras de corona para madera y un portapuntas magnético. La entrada Descuento Amazon! Juego de brocas y puntas STANLEY STA7205-XJ de 100 piezas a 27€ se publicó primero en No lo dejes escapar .",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 94,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T13:26:59+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "nolodejesescapar_10742614ebcf19",
+      "title": "Ofertón Amazon! Pack de 100 perchas de terciopelo Amazon Basics a 13,8€",
+      "source_name": "nolodejesescapar",
+      "original_url": "https://www.amazon.es/dp/B01M6ZFBFQ",
+      "affiliate_url": "https://www.amazon.es/dp/B01M6ZFBFQ?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B01M6ZFBFQ",
+      "price": 13.8,
+      "old_price": 27.94,
+      "discount_pct": 51,
+      "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+      "description": "Pack de 100 perchas de terciopelo marfil para camisas y vestidos, con perfil fino, muescas antideslizantes y capacidad de carga de hasta 4,5 kg. La entrada Ofertón Amazon! Pack de 100 perchas de terciopelo Amazon Basics a 13,8€ se publicó primero en No lo dejes escapar .",
+      "category": "deporte_salud",
+      "category_label": "Deporte y Cuidado",
+      "category_emoji": "🏃",
+      "score": 98,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T13:26:59+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "nolodejesescapar_f06b1a187bae0e",
       "title": "Ofertón Amazon! Plancha de vapor vertical Philips 3000 STH3010/70 de mano, plegable y de 1000 W a 25,6€",
@@ -509,8 +593,8 @@
     }
   ],
   "stats": {
-    "total_published": 15,
+    "total_published": 18,
     "total_shorts": 3,
-    "last_run_utc": "2026-12-20T13:26:22+00:00"
+    "last_run_utc": "2026-12-20T13:27:07+00:00"
   }
 }
