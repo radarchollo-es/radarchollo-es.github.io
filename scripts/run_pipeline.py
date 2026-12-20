@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,8 +26,10 @@ from src.filter_engine import classify_and_score
 from src.media.video_generator import generate_short_video
 from src.models import Deal
 from src.publishers.bluesky_pub import publish_to_bluesky
+from src.publishers.meta_pub import publish_to_facebook_reel, publish_to_instagram_reel
 from src.publishers.pinterest_pub import publish_to_pinterest
 from src.publishers.telegram_pub import publish_to_telegram
+from src.publishers.tiktok_pub import publish_to_tiktok
 from src.publishers.x_pub import publish_to_x
 from src.publishers.youtube_pub import upload_youtube_short
 from src.site_generator import generate_site
@@ -169,6 +173,33 @@ def run_deals_pipeline(
     return len(selected)
 
 
+def _host_mp4_for_social_apis(video_path: Path) -> str:
+    """Sube el MP4 como asset público temporal en un Release fijo de GitHub (0€) para IG/FB/TikTok."""
+    repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+    token = os.getenv("GITHUB_TOKEN", "").strip()
+    if not (repo and token):
+        return ""
+    tag = "latest-spot"
+    asset_name = "spot.mp4"
+    env = {**os.environ, "GH_TOKEN": token}
+    # Crear release si no existe y reemplazar spot.mp4
+    subprocess.run(
+        ["gh", "release", "create", tag, "--repo", repo, "--title", "Último vídeo-spot", "--notes", "Asset temporal para Instagram/Facebook/TikTok"],
+        env=env,
+        capture_output=True,
+    )
+    res = subprocess.run(
+        ["gh", "release", "upload", tag, f"{video_path}#{asset_name}", "--repo", repo, "--clobber"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode == 0:
+        return f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
+    print(f"[WARN Release Asset] {res.stderr[:200]}")
+    return ""
+
+
 def run_short_pipeline(
     settings: Settings,
     storage: DealStorage,
@@ -177,7 +208,7 @@ def run_short_pipeline(
     pref_min = int(settings.brand.get("short_preferred_min_discount", 60))
     deal = storage.pick_best_deal_for_short(preferred_min_discount=pref_min)
     if deal is None:
-        print("▶ No hay chollos pendientes para generar YouTube Short.")
+        print("▶ No hay chollos pendientes para generar vídeo-spot.")
         return 0
 
     print(f"▶ Generando Short automático para: {deal.title} (Score {deal.score})")
@@ -185,8 +216,28 @@ def run_short_pipeline(
     print(f"  · Tarjeta generada: {card_path}")
 
     if video_path:
+        published_any = False
+
+        # 1. YouTube Shorts
         video_id = upload_youtube_short(video_path, deal, settings, dry_run=dry_run)
-        if video_id and not dry_run:
+        if video_id:
+            published_any = True
+
+        # 2. Instagram Reels + Facebook Reels + TikTok (requieren URL HTTPS pública del MP4)
+        needs_public_url = (
+            not dry_run
+            and (settings.has_instagram or settings.has_facebook or settings.has_tiktok)
+        )
+        public_video_url = _host_mp4_for_social_apis(video_path) if needs_public_url else ""
+
+        if publish_to_instagram_reel(public_video_url, deal, settings, dry_run=dry_run):
+            published_any = True
+        if publish_to_facebook_reel(public_video_url, deal, settings, dry_run=dry_run):
+            published_any = True
+        if publish_to_tiktok(public_video_url, deal, settings, dry_run=dry_run):
+            published_any = True
+
+        if published_any and not dry_run:
             storage.mark_short_generated(deal.deal_id)
             storage.save()
             return 1

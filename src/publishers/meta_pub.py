@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from ..config import Settings
+from ..copywriter import build_short_script, format_eur
+from ..models import Deal
+
+GRAPH_API = "https://graph.facebook.com/v21.0"
+
+
+def _graph_request(path: str, params: dict[str, str], method: str = "POST") -> dict:
+    url = f"{GRAPH_API}/{path.lstrip('/')}"
+    if method == "GET":
+        qs = urllib.parse.urlencode(params)
+        req = urllib.request.Request(f"{url}?{qs}", method="GET")
+    else:
+        data = urllib.parse.urlencode(params).encode("utf-8")
+        req = urllib.request.Request(url, data=data, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _build_social_caption(deal: Deal, settings: Settings) -> str:
+    meta = build_short_script(deal, settings)
+    price_now = format_eur(deal.price) or "OFERTA"
+    price_old = format_eur(deal.old_price)
+    pct = f"-{deal.discount_pct}% " if deal.discount_pct else ""
+    old_txt = f" (antes {price_old})" if price_old else ""
+    tg = settings.telegram_channel_id or "@RadarChollo_es"
+    site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
+
+    return (
+        f"🚨 {pct}{meta['short_name']} por {price_now}{old_txt} en {deal.merchant}\n\n"
+        f"👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba.\n"
+        f"📲 Enlace directo en nuestro Telegram ({tg}) y en la bio ({site})\n\n"
+        f"#chollos #ofertas #amazon #descuentos #ahorro #chollosespaña #radarchollo"
+    )
+
+
+def publish_to_facebook_reel(
+    public_video_url: str,
+    deal: Deal,
+    settings: Settings,
+    dry_run: bool = False,
+) -> str | None:
+    """Publica el vídeo-spot MP4 en la Página de Facebook vía Meta Graph API oficial."""
+    if dry_run or not settings.has_facebook or not public_video_url:
+        status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
+        print(f"[Facebook:{status}] {deal.title[:55]}...")
+        return None
+
+    caption = _build_social_caption(deal, settings) + f"\n\n🛒 {deal.target_url}"
+    try:
+        res = _graph_request(
+            f"{settings.fb_page_id}/videos",
+            {
+                "file_url": public_video_url,
+                "description": caption,
+                "access_token": settings.meta_access_token,
+            },
+            method="POST",
+        )
+        vid_id = res.get("id")
+        print(f"[OK Facebook] Vídeo publicado en Página (id={vid_id})")
+        return vid_id
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        print(f"[ERROR Facebook] HTTP {exc.code}: {body[:300]}")
+        return None
+    except Exception as exc:
+        print(f"[ERROR Facebook] {exc}")
+        return None
+
+
+def publish_to_instagram_reel(
+    public_video_url: str,
+    deal: Deal,
+    settings: Settings,
+    dry_run: bool = False,
+) -> str | None:
+    """Publica el vídeo-spot MP4 como Instagram Reel vía Meta Graph API oficial."""
+    if dry_run or not settings.has_instagram or not public_video_url:
+        status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
+        print(f"[Instagram Reels:{status}] {deal.title[:55]}...")
+        return None
+
+    caption = _build_social_caption(deal, settings)
+    try:
+        # 1. Crear contenedor de Reel
+        container = _graph_request(
+            f"{settings.ig_user_id}/media",
+            {
+                "media_type": "REELS",
+                "video_url": public_video_url,
+                "caption": caption,
+                "share_to_feed": "true",
+                "access_token": settings.meta_access_token,
+            },
+            method="POST",
+        )
+        creation_id = container.get("id")
+        if not creation_id:
+            print(f"[ERROR Instagram] Sin creation_id: {container}")
+            return None
+
+        # 2. Esperar a que Meta procese el vídeo (máx ~90s)
+        for _ in range(18):
+            time.sleep(5)
+            status_res = _graph_request(
+                creation_id,
+                {"fields": "status_code", "access_token": settings.meta_access_token},
+                method="GET",
+            )
+            code = status_res.get("status_code", "")
+            if code == "FINISHED":
+                break
+            if code == "ERROR":
+                print(f"[ERROR Instagram] Fallo procesando vídeo: {status_res}")
+                return None
+
+        # 3. Publicar Reel en el feed y pestaña Reels
+        pub = _graph_request(
+            f"{settings.ig_user_id}/media_publish",
+            {
+                "creation_id": creation_id,
+                "access_token": settings.meta_access_token,
+            },
+            method="POST",
+        )
+        media_id = pub.get("id")
+        print(f"[OK Instagram Reel] Publicado (media_id={media_id})")
+        return media_id
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        print(f"[ERROR Instagram] HTTP {exc.code}: {body[:300]}")
+        return None
+    except Exception as exc:
+        print(f"[ERROR Instagram] {exc}")
+        return None

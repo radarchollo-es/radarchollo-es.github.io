@@ -88,11 +88,11 @@ class DealStorage:
             return None
         candidates.sort(
             key=lambda d: (
+                d.is_monetized,
                 (d.discount_pct or 0) >= preferred_min_discount,
                 (d.discount_pct or 0) >= 45,
                 d.old_price is not None and d.price is not None,
                 bool(d.image_url),
-                d.is_monetized,
                 d.discount_pct or 0,
                 d.score,
             ),

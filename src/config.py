@@ -48,6 +48,11 @@ class Settings:
     youtube_client_id: str
     youtube_client_secret: str
     youtube_refresh_token: str
+    meta_access_token: str
+    fb_page_id: str
+    ig_user_id: str
+    tiktok_access_token: str
+    tiktok_direct_publish: bool
     site_url: str
     telegram_channel_url: str
 
@@ -79,6 +84,18 @@ class Settings:
     def has_youtube(self) -> bool:
         return all([self.youtube_client_id, self.youtube_client_secret, self.youtube_refresh_token])
 
+    @property
+    def has_facebook(self) -> bool:
+        return bool(self.meta_access_token and self.fb_page_id)
+
+    @property
+    def has_instagram(self) -> bool:
+        return bool(self.meta_access_token and self.ig_user_id)
+
+    @property
+    def has_tiktok(self) -> bool:
+        return bool(self.tiktok_access_token)
+
 
 def load_settings() -> Settings:
     load_dotenv()
@@ -106,6 +123,11 @@ def load_settings() -> Settings:
         youtube_client_id=os.getenv("YOUTUBE_CLIENT_ID", "").strip(),
         youtube_client_secret=os.getenv("YOUTUBE_CLIENT_SECRET", "").strip(),
         youtube_refresh_token=os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip(),
+        meta_access_token=os.getenv("META_ACCESS_TOKEN", "").strip(),
+        fb_page_id=os.getenv("FB_PAGE_ID", "").strip(),
+        ig_user_id=os.getenv("IG_USER_ID", "").strip(),
+        tiktok_access_token=os.getenv("TIKTOK_ACCESS_TOKEN", "").strip(),
+        tiktok_direct_publish=os.getenv("TIKTOK_DIRECT_PUBLISH", "").strip().lower() in ("1", "true", "yes"),
         site_url=site_url.rstrip("/"),
         telegram_channel_url=tg_url,
     )
