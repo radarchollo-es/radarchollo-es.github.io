@@ -116,7 +116,31 @@
     "chollometro_nuevos_9f1d633b412708",
     "nolodejesescapar_10742614ebcf19",
     "nolodejesescapar_e7d645ef5a8c67",
-    "chollometro_populares_166ff34165c6eb"
+    "chollometro_populares_166ff34165c6eb",
+    "chollometro_populares_b6f1df5c8fce7c",
+    "chollometro_populares_ed38c74492b179",
+    "chollometro_populares_4ebbf3fcddc831",
+    "chollometro_populares_38a5ff318e40ca",
+    "chollometro_populares_456cb2c3516245",
+    "chollometro_populares_24d12b612e3c6a",
+    "chollometro_populares_199ca9123b28fe",
+    "chollometro_populares_9c922e7ff78dee",
+    "chollometro_nuevos_23e429cac269bc",
+    "chollometro_nuevos_fc7b83e73a6fde",
+    "chollometro_nuevos_c17db40a57c355",
+    "chollometro_nuevos_0e67030d54f33d",
+    "chollometro_nuevos_14faac8639a563",
+    "chollometro_nuevos_219c7e4f91da3a",
+    "chollometro_nuevos_9c84d98bc6341d",
+    "chollometro_nuevos_ea7055f1b76236",
+    "chollometro_nuevos_a07a97c1c4cf40",
+    "chollometro_nuevos_cdd3301eff313e",
+    "chollometro_nuevos_d65fa55711bb2d",
+    "chollometro_nuevos_8d39ad77e7a7a8",
+    "chollometro_nuevos_cb6e7ef5f8be1a",
+    "chollometro_populares_4f932a1bf6399d",
+    "chollometro_populares_39330faac2d2e3",
+    "chollometro_nuevos_ec2d7daeb96cc4"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -138,9 +162,88 @@
     "B0G1MFQ94X",
     "B01M6ZFBFQ",
     "B00EKPVT10",
-    "B073RPMNL5"
+    "B073RPMNL5",
+    "B0HK3WKS5G",
+    "B07F5TL1QB",
+    "B0HFDNM1BM",
+    "B0FQFPM2JV"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_nuevos_ec2d7daeb96cc4",
+      "title": "Funda de silicona Apple con MagSafe para iPhone 17 Pro Max (Medianoche)",
+      "source_name": "chollometro_nuevos",
+      "original_url": "https://www.chollometro.com/ofertas/funda-de-silicona-apple-con-magsafe-para-iphone-17-pro-max-medianoche-2124396?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=funda-de-silicona-apple-con-magsafe-para-iphone-17-pro-max-medianoche-2124396",
+      "affiliate_url": "https://www.amazon.es/dp/B0FQFPM2JV?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0FQFPM2JV",
+      "price": 29.99,
+      "old_price": 59.0,
+      "discount_pct": 49,
+      "image_url": "https://static.chollometro.com/threads/raw/HH6xd/2124396_1/re/1024x1024/qt/90/2124396_1.jpg",
+      "description": "29,99€ - Amazon Si te has dejado un buen pico en el iPhone 17 Pro Max pero te dolía pagar casi 60 eurazos por un trozo de silicona con la manzanita, hoy es tu día de suerte. Bajadón en Amazon para la funda oficial de Apple en color Medianoche, perfecta también si te faltaba un regalo resultón antes de Navidad. Es la fu",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 96,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T14:29:24+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_39330faac2d2e3",
+      "title": "Gabardina mujer PIECES Trenchcoat PCSCARLETT (Tallas XS a XXL) | 2 Colores Disponibles (Silver Gray o Brown Lentil)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/gabardina-mujer-pieces-trenchcoat-pcscarlett-tallas-xs-a-xxl-2-colores-disponibles-silver-gray-o-brown-lentil-2124117?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=gabardina-mujer-pieces-trenchcoat-pcscarlett-tallas-xs-a-xxl-2-colores-disponibles-silver-gray-o-brown-lentil-2124117",
+      "affiliate_url": "https://www.amazon.es/dp/B0HFDNM1BM?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0HFDNM1BM",
+      "price": 32.45,
+      "old_price": 64.99,
+      "discount_pct": 50,
+      "image_url": "https://static.chollometro.com/threads/raw/AlR7P/2124117_1/re/1024x1024/qt/90/2124117_1.jpg",
+      "description": "32,45€ - Amazon La gabardina para mujer PIECES Trenchcoat PCSCARLETT baja hasta los 32,45 € frente a su PVP recomendado de 64,99 €</de...",
+      "category": "otros_top",
+      "category_label": "Otros Chollos Top",
+      "category_emoji": "🔥",
+      "score": 100,
+      "community_temp": 215,
+      "is_monetized": true,
+      "published_at": "2026-12-20T14:29:23+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_4f932a1bf6399d",
+      "title": "Cable de carga USB-C a USB-C StarTech de 4 metros, 100 W PD (5 A) con certificación USB-IF",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/cable-de-carga-usb-c-a-usb-c-startech-de-4-metros-100-w-pd-5-a-con-certificacion-usb-if-2124178?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=cable-de-carga-usb-c-a-usb-c-startech-de-4-metros-100-w-pd-5-a-con-certificacion-usb-if-2124178",
+      "affiliate_url": "https://www.amazon.es/dp/B07F5TL1QB?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B07F5TL1QB",
+      "price": 10.3,
+      "old_price": 23.95,
+      "discount_pct": 57,
+      "image_url": "https://static.chollometro.com/threads/raw/oAGZB/2124178_1/re/1024x1024/qt/90/2124178_1.jpg",
+      "description": "10,30€ - Amazon Buen descuento del 57 % en Amazon para este cable extra largo de StarTech (modelo USB2C5C4MW), ideal para cargar el portáti...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 100,
+      "community_temp": 200,
+      "is_monetized": true,
+      "published_at": "2026-12-20T14:29:23+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_166ff34165c6eb",
       "title": "Mochila Helly Hansen Loke Unisex (25L, Compartimento Portátil) | Negro",
@@ -593,8 +696,8 @@
     }
   ],
   "stats": {
-    "total_published": 18,
+    "total_published": 21,
     "total_shorts": 3,
-    "last_run_utc": "2026-12-20T13:27:07+00:00"
+    "last_run_utc": "2026-12-20T14:29:44+00:00"
   }
 }
