@@ -205,7 +205,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_populares_a7dcc6bba2d1fa",
@@ -510,7 +510,7 @@
   ],
   "stats": {
     "total_published": 15,
-    "total_shorts": 1,
-    "last_run_utc": "2026-12-20T13:14:15+00:00"
+    "total_shorts": 2,
+    "last_run_utc": "2026-12-20T13:17:19+00:00"
   }
 }
