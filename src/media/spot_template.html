@@ -509,77 +509,6 @@
        0px  0px 26px rgba(234, 114, 61, 0.9);
   }
 
-  /* ==================== AVATAR PRESENTADOR HIPERREALISTA (V3) ==================== */
-  .host-pip {
-    position: absolute;
-    left: 58px;
-    bottom: 430px;
-    width: 248px;
-    height: 248px;
-    border-radius: 36px;
-    overflow: hidden;
-    border: 4px solid #ea723d;
-    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8), 0 0 38px rgba(234, 114, 61, 0.45);
-    z-index: 25;
-    background: #141418;
-  }
-  .host-pip img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform-origin: center 35%;
-  }
-  .host-pip-badge {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(14, 14, 18, 0.84);
-    border: 1.5px solid rgba(234, 114, 61, 0.75);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .s3-host-hero {
-    position: relative;
-    margin-top: 14px;
-    width: 250px;
-    height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .s3-host-frame {
-    width: 236px;
-    height: 236px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid #ea723d;
-    box-shadow: 0 0 75px rgba(234, 114, 61, 0.65);
-    background: #141418;
-  }
-  .s3-host-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .s3-logo-corner {
-    position: absolute;
-    right: -6px;
-    bottom: -4px;
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
-    object-fit: cover;
-    z-index: 6;
-  }
-
   /* Viñeta cinematográfica */
   .vignette {
     position: absolute;
@@ -629,11 +558,6 @@
       <div class="studio-shadow" id="s1-shadow"></div>
       <div id="s1-media"></div>
     </div>
-
-    <div class="host-pip" id="s1-host-pip">
-      <img id="s1-host-img" alt="Presentador RadarChollo" />
-      <div class="host-pip-badge">RADARCHOLLO</div>
-    </div>
   </section>
 
   <!-- ESCENA 2: PRODUCTO 3D FLOTANTE + PRECIO IMPACTO -->
@@ -662,21 +586,13 @@
       <div class="new-price" id="s2-new-price">52,99€</div>
       <div class="savings-pill" id="s2-savings">AHORRAS 87€</div>
     </div>
-
-    <div class="host-pip" id="s2-host-pip">
-      <img id="s2-host-img" alt="Presentador RadarChollo" />
-      <div class="host-pip-badge">¡MIRA ESTO!</div>
-    </div>
   </section>
 
   <!-- ESCENA 3: MENCIONA · COMPARTE · GUARDA + ENLACE -->
   <section class="scene" id="scene3">
-    <div class="s3-host-hero" id="s3-logo-wrap">
+    <div class="s3-logo-wrap" id="s3-logo-wrap">
       <div class="s3-logo-ring" id="s3-ring"></div>
-      <div class="s3-host-frame" id="s3-host-frame">
-        <img id="s3-host-img" alt="Presentador RadarChollo" />
-      </div>
-      <img class="s3-logo-corner" id="s3-logo" alt="RadarChollo" />
+      <img class="s3-logo" id="s3-logo" alt="RadarChollo" />
     </div>
     <div class="s3-headline" id="s3-headline">ANTES DE QUE <span>SUBA</span></div>
 
@@ -755,22 +671,6 @@ const particles = Array.from({ length: 48 }, (_, i) => {
   } else {
     document.getElementById('hud-logo').style.display = 'none';
     document.getElementById('s3-logo').style.display = 'none';
-  }
-
-  if (d.presenter_hook_uri) {
-    document.getElementById('s1-host-img').src = d.presenter_hook_uri;
-  } else {
-    document.getElementById('s1-host-pip').style.display = 'none';
-  }
-  if (d.presenter_deal_uri) {
-    document.getElementById('s2-host-img').src = d.presenter_deal_uri;
-  } else {
-    document.getElementById('s2-host-pip').style.display = 'none';
-  }
-  if (d.presenter_cta_uri) {
-    document.getElementById('s3-host-img').src = d.presenter_cta_uri;
-  } else {
-    document.getElementById('s3-host-frame').style.display = 'none';
   }
 
   document.getElementById('s1-eyebrow-text').textContent = d.hook_eyebrow || 'ALERTA DE CHOLLO';
@@ -957,16 +857,6 @@ window.renderAt = function(t) {
     s1Media.style.transform = `translateY(${((1 - pProd) * 90 + floatY).toFixed(1)}px) scale(${(0.84 + 0.18 * pProd).toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
     const shadowScale = 0.92 + (floatY / 14) * 0.08;
     document.getElementById('s1-shadow').style.transform = `scaleX(${shadowScale.toFixed(3)})`;
-
-    // Presentador reacción sorpresa entrando con zoom vivo
-    const h1P = easeOutBack((t - 0.16) / 0.42);
-    const h1Pip = document.getElementById('s1-host-pip');
-    if (h1Pip) {
-      h1Pip.style.opacity = clamp01((t - 0.12) / 0.18).toFixed(3);
-      h1Pip.style.transform = `translateY(${((1 - h1P) * 70).toFixed(1)}px) scale(${(0.75 + 0.25 * h1P).toFixed(3)})`;
-      const h1Img = document.getElementById('s1-host-img');
-      if (h1Img) h1Img.style.transform = `scale(${(1.02 + t * 0.025).toFixed(3)})`;
-    }
   } else {
     s1.style.opacity = '0';
   }
@@ -1005,17 +895,6 @@ window.renderAt = function(t) {
     const savEl = document.getElementById('s2-savings');
     savEl.style.opacity = clamp01((t - (tSlam + 0.16)) / 0.16).toFixed(3);
     savEl.style.transform = `scale(${(0.55 + 0.45 * savP).toFixed(3)})`;
-
-    // Presentador señalando hacia arriba con pulso al ritmo de la voz
-    const h2P = easeOutBack((dt - 0.18) / 0.42);
-    const h2Pip = document.getElementById('s2-host-pip');
-    if (h2Pip) {
-      const talkPulse = 1.0 + 0.025 * Math.abs(Math.sin(t * 7.2));
-      h2Pip.style.opacity = clamp01((dt - 0.14) / 0.18).toFixed(3);
-      h2Pip.style.transform = `translateY(${((1 - h2P) * 60).toFixed(1)}px) scale(${(0.78 + 0.22 * h2P).toFixed(3)})`;
-      const h2Img = document.getElementById('s2-host-img');
-      if (h2Img) h2Img.style.transform = `scale(${(1.02 * talkPulse + dt * 0.012).toFixed(3)})`;
-    }
   } else {
     s2.style.opacity = '0';
   }
