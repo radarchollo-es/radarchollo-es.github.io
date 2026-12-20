@@ -35,7 +35,30 @@
     "chollometro_nuevos_e3a55ca3d7343a",
     "chollometro_populares_6fc01628c14514",
     "chollometro_populares_6652d607a50278",
-    "chollometro_populares_bd4f5ea2f7f53e"
+    "chollometro_populares_bd4f5ea2f7f53e",
+    "chollometro_populares_5d5348d3541612",
+    "chollometro_populares_50cb52485e628e",
+    "chollometro_populares_60b7d246dadce9",
+    "chollometro_populares_df030bb196c0c8",
+    "chollometro_populares_a00fc3a9bc31fb",
+    "chollometro_populares_bd47899ba58560",
+    "chollometro_populares_451df6e307a08c",
+    "chollometro_nuevos_23396ad1024480",
+    "chollometro_nuevos_908ec208a34f29",
+    "chollometro_nuevos_47fac1fd16b33d",
+    "chollometro_nuevos_1f2facfc5a479b",
+    "chollometro_nuevos_b1a11afc02b5f7",
+    "chollometro_nuevos_93ad37913cf83d",
+    "chollometro_nuevos_3f6e78e36cdff0",
+    "chollometro_nuevos_fd94e787763a40",
+    "chollometro_nuevos_b1e3a75b950405",
+    "chollometro_nuevos_2a22c278b9603a",
+    "chollometro_nuevos_4e38216f00711f",
+    "chollometro_nuevos_a85207f47abc3e",
+    "chollometro_nuevos_4dacf6143cf8f8",
+    "chollometro_populares_9ff1e331490b75",
+    "chollometro_populares_d63ebe3d8c62e5",
+    "chollometro_populares_a7dcc6bba2d1fa"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -45,9 +68,87 @@
     "B0DXQ95XCY",
     "B07YJHS7NB",
     "B009VLRX1S",
-    "B0DNJM35NR"
+    "B0DNJM35NR",
+    "B0BK9YC3YK",
+    "B0B984Y76P",
+    "B08Q8NGSZG"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_a7dcc6bba2d1fa",
+      "title": "Bosch Professional 25x Discos",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/bosch-professional-25x-discos-2124099?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=bosch-professional-25x-discos-2124099",
+      "affiliate_url": "https://www.amazon.es/dp/B08Q8NGSZG?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B08Q8NGSZG",
+      "price": 14.18,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/OgzG9/2124099_1/re/150x150/qt/55/2124099_1.jpg",
+      "description": "14,18€ - Amazon Bosch Professional 25x Discos de fibra Expert R782 Prisma Ceramic (para Acero, Láminas de acero inoxidable, Ø 180 mm, grano 120, accesorios Amoladora pequeña...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 87,
+      "community_temp": 215,
+      "is_monetized": true,
+      "published_at": "2026-12-20T12:06:40+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_d63ebe3d8c62e5",
+      "title": "Tarjeta microSD SanDisk 1TB Edición Pokémon Snorlax (Licencia Oficial Nintendo Switch)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/tarjeta-microsd-sandisk-1tb-edicion-pokemon-snorlax-licencia-oficial-nintendo-switch-2120387?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=tarjeta-microsd-sandisk-1tb-edicion-pokemon-snorlax-licencia-oficial-nintendo-switch-2120387",
+      "affiliate_url": "https://www.amazon.es/dp/B0B984Y76P?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0B984Y76P",
+      "price": 157.05,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/Zm2J9/2120387_1/re/150x150/qt/55/2120387_1.jpg",
+      "description": "157,05€ - Amazon UNA ASOCIACIÓN OFICIAL Y CON LINCENCIA: SanDisk es un socio con licencia oficial de Pokémon Company International. DISEÑOS ICÓNICOS: En función de la capac...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 87,
+      "community_temp": 182,
+      "is_monetized": true,
+      "published_at": "2026-12-20T12:06:40+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_9ff1e331490b75",
+      "title": "Ankora : Lost Days & Deiland: Pocket Planet - Collector's Edition - Nintendo Switch",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/ankora-lost-days-deiland-pocket-planet-collectors-edition-nintendo-switch-2124220?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ankora-lost-days-deiland-pocket-planet-collectors-edition-nintendo-switch-2124220",
+      "affiliate_url": "https://www.amazon.es/dp/B0BK9YC3YK?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0BK9YC3YK",
+      "price": 29.99,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/cGhkS/2124220_1/re/150x150/qt/55/2124220_1.jpg",
+      "description": "29,99€ - Amazon Incluye Dos Juegos, Ankora: Lost Days y Deiland: Pocket Planet ANKORA LOST DAYS Usa el martillo para construir estructuras, la pala pa...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 93,
+      "community_temp": 218,
+      "is_monetized": true,
+      "published_at": "2026-12-20T12:06:40+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_bd4f5ea2f7f53e",
       "title": "Duncan Dhu 40 Cd",
@@ -275,8 +376,8 @@
     }
   ],
   "stats": {
-    "total_published": 9,
+    "total_published": 12,
     "total_shorts": 0,
-    "last_run_utc": "2026-12-20T11:15:25+00:00"
+    "last_run_utc": "2026-12-20T12:06:49+00:00"
   }
 }
