@@ -140,7 +140,25 @@
     "chollometro_nuevos_cb6e7ef5f8be1a",
     "chollometro_populares_4f932a1bf6399d",
     "chollometro_populares_39330faac2d2e3",
-    "chollometro_nuevos_ec2d7daeb96cc4"
+    "chollometro_nuevos_ec2d7daeb96cc4",
+    "ofertitas_5b415a645f5059",
+    "blogdechollos_aa3f4017a3162c",
+    "blogdechollos_1d3afa259eb351",
+    "chollometro_populares_9f6b50ae06bae5",
+    "chollometro_populares_9a9128358ed82d",
+    "chollometro_populares_5eb52c852cf314",
+    "chollometro_populares_46aecf246ca637",
+    "chollometro_populares_9422fa783cc04d",
+    "chollometro_populares_9a140da66832cf",
+    "chollometro_nuevos_61d9cd2736d6e0",
+    "chollometro_nuevos_1a74f903cd8055",
+    "chollometro_nuevos_1f9c735d1f6200",
+    "chollometro_nuevos_4d1b5fd840ddb7",
+    "compradiccion_4abefed9f9fffe",
+    "nolodejesescapar_c37653bdfdbf19",
+    "chollometro_populares_8e9a3dbfabde86",
+    "chollometro_nuevos_86fbe825145b56",
+    "chollometro_populares_3754f08b39044a"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -166,9 +184,88 @@
     "B0HK3WKS5G",
     "B07F5TL1QB",
     "B0HFDNM1BM",
-    "B0FQFPM2JV"
+    "B0FQFPM2JV",
+    "B0H634CFSV",
+    "B0DMTH73ZC",
+    "B0G4LLGCQ4",
+    "B082MCMX2X"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_3754f08b39044a",
+      "title": "Marc Jacobs The Large Tote - Bag Mujer",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/marc-jacobs-the-large-tote-bag-mujer-2124380?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=marc-jacobs-the-large-tote-bag-mujer-2124380",
+      "affiliate_url": "https://www.amazon.es/dp/B082MCMX2X?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B082MCMX2X",
+      "price": 165.0,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/6qbdz/2124380_1/re/1024x1024/qt/90/2124380_1.jpg",
+      "description": "165€ - Amazon Lienzo de algodón Cierre superior con cremallera Mango superior Correa de hombro ajustable y extraíble</...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 88,
+      "community_temp": 195,
+      "is_monetized": true,
+      "published_at": "2026-12-20T15:17:54+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_nuevos_86fbe825145b56",
+      "title": "Pizarra Led Luminosa Portátil para Niños, Tableta de Dibujo con 8 Colores y 6 Efectos de Luz",
+      "source_name": "chollometro_nuevos",
+      "original_url": "https://www.chollometro.com/ofertas/pizarra-led-luminosa-portatil-para-ninos-tableta-de-dibujo-con-8-colores-y-6-efectos-de-luz-2124453?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=pizarra-led-luminosa-portatil-para-ninos-tableta-de-dibujo-con-8-colores-y-6-efectos-de-luz-2124453",
+      "affiliate_url": "https://www.amazon.es/dp/B0G4LLGCQ4?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0G4LLGCQ4",
+      "price": 17.99,
+      "old_price": 29.99,
+      "discount_pct": 40,
+      "image_url": "https://static.chollometro.com/threads/raw/gWT6T/2124453_1/re/1024x1024/qt/90/2124453_1.jpg",
+      "description": "17,99€ - Amazon Pizarra Led Luminosa Portátil para Niños, Tableta de Dibujo con 8 Colores y 6 Efectos de Luz. Precio: 17,99 €. Referencia de Amazon: 29,99 €. Ahorro frente a esa referencia: 12,00 € (40,01 %). Características: • Marca: Solorage • Material: Acrílico • Peso: 850 g • Fabricante: Shenzhen Suoruier Energy Te",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 88,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T15:17:54+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_8e9a3dbfabde86",
+      "title": "Merrell J068280 Zapatillas para Carreras de montañaMujer",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/merrell-j068280-zapatillas-para-carreras-de-montanamujer-2124039?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=merrell-j068280-zapatillas-para-carreras-de-montanamujer-2124039",
+      "affiliate_url": "https://www.amazon.es/dp/B0DMTH73ZC?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0DMTH73ZC",
+      "price": 55.0,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/V9t3d/2124039_1/re/1024x1024/qt/90/2124039_1.jpg",
+      "description": "55€ - Amazon MERRELL, SHOE, FEMENINO, ADULTO, MORPHLITE BLACK. Botines internos para un ajuste seguro Forro de malla transpirable 100% reciclado ...",
+      "category": "deporte_salud",
+      "category_label": "Deporte y Cuidado",
+      "category_emoji": "🏃",
+      "score": 90,
+      "community_temp": 262,
+      "is_monetized": true,
+      "published_at": "2026-12-20T15:17:54+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_nuevos_ec2d7daeb96cc4",
       "title": "Funda de silicona Apple con MagSafe para iPhone 17 Pro Max (Medianoche)",
@@ -696,8 +793,8 @@
     }
   ],
   "stats": {
-    "total_published": 21,
+    "total_published": 24,
     "total_shorts": 3,
-    "last_run_utc": "2026-12-20T14:29:44+00:00"
+    "last_run_utc": "2026-12-20T15:18:06+00:00"
   }
 }
