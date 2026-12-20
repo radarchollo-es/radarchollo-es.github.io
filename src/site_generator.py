@@ -133,6 +133,7 @@ def generate_site(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{brand} — Chollos, Ofertas y Mínimos Históricos Hoy</title>
   <meta name="description" content="{tagline}" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="alternate" type="application/rss+xml" title="{brand} RSS" href="feed.xml" />
   <style>
     :root {{
@@ -159,6 +160,11 @@ def generate_site(
       border-bottom: 1px solid var(--border);
       padding: 2.2rem 1.2rem 1.8rem;
       text-align: center;
+    }}
+    .brand-logo {{
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); margin-bottom: 0.6rem;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
     }}
     .brand-title {{ font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em; }}
     .brand-title span {{ color: var(--gold); }}
@@ -281,7 +287,8 @@ def generate_site(
 </head>
 <body>
   <header>
-    <h1 class="brand-title">⚡ {brand}<span>.</span></h1>
+    <img class="brand-logo" src="logo.jpg" alt="{brand}" />
+    <h1 class="brand-title">{brand}<span>.</span></h1>
     <p class="tagline">{tagline}</p>
     {tg_cta_html}
     <div class="meta-bar">Última actualización automática: {updated} · {len(deals)} chollos activos</div>
