@@ -23,6 +23,9 @@ from .sound_design import generate_commercial_bed_and_sfx
 
 TEMPLATE_PATH = Path(__file__).resolve().parent / "spot_template.html"
 LOGO_PATH = BASE_DIR / "assets" / "radarchollo_logo.jpg"
+PRESENTER_HOOK_PATH = BASE_DIR / "assets" / "presenter_hook.jpg"
+PRESENTER_DEAL_PATH = BASE_DIR / "assets" / "presenter_deal.jpg"
+PRESENTER_CTA_PATH = BASE_DIR / "assets" / "presenter_cta.jpg"
 FFMPEG_DUR_RE = re.compile(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)")
 
 
@@ -433,6 +436,9 @@ def generate_short_video(
     spot_data = {
         "brand_name": settings.brand_name,
         "logo_uri": _file_to_data_uri(LOGO_PATH),
+        "presenter_hook_uri": _file_to_data_uri(PRESENTER_HOOK_PATH),
+        "presenter_deal_uri": _file_to_data_uri(PRESENTER_DEAL_PATH),
+        "presenter_cta_uri": _file_to_data_uri(PRESENTER_CTA_PATH),
         "product_uri": product_uri,
         "is_cutout": is_cutout,
         "short_name": meta["short_name"],
