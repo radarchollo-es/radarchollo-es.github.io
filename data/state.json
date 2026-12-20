@@ -239,7 +239,32 @@
     "chollometro_nuevos_1b49d856e18c0a",
     "chollometro_populares_fd107930f85148",
     "chollometro_populares_1454a83c315b7f",
-    "chollometro_populares_efec39d0e8eaf1"
+    "chollometro_populares_efec39d0e8eaf1",
+    "ofertitas_232018e9bc3f5b",
+    "ofertitas_47219a18983482",
+    "ofertitas_24ae240a2c4d66",
+    "ofertitas_1679bbf30db1e7",
+    "ofertitas_4770e95fa9c48d",
+    "ofertitas_fa41e5d656f733",
+    "ofertitas_8e203111e762d3",
+    "ofertitas_304a5eb6a1dff7",
+    "ofertitas_68e1d971340f5d",
+    "blogdechollos_97bf7268b7ab2b",
+    "chollometro_populares_5e439f16731d1c",
+    "chollometro_populares_d803b276c9323c",
+    "chollometro_populares_6468da4f3153f3",
+    "chollometro_nuevos_84318a41975d6d",
+    "chollometro_nuevos_c9789478fff64b",
+    "chollometro_nuevos_6e3fc0671ab2dc",
+    "chollometro_nuevos_16a1f877845b14",
+    "chollometro_nuevos_a3fb15bffd7afc",
+    "chollometro_nuevos_57322a7f58a51e",
+    "chollometro_nuevos_cb65b93f32e6df",
+    "chollometro_nuevos_0d30518efb7e56",
+    "chollometro_nuevos_8f547cbbbfcde1",
+    "chollometro_nuevos_f16602b3aef183",
+    "chollometro_populares_9c444c9466353d",
+    "chollometro_populares_04183bf4490e4c"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -283,9 +308,88 @@
     "B07114FF4F",
     "B0F1GBJR7R",
     "B0GR1BK7GS",
-    "B0DJ9L87GR"
+    "B0DJ9L87GR",
+    "B0DJ16JGNT",
+    "B00NQ4LS5I",
+    "B0D23VW9VB",
+    "B0DCCCG2G9"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_04183bf4490e4c",
+      "title": "Taurus - Grill Eléctrico 1500W, Apertura 180°, Antiadherente, Termostato | 1500 W de potencia Apertura 180º Termostato regulable",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/taurus-grill-electrico-1500w-apertura-180-antiadherente-termostato-1500-w-de-potencia-apertura-180o-termostato-regulable-2124444?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=taurus-grill-electrico-1500w-apertura-180-antiadherente-termostato-1500-w-de-potencia-apertura-180o-termostato-regulable-2124444",
+      "affiliate_url": "https://www.amazon.es/dp/B0DCCCG2G9?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0DCCCG2G9",
+      "price": 35.0,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/rAjQs/2124444_1/re/1024x1024/qt/90/2124444_1.jpg",
+      "description": "35€ - Amazon POTENCIA Y DIMENSIONES】 1500W de potencia para una cocción rápida y uniforme en placas de 27,5 x 17,3 cm ideales para cualquier comida 【TAPA BASCULANTE Y A...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 96,
+      "community_temp": 228,
+      "is_monetized": true,
+      "published_at": "2026-12-20T20:14:09+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_9c444c9466353d",
+      "title": "Camiseta Under Armour Tech 2.0 Novelty Hombre (Tallas M a XXL) | 2 Colores Disponibles (Color Negro o Carbon)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/camiseta-under-armour-tech-20-novelty-hombre-tallas-m-a-xxl-2-colores-disponibles-color-negro-o-carbon-2124624?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=camiseta-under-armour-tech-20-novelty-hombre-tallas-m-a-xxl-2-colores-disponibles-color-negro-o-carbon-2124624",
+      "affiliate_url": "https://www.amazon.es/dp/B07815BPLM?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B07815BPLM",
+      "price": 14.97,
+      "old_price": 29.94,
+      "discount_pct": 50,
+      "image_url": "https://static.chollometro.com/threads/raw/NE3fE/2124624_1/re/1024x1024/qt/90/2124624_1.jpg",
+      "description": "14,97€ - Amazon La camiseta técnica de manga corta Under Armour Tech 2.0 Novelty para hombre baja a 14,97€, 50% de descuento respecto a su ...",
+      "category": "otros_top",
+      "category_label": "Otros Chollos Top",
+      "category_emoji": "🔥",
+      "score": 98,
+      "community_temp": 199,
+      "is_monetized": true,
+      "published_at": "2026-12-20T20:14:09+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_nuevos_f16602b3aef183",
+      "title": "Ring Cámara exterior Plus 2K con enchufe (Outdoor Camera Plus) vídeo gran angular por 39,99 €",
+      "source_name": "chollometro_nuevos",
+      "original_url": "https://www.chollometro.com/ofertas/ring-camara-exterior-plus-2k-con-enchufe-outdoor-camera-plus-video-gran-angular-por-3999-eur-2124701?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=ring-camara-exterior-plus-2k-con-enchufe-outdoor-camera-plus-video-gran-angular-por-3999-eur-2124701",
+      "affiliate_url": "https://www.amazon.es/dp/B0D23VW9VB?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0D23VW9VB",
+      "price": 39.99,
+      "old_price": 89.99,
+      "discount_pct": 56,
+      "image_url": "https://static.chollometro.com/threads/raw/viMRB/2124701_1/re/1024x1024/qt/90/2124701_1.jpg",
+      "description": "39,99€ - Amazon La Ring Cámara exterior Plus 2K con enchufe baja a precio de derribo en Amazon. 39,99 € frente a una media de 77,34 € en los últimos 90 días según Keepa, donde además figura como su precio más bajo registrado. Su precio habitual es 89,99 €. Vendida por Amazon. ⭐ PUNTOS CLAVE: vídeo 2K de gran angular, v",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 100,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T20:14:10+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_efec39d0e8eaf1",
       "title": "Puma Milenio Tech Suede ZapatillasUnisex Adulto",
@@ -1188,8 +1292,8 @@
     }
   ],
   "stats": {
-    "total_published": 36,
+    "total_published": 39,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-20T19:22:58+00:00"
+    "last_run_utc": "2026-12-20T20:14:26+00:00"
   }
 }
