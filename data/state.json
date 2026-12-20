@@ -176,7 +176,22 @@
     "chollometro_nuevos_48cc0694a432cd",
     "chollometro_nuevos_a0af5d96214644",
     "chollometro_populares_6518bec16ef9e4",
-    "chollometro_populares_d5782556bb10a6"
+    "chollometro_populares_d5782556bb10a6",
+    "chollometro_populares_45153ad04c2e91",
+    "chollometro_populares_039cb5c936e92b",
+    "chollometro_populares_74579b790a1687",
+    "chollometro_populares_9023cbbe04f44f",
+    "chollometro_populares_88dc7b5b187856",
+    "chollometro_nuevos_dc1250d4979e49",
+    "chollometro_nuevos_fc2324bc562344",
+    "chollometro_nuevos_9ca2edd187ce3d",
+    "chollometro_nuevos_2841c9cde0fb1e",
+    "chollometro_nuevos_ae5a65d75f4a5e",
+    "chollometro_nuevos_197ef91b863139",
+    "chollometro_nuevos_f94825e5b3711e",
+    "chollometro_nuevos_537500bb73ed7f",
+    "chollometro_populares_3183bb90e043f5",
+    "chollometro_populares_6b3a29b8c0c009"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -208,9 +223,90 @@
     "B0G4LLGCQ4",
     "B082MCMX2X",
     "B0HL93W991",
-    "B0CGM9NKGF"
+    "B0CGM9NKGF",
+    "B0GD6TS8PG",
+    "B0DZCSDVZ2",
+    "B081DDWBB6",
+    "B0GYX14VVZ",
+    "B0H9WP9S24",
+    "B09CD1SZ4P"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_6b3a29b8c0c009",
+      "title": "Caja para PC ATX ASUS Prime AP303 Mesh",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/caja-para-pc-atx-asus-prime-ap303-mesh-2124426?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=caja-para-pc-atx-asus-prime-ap303-mesh-2124426",
+      "affiliate_url": "https://www.amazon.es/dp/B09CD1SZ4P?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B09CD1SZ4P",
+      "price": 50.38,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/9QEPi/2124426_1/re/1024x1024/qt/90/2124426_1.jpg",
+      "description": "50,38€ - Amazon La caja semitorre ASUS Prime AP303 Mesh en acabado blanco combina un formato compacto de 44 litros con paneles de malla orientados al flujo de aire, compatibili...",
+      "category": "otros_top",
+      "category_label": "Otros Chollos Top",
+      "category_emoji": "🔥",
+      "score": 80,
+      "community_temp": 200,
+      "is_monetized": true,
+      "published_at": "2026-12-20T17:30:44+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_3183bb90e043f5",
+      "title": "Robot Aspirador y Friegasuelos, 20000Pa, Autovaciado, Lavado Mopa con Elevación, Evasión IA Obstáculo, Navegación LiDAR, 0% Enredos Mascotas",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/robot-aspirador-y-friegasuelos-20000pa-autovaciado-lavado-mopa-con-elevacion-evasion-ia-obstaculo-navegacion-lidar-0-enredos-mascotas-2117697?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=robot-aspirador-y-friegasuelos-20000pa-autovaciado-lavado-mopa-con-elevacion-evasion-ia-obstaculo-navegacion-lidar-0-enredos-mascotas-2117697",
+      "affiliate_url": "https://www.amazon.es/dp/B0H9WP9S24?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H9WP9S24",
+      "price": 299.99,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/4nPz3/2117697_1/re/1024x1024/qt/90/2117697_1.jpg",
+      "description": "299,99€ - Amazon 【Estación todo en uno para una limpieza sin manos】Actualiza a un robot aspirador inteligente con estación de autovaciado y lavado. El FAMIVAC R50 lava y seca au...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 90,
+      "community_temp": 189,
+      "is_monetized": true,
+      "published_at": "2026-12-20T17:30:44+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_nuevos_537500bb73ed7f",
+      "title": "Tablet Octa-Core con Funda, Teclado y Ratón-Negro",
+      "source_name": "chollometro_nuevos",
+      "original_url": "https://www.chollometro.com/ofertas/tablet-octa-core-con-funda-teclado-y-raton-negro-2124554?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=tablet-octa-core-con-funda-teclado-y-raton-negro-2124554",
+      "affiliate_url": "https://www.amazon.es/dp/B0GYX14VVZ?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0GYX14VVZ",
+      "price": 89.99,
+      "old_price": 199.0,
+      "discount_pct": 55,
+      "image_url": "https://static.chollometro.com/threads/raw/WMcOX/2124554_1/re/1024x1024/qt/90/2124554_1.jpg",
+      "description": "89,99€ - Amazon Tablet Octa-Core con Funda, Teclado y Ratón-Negro. Precio: 89,99 €. Referencia de Amazon: 199,00 €. Ahorro frente a esa referencia: 109,01 € (54,78 %). Características: • Marca: SUAAT • Color: Negro G10 • Fabricante: SUAAT Detalles del producto: • 【Android + Octa-Core】la tableta S10 viene con el Android",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 100,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-20T17:30:45+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_d5782556bb10a6",
       "title": "Funda de silicona Apple con MagSafe para iPhone 17 Pro Max (Medianoche)",
@@ -888,8 +984,8 @@
     }
   ],
   "stats": {
-    "total_published": 27,
+    "total_published": 30,
     "total_shorts": 3,
-    "last_run_utc": "2026-12-20T16:26:50+00:00"
+    "last_run_utc": "2026-12-20T17:31:05+00:00"
   }
 }
