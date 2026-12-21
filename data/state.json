@@ -2396,12 +2396,12 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     }
   ],
   "stats": {
     "total_published": 108,
-    "total_shorts": 6,
-    "last_run_utc": "2026-12-21T19:26:20+00:00"
+    "total_shorts": 7,
+    "last_run_utc": "2026-12-21T19:58:49+00:00"
   }
 }
