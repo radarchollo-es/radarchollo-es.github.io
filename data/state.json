@@ -355,7 +355,18 @@
     "chollometro_populares_1c83798447c381",
     "chollometro_populares_4f46461a7ec9be",
     "chollometro_populares_a182fe6a341223",
-    "chollometro_populares_1dc4a8803970f4"
+    "chollometro_populares_1dc4a8803970f4",
+    "ofertitas_6307415d4e1eb6",
+    "ofertitas_d5b5fd420b35e3",
+    "ofertitas_1ae09c55d50309",
+    "ofertitas_e7d403d503cbcc",
+    "ofertitas_470df96b4fac99",
+    "ofertitas_0bed4a3f7032da",
+    "ofertitas_ef050e9365ecd4",
+    "chollometro_populares_4cb174e5ed4619",
+    "chollometro_populares_7b9f10aea2fe87",
+    "chollometro_populares_a715d74437e710",
+    "nolodejesescapar_5f6c4be60f69c9"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -421,9 +432,87 @@
     "B0G2D3H5JV",
     "B0FS1VS6H9",
     "B0BXX499PC",
-    "B00O29DJOY"
+    "B00O29DJOY",
+    "B0HJB4FMT9",
+    "B0FJXWB78M",
+    "B086BZZHRZ"
   ],
   "published_deals": [
+    {
+      "deal_id": "nolodejesescapar_5f6c4be60f69c9",
+      "title": "Preciazo Amazon! Pack Estándar DJI Osmo Pocket 4P, cámara 4K para vlogs a 437,2€",
+      "source_name": "nolodejesescapar",
+      "original_url": "https://www.amazon.es/dp/B086BZZHRZ",
+      "affiliate_url": "https://www.amazon.es/dp/B086BZZHRZ?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B086BZZHRZ",
+      "price": 437.2,
+      "old_price": 649.68,
+      "discount_pct": 33,
+      "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+      "description": "Cámara para vlogs con gran angular, teleobjetivo medio, sensor CMOS de 1 pulgada, estabilización de 3 ejes y 103 GB de almacenamiento integrado. La entrada Preciazo Amazon! Pack Estándar DJI Osmo Pocket 4P, cámara 4K para vlogs a 437,2€ se publicó primero en No lo dejes escapar .",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 84,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-21T03:40:44+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_a715d74437e710",
+      "title": "Battlefield 6 Standard Edition PS5",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/battlefield-6-standard-edition-ps5-2124871?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=battlefield-6-standard-edition-ps5-2124871",
+      "affiliate_url": "https://www.amazon.es/dp/B0FJXWB78M?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0FJXWB78M",
+      "price": 14.99,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/MaQ4U/2124871_1/re/1024x1024/qt/90/2124871_1.jpg",
+      "description": "14,99€ - Amazon La experiencia bélica definitiva. Lucha en intensos combates de infantería, atraviesa los cielos en combate aéreo, destruye tu entorno para sacar ventaja estrat...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 86,
+      "community_temp": 494,
+      "is_monetized": true,
+      "published_at": "2026-12-21T03:40:41+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_7b9f10aea2fe87",
+      "title": "Apple Watch Ultra 4 GPS + Cellular [49 mm]",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/apple-watch-ultra-4-gps-cellular-49-mm-2124677?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=apple-watch-ultra-4-gps-cellular-49-mm-2124677",
+      "affiliate_url": "https://www.amazon.es/dp/B0HJB4FMT9?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0HJB4FMT9",
+      "price": 800.12,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/W2wOi/2124677_1/re/1024x1024/qt/90/2124677_1.jpg",
+      "description": "800,12€ - Amazon Apple Watch Ultra 4 GPS + Cellular con Caja de Titanio Negro de 49 mm Correa Loop Alpine color desierto - Talla S. Control avanzado de salud y ...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 86,
+      "community_temp": 275,
+      "is_monetized": true,
+      "published_at": "2026-12-21T03:40:41+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_1dc4a8803970f4",
       "title": "Juego Educativo Diset Lectron Primer Ciclo de Primaria (6-8 años, +360 preguntas)",
@@ -1851,8 +1940,8 @@
     }
   ],
   "stats": {
-    "total_published": 57,
+    "total_published": 60,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-21T02:47:21+00:00"
+    "last_run_utc": "2026-12-21T03:40:53+00:00"
   }
 }
