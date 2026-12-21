@@ -1992,7 +1992,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_nuevos_f572309d2b1d1e",
@@ -2172,7 +2172,7 @@
   ],
   "stats": {
     "total_published": 84,
-    "total_shorts": 4,
-    "last_run_utc": "2026-12-21T11:26:18+00:00"
+    "total_shorts": 5,
+    "last_run_utc": "2026-12-21T11:45:05+00:00"
   }
 }
