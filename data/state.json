@@ -326,7 +326,21 @@
     "chollometro_nuevos_ee35eec72ea783",
     "chollometro_populares_8f9e0a9c331792",
     "chollometro_populares_f16f472ce4743a",
-    "chollometro_populares_3ee5c841206c63"
+    "chollometro_populares_3ee5c841206c63",
+    "chollometro_populares_06344d497c7931",
+    "chollometro_populares_6d0692936490ab",
+    "chollometro_populares_3bd5362803da7f",
+    "chollometro_nuevos_ec9972d10e2abe",
+    "chollometro_nuevos_6e76daea0ff0c1",
+    "chollometro_nuevos_98055cb625d285",
+    "chollometro_nuevos_f34f971c2ba802",
+    "chollometro_nuevos_047ca05458028f",
+    "chollometro_nuevos_54c9aea95291ee",
+    "chollometro_nuevos_377db4c654d4e6",
+    "chollometro_nuevos_243a5d6a338761",
+    "chollometro_populares_18999e7cf4574f",
+    "chollometro_populares_1ea080341e0d8c",
+    "chollometro_populares_1c1adb41893c8a"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -383,9 +397,87 @@
     "B000WCFZN8",
     "B0H4YRDJ1G",
     "B0H6JSW8FC",
-    "B0D6GC21W1"
+    "B0D6GC21W1",
+    "B007WVICK0",
+    "B0H7K1XGBS",
+    "B0FD73WXTL"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_1c1adb41893c8a",
+      "title": "TR-Trofeo Vision 360 ARGB Negro, Cooler CPU Aio, Refrigeración por agua CPU, Pantalla IPS 6,86 pulgadas 1280 x 480, AM4/AM5, LGA1851/1700",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/tr-trofeo-vision-360-argb-negro-cooler-cpu-aio-refrigeracion-por-agua-cpu-pantalla-ips-686-pulgadas-1280-x-480-am4am5-lga18511700-2124679?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=tr-trofeo-vision-360-argb-negro-cooler-cpu-aio-refrigeracion-por-agua-cpu-pantalla-ips-686-pulgadas-1280-x-480-am4am5-lga18511700-2124679",
+      "affiliate_url": "https://www.amazon.es/dp/B0FD73WXTL?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0FD73WXTL",
+      "price": 100.41,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/VtvbV/2124679_1/re/1024x1024/qt/90/2124679_1.jpg",
+      "description": "100,41€ - Amazon El tamaño del disipador de calor de la CPU es de 403 x 120 x 52 mm, la cabeza de enfriamiento es de 187.2 x 95.8 x 1...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 222,
+      "is_monetized": true,
+      "published_at": "2026-12-21T00:15:33+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_1ea080341e0d8c",
+      "title": "EA SPORTS FC 27 - Edición Estándar Nintendo Switch 2 Llave de Juego",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/ea-sports-fc-27-edicion-estandar-nintendo-switch-2-llave-de-juego-2124901?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ea-sports-fc-27-edicion-estandar-nintendo-switch-2-llave-de-juego-2124901",
+      "affiliate_url": "https://www.amazon.es/dp/B0H7K1XGBS?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H7K1XGBS",
+      "price": 30.53,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/CYWVF/2124901_1/re/1024x1024/qt/90/2124901_1.jpg",
+      "description": "30,53€ - Amazon Vive el fútbol como nunca antes con EA SPORTS FC™ 27. Adéntrate en The Grounds, un dinámico espacio social donde la calle se une al estadio. Ya sea jugando Kick...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 208,
+      "is_monetized": true,
+      "published_at": "2026-12-21T00:15:33+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_18999e7cf4574f",
+      "title": "Brennenstuhl Super-Solid regleta de 8 Tomas Cable de 2,5 m y Interruptor - (Gris 26,26€)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/brennenstuhl-super-solid-regleta-de-8-tomas-cable-de-25-m-y-interruptor-gris-2626eur-2124769?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=brennenstuhl-super-solid-regleta-de-8-tomas-cable-de-25-m-y-interruptor-gris-2626eur-2124769",
+      "affiliate_url": "https://www.amazon.es/dp/B007WVICK0?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B007WVICK0",
+      "price": 13.48,
+      "old_price": 26.26,
+      "discount_pct": 49,
+      "image_url": "https://static.chollometro.com/threads/raw/fhsjh/2124769_1/re/1024x1024/qt/90/2124769_1.jpg",
+      "description": "13,48€ - Amazon Base de enchufe múltiple con 8 tomas de corriente con toma a tierra, colocados en un disposición de 45°, para conectar enchufes grandes sin problemas, con un ca...",
+      "category": "otros_top",
+      "category_label": "Otros Chollos Top",
+      "category_emoji": "🔥",
+      "score": 94,
+      "community_temp": 221,
+      "is_monetized": true,
+      "published_at": "2026-12-21T00:15:33+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_3ee5c841206c63",
       "title": "Asmodee Dixit Odyssey, Juego de Imaginación y Creatividad",
@@ -1588,8 +1680,8 @@
     }
   ],
   "stats": {
-    "total_published": 48,
+    "total_published": 51,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-20T23:18:58+00:00"
+    "last_run_utc": "2026-12-21T00:15:47+00:00"
   }
 }
