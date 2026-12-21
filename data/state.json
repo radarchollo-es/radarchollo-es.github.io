@@ -350,7 +350,12 @@
     "chollometro_populares_51e1d1457782cc",
     "chollometro_populares_1ed669e48ffc73",
     "chollometro_populares_c91d4906a0113f",
-    "chollometro_populares_fba0f430c11b5d"
+    "chollometro_populares_fba0f430c11b5d",
+    "chollometro_populares_8953a125cd78c7",
+    "chollometro_populares_1c83798447c381",
+    "chollometro_populares_4f46461a7ec9be",
+    "chollometro_populares_a182fe6a341223",
+    "chollometro_populares_1dc4a8803970f4"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -413,9 +418,87 @@
     "B0FD73WXTL",
     "B0H6XTP84C",
     "B01N56N8PE",
-    "B0G2D3H5JV"
+    "B0G2D3H5JV",
+    "B0FS1VS6H9",
+    "B0BXX499PC",
+    "B00O29DJOY"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_1dc4a8803970f4",
+      "title": "Juego Educativo Diset Lectron Primer Ciclo de Primaria (6-8 años, +360 preguntas)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/juego-educativo-diset-lectron-primer-ciclo-de-primaria-6-8-anos-360-preguntas-2124963?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=juego-educativo-diset-lectron-primer-ciclo-de-primaria-6-8-anos-360-preguntas-2124963",
+      "affiliate_url": "https://www.amazon.es/dp/B00O29DJOY?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B00O29DJOY",
+      "price": 10.1,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/Yxp6x/2124963_1/re/1024x1024/qt/90/2124963_1.jpg",
+      "description": "10,10€ - Amazon Bajada de precio en Amazon para el juego educativo Diset Lectron Primer Ciclo de Primaria , disponible por 10,10 € frente a ...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 86,
+      "community_temp": 210,
+      "is_monetized": true,
+      "published_at": "2026-12-21T02:47:10+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_a182fe6a341223",
+      "title": "Logitech MX Keys S Teclado inalámbrico - US INT'L QWERTY Perfil bajo, escritura silenciosa, programable, iluminado, Bluetooth, USB-C recarga",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/logitech-mx-keys-s-teclado-inalambrico-us-intl-qwerty-perfil-bajo-escritura-silenciosa-programable-iluminado-bluetooth-usb-c-recarga-2121479?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=logitech-mx-keys-s-teclado-inalambrico-us-intl-qwerty-perfil-bajo-escritura-silenciosa-programable-iluminado-bluetooth-usb-c-recarga-2121479",
+      "affiliate_url": "https://www.amazon.es/dp/B0BXX499PC?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0BXX499PC",
+      "price": 78.5,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/wmGQT/2121479_1/re/1024x1024/qt/90/2121479_1.jpg",
+      "description": "78,50€ - Amazon La retroiluminación se enciende al acercar las manos ✓ Automatiza tareas repetitivas con atajos personalizables a Perfil bajo p...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 88,
+      "community_temp": 181,
+      "is_monetized": true,
+      "published_at": "2026-12-21T02:47:10+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_4f46461a7ec9be",
+      "title": "9 Years of Shadows Collector's Edition (PS5)",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/9-years-of-shadows-collectors-edition-ps5-2124959?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=9-years-of-shadows-collectors-edition-ps5-2124959",
+      "affiliate_url": "https://www.amazon.es/dp/B0FS1VS6H9?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0FS1VS6H9",
+      "price": 51.1,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/JjCxE/2124959_1/re/1024x1024/qt/90/2124959_1.jpg",
+      "description": "51,10€ - Amazon 9 Years of Shadows es un meteroidvania de desplazamiento lateral desarrollado por Halberd Studios. Viaja junto a Europa, una valiente guerrera decidida a intern...",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 96,
+      "community_temp": 200,
+      "is_monetized": true,
+      "published_at": "2026-12-21T02:47:10+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_fba0f430c11b5d",
       "title": "Merrell Men's Morphlite Zapatillas de Trail Running. Tallas: 42 al 48. También en blanco",
@@ -1768,8 +1851,8 @@
     }
   ],
   "stats": {
-    "total_published": 54,
+    "total_published": 57,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-21T02:00:00+00:00"
+    "last_run_utc": "2026-12-21T02:47:21+00:00"
   }
 }
