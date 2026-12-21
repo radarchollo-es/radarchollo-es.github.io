@@ -223,16 +223,17 @@ def run_short_pipeline(
         if video_id:
             published_any = True
 
-        # 2. Instagram Reels + Facebook Reels + TikTok (requieren URL HTTPS pública del MP4)
+        # 2. Facebook Page (subida binaria directa) + Instagram Reels / TikTok (URL pública)
+        if publish_to_facebook_reel(video_path, "", deal, settings, dry_run=dry_run):
+            published_any = True
+
         needs_public_url = (
             not dry_run
-            and (settings.has_instagram or settings.has_facebook or settings.has_tiktok)
+            and (settings.has_instagram or settings.has_tiktok)
         )
         public_video_url = _host_mp4_for_social_apis(video_path) if needs_public_url else ""
 
         if publish_to_instagram_reel(public_video_url, deal, settings, dry_run=dry_run):
-            published_any = True
-        if publish_to_facebook_reel(public_video_url, deal, settings, dry_run=dry_run):
             published_any = True
         if publish_to_tiktok(public_video_url, deal, settings, dry_run=dry_run):
             published_any = True

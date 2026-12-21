@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import time
 import urllib.error
 import urllib.parse
@@ -11,6 +12,7 @@ from ..copywriter import build_short_script, format_eur
 from ..models import Deal
 
 GRAPH_FB_API = "https://graph.facebook.com/v21.0"
+GRAPH_FB_VIDEO_API = "https://graph-video.facebook.com/v21.0"
 GRAPH_IG_API = "https://graph.instagram.com/v21.0"
 
 
@@ -58,19 +60,49 @@ def _resolve_page_token(page_id: str, token: str) -> str:
 
 
 def publish_to_facebook_reel(
+    video_path: Path | None,
     public_video_url: str,
     deal: Deal,
     settings: Settings,
     dry_run: bool = False,
 ) -> str | None:
-    """Publica el vídeo-spot MP4 en la Página de Facebook vía Meta Graph API oficial."""
-    if dry_run or not settings.has_facebook or not public_video_url:
+    """Publica el vídeo-spot MP4 en la Página de Facebook (subida binaria directa a graph-video.facebook.com)."""
+    if dry_run or not settings.has_facebook or (not video_path and not public_video_url):
         status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
         print(f"[Facebook:{status}] {deal.title[:55]}...")
         return None
 
     page_token = _resolve_page_token(settings.fb_page_id, settings.meta_access_token)
     caption = _build_social_caption(deal, settings) + f"\n\n🛒 {deal.target_url}"
+    title = build_short_script(deal, settings)["pinterest_title"]
+
+    # Preferir subida directa binaria multipart (100% fiable, sin redirecciones de URL)
+    if video_path and video_path.exists():
+        try:
+            import requests
+
+            url = f"{GRAPH_FB_VIDEO_API}/{settings.fb_page_id}/videos"
+            with video_path.open("rb") as fh:
+                resp = requests.post(
+                    url,
+                    data={
+                        "title": title,
+                        "description": caption,
+                        "access_token": page_token,
+                    },
+                    files={"source": (video_path.name, fh, "video/mp4")},
+                    timeout=120,
+                )
+            if resp.status_code in (200, 201):
+                vid_id = resp.json().get("id")
+                print(f"[OK Facebook] Vídeo publicado en Página RadarChollo: https://www.facebook.com/{vid_id}")
+                return vid_id
+            print(f"[ERROR Facebook] HTTP {resp.status_code}: {resp.text[:300]}")
+            return None
+        except Exception as exc:
+            print(f"[ERROR Facebook] {exc}")
+            return None
+
     try:
         res = _graph_request(
             f"{settings.fb_page_id}/videos",
@@ -82,7 +114,7 @@ def publish_to_facebook_reel(
             method="POST",
         )
         vid_id = res.get("id")
-        print(f"[OK Facebook] Vídeo publicado en Página (id={vid_id})")
+        print(f"[OK Facebook] Vídeo publicado en Página RadarChollo (id={vid_id})")
         return vid_id
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="ignore")
