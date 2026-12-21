@@ -52,6 +52,9 @@ class Settings:
     fb_page_id: str
     ig_access_token: str
     ig_user_id: str
+    tiktok_client_key: str
+    tiktok_client_secret: str
+    tiktok_refresh_token: str
     tiktok_access_token: str
     tiktok_direct_publish: bool
     site_url: str
@@ -95,7 +98,10 @@ class Settings:
 
     @property
     def has_tiktok(self) -> bool:
-        return bool(self.tiktok_access_token)
+        return bool(
+            self.tiktok_access_token
+            or (self.tiktok_client_key and self.tiktok_client_secret and self.tiktok_refresh_token)
+        )
 
 
 def load_settings() -> Settings:
@@ -128,6 +134,9 @@ def load_settings() -> Settings:
         fb_page_id=os.getenv("FB_PAGE_ID", "").strip(),
         ig_access_token=os.getenv("IG_ACCESS_TOKEN", "").strip(),
         ig_user_id=os.getenv("IG_USER_ID", "").strip(),
+        tiktok_client_key=os.getenv("TIKTOK_CLIENT_KEY", "").strip(),
+        tiktok_client_secret=os.getenv("TIKTOK_CLIENT_SECRET", "").strip(),
+        tiktok_refresh_token=os.getenv("TIKTOK_REFRESH_TOKEN", "").strip(),
         tiktok_access_token=os.getenv("TIKTOK_ACCESS_TOKEN", "").strip(),
         tiktok_direct_publish=os.getenv("TIKTOK_DIRECT_PUBLISH", "").strip().lower() in ("1", "true", "yes"),
         site_url=site_url.rstrip("/"),
