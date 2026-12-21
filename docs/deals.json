@@ -1,5 +1,80 @@
 [
   {
+    "deal_id": "chollometro_populares_d7d49770818a1a",
+    "title": "Cargador rápido REKNA 60W con 4 cables USB-C",
+    "source_name": "chollometro_populares",
+    "original_url": "https://www.chollometro.com/ofertas/cargador-rapido-rekna-60w-con-4-cables-usb-c-2125995?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=cargador-rapido-rekna-60w-con-4-cables-usb-c-2125995",
+    "affiliate_url": "https://www.amazon.es/dp/B0HRV89SWF?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0HRV89SWF",
+    "price": 13.65,
+    "old_price": null,
+    "discount_pct": null,
+    "image_url": "https://static.chollometro.com/threads/raw/DF6MR/2125995_1/re/1024x1024/qt/90/2125995_1.jpg",
+    "description": "13,65€ - Amazon Potencia máxima anunciada de 60 W. 4 puertos de carga: 2 USB-A y 2 USB-C. Permite cargar hasta cuatro dispositivos a la vez. Incluye 4 cables bla...",
+    "category": "tecnologia_gaming",
+    "category_label": "Tecnología y Gaming",
+    "category_emoji": "⚡",
+    "score": 86,
+    "community_temp": 249,
+    "is_monetized": true,
+    "published_at": "2026-12-21T20:17:19+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
+    "deal_id": "chollometro_populares_ff9f17e39a18d5",
+    "title": "2 x L'OR Espresso Café Colombia | 50 Cápsulas Intensidad 8, Compatible con máquinas Nespresso",
+    "source_name": "chollometro_populares",
+    "original_url": "https://www.chollometro.com/ofertas/2-x-lor-espresso-cafe-colombia-50-capsulas-intensidad-8-compatible-con-maquinas-nespresso-2126171?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=2-x-lor-espresso-cafe-colombia-50-capsulas-intensidad-8-compatible-con-maquinas-nespresso-2126171",
+    "affiliate_url": "https://www.amazon.es/dp/B0F4K4RCJK?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0F4K4RCJK",
+    "price": 21.4,
+    "old_price": null,
+    "discount_pct": null,
+    "image_url": "https://static.chollometro.com/threads/raw/m3aRz/2126171_1/re/1024x1024/qt/90/2126171_1.jpg",
+    "description": "21,40€ - Amazon Realiza pedido con compra recurrente. Añade 2 unidades para ahorrar el 50% en 1. 50 CÁPSULAS - 50 Cápsulas de Aluminio co...",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 88,
+    "community_temp": 206,
+    "is_monetized": true,
+    "published_at": "2026-12-21T20:17:19+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
+    "deal_id": "nolodejesescapar_50ca6cd69b0071",
+    "title": "Chollo Amazon! Teclado gaming Corsair SKIFF 100 PLUS con cable, RGB y distribución española a 49,9€",
+    "source_name": "nolodejesescapar",
+    "original_url": "https://www.amazon.es/dp/B0H5JR9T4Z",
+    "affiliate_url": "https://www.amazon.es/dp/B0H5JR9T4Z?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0H5JR9T4Z",
+    "price": 49.9,
+    "old_price": 69.99,
+    "discount_pct": 29,
+    "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+    "description": "Teclado gaming con cable, distribución QWERTY española, membrana silenciosa, 6 teclas G programables, RGB de 10 zonas y resistencia IP53. La entrada Chollo Amazon! Teclado gaming Corsair SKIFF 100 PLUS con cable, RGB y distribución española a 49,9€ se publicó primero en No lo dejes escapar .",
+    "category": "tecnologia_gaming",
+    "category_label": "Tecnología y Gaming",
+    "category_emoji": "⚡",
+    "score": 92,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-21T20:17:23+00:00",
+    "channels_posted": [
+      "telegram"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_populares_c0c64f6098522d",
     "title": "Tamiya 58693-1:10 RC TA08 Pro Chassis Kit. Teledirigido",
     "source_name": "chollometro_populares",
@@ -422,7 +497,7 @@
     "channels_posted": [
       "telegram"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "nolodejesescapar_280a1f7eefeea5",
@@ -1419,81 +1494,6 @@
     "community_temp": 274,
     "is_monetized": true,
     "published_at": "2026-12-21T01:59:49+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_1c1adb41893c8a",
-    "title": "TR-Trofeo Vision 360 ARGB Negro, Cooler CPU Aio, Refrigeración por agua CPU, Pantalla IPS 6,86 pulgadas 1280 x 480, AM4/AM5, LGA1851/1700",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/tr-trofeo-vision-360-argb-negro-cooler-cpu-aio-refrigeracion-por-agua-cpu-pantalla-ips-686-pulgadas-1280-x-480-am4am5-lga18511700-2124679?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=tr-trofeo-vision-360-argb-negro-cooler-cpu-aio-refrigeracion-por-agua-cpu-pantalla-ips-686-pulgadas-1280-x-480-am4am5-lga18511700-2124679",
-    "affiliate_url": "https://www.amazon.es/dp/B0FD73WXTL?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0FD73WXTL",
-    "price": 100.41,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/VtvbV/2124679_1/re/1024x1024/qt/90/2124679_1.jpg",
-    "description": "100,41€ - Amazon El tamaño del disipador de calor de la CPU es de 403 x 120 x 52 mm, la cabeza de enfriamiento es de 187.2 x 95.8 x 1...",
-    "category": "tecnologia_gaming",
-    "category_label": "Tecnología y Gaming",
-    "category_emoji": "⚡",
-    "score": 94,
-    "community_temp": 222,
-    "is_monetized": true,
-    "published_at": "2026-12-21T00:15:33+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_1ea080341e0d8c",
-    "title": "EA SPORTS FC 27 - Edición Estándar Nintendo Switch 2 Llave de Juego",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/ea-sports-fc-27-edicion-estandar-nintendo-switch-2-llave-de-juego-2124901?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ea-sports-fc-27-edicion-estandar-nintendo-switch-2-llave-de-juego-2124901",
-    "affiliate_url": "https://www.amazon.es/dp/B0H7K1XGBS?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0H7K1XGBS",
-    "price": 30.53,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/CYWVF/2124901_1/re/1024x1024/qt/90/2124901_1.jpg",
-    "description": "30,53€ - Amazon Vive el fútbol como nunca antes con EA SPORTS FC™ 27. Adéntrate en The Grounds, un dinámico espacio social donde la calle se une al estadio. Ya sea jugando Kick...",
-    "category": "tecnologia_gaming",
-    "category_label": "Tecnología y Gaming",
-    "category_emoji": "⚡",
-    "score": 94,
-    "community_temp": 208,
-    "is_monetized": true,
-    "published_at": "2026-12-21T00:15:33+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_18999e7cf4574f",
-    "title": "Brennenstuhl Super-Solid regleta de 8 Tomas Cable de 2,5 m y Interruptor - (Gris 26,26€)",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/brennenstuhl-super-solid-regleta-de-8-tomas-cable-de-25-m-y-interruptor-gris-2626eur-2124769?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=brennenstuhl-super-solid-regleta-de-8-tomas-cable-de-25-m-y-interruptor-gris-2626eur-2124769",
-    "affiliate_url": "https://www.amazon.es/dp/B007WVICK0?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B007WVICK0",
-    "price": 13.48,
-    "old_price": 26.26,
-    "discount_pct": 49,
-    "image_url": "https://static.chollometro.com/threads/raw/fhsjh/2124769_1/re/1024x1024/qt/90/2124769_1.jpg",
-    "description": "13,48€ - Amazon Base de enchufe múltiple con 8 tomas de corriente con toma a tierra, colocados en un disposición de 45°, para conectar enchufes grandes sin problemas, con un ca...",
-    "category": "otros_top",
-    "category_label": "Otros Chollos Top",
-    "category_emoji": "🔥",
-    "score": 94,
-    "community_temp": 221,
-    "is_monetized": true,
-    "published_at": "2026-12-21T00:15:33+00:00",
     "channels_posted": [
       "telegram"
     ],
