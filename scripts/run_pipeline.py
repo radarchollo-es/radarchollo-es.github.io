@@ -26,7 +26,11 @@ from src.filter_engine import classify_and_score
 from src.media.video_generator import generate_short_video
 from src.models import Deal
 from src.publishers.bluesky_pub import publish_to_bluesky
-from src.publishers.meta_pub import publish_to_facebook_reel, publish_to_instagram_reel
+from src.publishers.meta_pub import (
+    publish_deal_photo_to_facebook,
+    publish_to_facebook_reel,
+    publish_to_instagram_reel,
+)
 from src.publishers.pinterest_pub import publish_to_pinterest
 from src.publishers.telegram_pub import publish_to_telegram
 from src.publishers.tiktok_pub import publish_to_tiktok
@@ -122,10 +126,24 @@ def run_deals_pipeline(
 
     print(f"▶ Chollos aprobados: {len(approved)} | Seleccionados para publicar: {len(selected)}")
 
+    max_fb_photos = int(settings.brand.get("max_fb_photo_posts_per_run", 1))
+    fb_min_interval = int(settings.brand.get("fb_photo_min_interval_minutes", 45))
+    fb_photos_sent = 0
+
     for deal in selected:
         posted: list[str] = []
         if publish_to_telegram(deal, settings, dry_run=dry_run or demo):
             posted.append("telegram")
+        if (
+            fb_photos_sent < max_fb_photos
+            and deal.is_monetized
+            and (demo or dry_run or storage.can_post_fb_photo(fb_min_interval))
+        ):
+            if publish_deal_photo_to_facebook(deal, settings, dry_run=dry_run or demo):
+                posted.append("facebook_photo")
+                fb_photos_sent += 1
+                if not dry_run and not demo:
+                    storage.mark_fb_photo_posted()
         if publish_to_x(deal, settings, dry_run=dry_run or demo):
             posted.append("x")
         if publish_to_bluesky(deal, settings, dry_run=dry_run or demo):
@@ -137,7 +155,7 @@ def run_deals_pipeline(
         if not dry_run and not demo:
             storage.record_published(
                 deal,
-                max_deals_on_site=int(settings.brand.get("max_deals_on_site", 60)),
+                max_deals_on_site=int(settings.brand.get("max_deals_on_site", 250)),
             )
 
         print(

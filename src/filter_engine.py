@@ -75,9 +75,12 @@ def classify_and_score(
     if deal.image_url:
         score += 6
 
-    # Bonus por ticket medio rentable (25 € - 350 € convierte muy bien)
-    if deal.price is not None and 25 <= deal.price <= 350:
-        score += 8
+    # Bonus por ticket medio rentable y compra impulsiva (12 € - 75 € convierte rapidísimo)
+    if deal.price is not None:
+        if 12 <= deal.price <= 75:
+            score += 12
+        elif 75 < deal.price <= 350:
+            score += 8
 
     # Bonus por temperatura/validación comunitaria (si existe)
     if deal.community_temp is not None:

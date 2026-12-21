@@ -9,7 +9,7 @@ from .config import DATA_DIR
 from .models import Deal
 
 STATE_FILE = DATA_DIR / "state.json"
-MAX_SEEN_IDS = 1200
+MAX_SEEN_IDS = 3000
 
 
 class DealStorage:
@@ -24,6 +24,8 @@ class DealStorage:
             "stats": {
                 "total_published": 0,
                 "total_shorts": 0,
+                "total_fb_photos": 0,
+                "last_fb_photo_utc": "",
                 "last_run_utc": "",
             },
         }
@@ -108,3 +110,22 @@ class DealStorage:
         self.data["stats"]["total_shorts"] = int(
             self.data["stats"].get("total_shorts", 0)
         ) + 1
+
+    def can_post_fb_photo(self, min_interval_minutes: int = 45) -> bool:
+        """Evita publicar demasiadas fotos seguidas en Facebook respetando un intervalo seguro."""
+        last_str = str(self.data.get("stats", {}).get("last_fb_photo_utc", "") or "")
+        if not last_str:
+            return True
+        try:
+            last_dt = datetime.fromisoformat(last_str)
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            elapsed_min = (datetime.now(timezone.utc) - last_dt).total_seconds() / 60.0
+            return elapsed_min >= min_interval_minutes
+        except ValueError:
+            return True
+
+    def mark_fb_photo_posted(self) -> None:
+        stats = self.data.setdefault("stats", {})
+        stats["total_fb_photos"] = int(stats.get("total_fb_photos", 0)) + 1
+        stats["last_fb_photo_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")

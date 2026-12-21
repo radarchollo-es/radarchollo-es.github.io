@@ -45,7 +45,7 @@ def upload_youtube_short(
             "snippet": {
                 "title": meta["youtube_title"],
                 "description": meta["youtube_description"],
-                "tags": ["chollos", "ofertas", "amazon", "descuentos", "ahorro", "shorts"],
+                "tags": meta.get("youtube_tags") or ["chollos", "ofertas", "amazon", "descuentos", "ahorro", "shorts"],
                 "categoryId": "22",  # People & Blogs / Shopping
                 "defaultLanguage": "es",
             },

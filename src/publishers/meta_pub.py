@@ -8,7 +8,13 @@ import urllib.parse
 import urllib.request
 
 from ..config import Settings
-from ..copywriter import build_short_script, format_eur
+from ..copywriter import (
+    build_facebook_photo_caption,
+    build_short_script,
+    build_smart_hashtags,
+    format_eur,
+    format_hashtags,
+)
 from ..models import Deal
 
 GRAPH_FB_API = "https://graph.facebook.com/v21.0"
@@ -28,7 +34,7 @@ def _graph_request(path: str, params: dict[str, str], method: str = "POST", base
         return json.loads(resp.read().decode("utf-8"))
 
 
-def _build_social_caption(deal: Deal, settings: Settings) -> str:
+def _build_social_caption(deal: Deal, settings: Settings, platform: str = "instagram") -> str:
     meta = build_short_script(deal, settings)
     price_now = format_eur(deal.price) or "OFERTA"
     price_old = format_eur(deal.old_price)
@@ -36,12 +42,13 @@ def _build_social_caption(deal: Deal, settings: Settings) -> str:
     old_txt = f" (antes {price_old})" if price_old else ""
     tg = settings.telegram_channel_id or "@RadarChollo_es"
     site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
+    hashtags = format_hashtags(build_smart_hashtags(deal, settings, platform=platform))
 
     return (
         f"🚨 {pct}{meta['short_name']} por {price_now}{old_txt} en {deal.merchant}\n\n"
         f"👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba.\n"
         f"📲 Enlace directo en nuestro Telegram ({tg}) y en la bio ({site})\n\n"
-        f"#chollos #ofertas #amazon #descuentos #ahorro #chollosespaña #radarchollo"
+        f"{hashtags}"
     )
 
 
@@ -73,7 +80,7 @@ def publish_to_facebook_reel(
         return None
 
     page_token = _resolve_page_token(settings.fb_page_id, settings.meta_access_token)
-    caption = _build_social_caption(deal, settings) + f"\n\n🛒 {deal.target_url}"
+    caption = _build_social_caption(deal, settings, platform="facebook") + f"\n\n🛒 {deal.target_url}"
     title = build_short_script(deal, settings)["pinterest_title"]
 
     # Preferir subida directa binaria multipart (100% fiable, sin redirecciones de URL)
@@ -143,7 +150,7 @@ def publish_to_instagram_reel(
     base_url = GRAPH_IG_API if use_ig_login else GRAPH_FB_API
     ig_target = settings.ig_user_id or "me"
 
-    caption = _build_social_caption(deal, settings)
+    caption = _build_social_caption(deal, settings, platform="instagram")
     try:
         # 1. Crear contenedor de Reel
         container = _graph_request(
@@ -198,4 +205,64 @@ def publish_to_instagram_reel(
         return None
     except Exception as exc:
         print(f"[ERROR Instagram] {exc}")
+        return None
+
+
+def publish_deal_photo_to_facebook(
+    deal: Deal,
+    settings: Settings,
+    dry_run: bool = False,
+) -> str | None:
+    """Publica un chollo con foto HD + enlace directo de afiliado y hashtags en la Página de Facebook."""
+    if dry_run or not settings.has_facebook:
+        status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
+        print(f"[Facebook Photo:{status}] {deal.title[:55]}...")
+        return None
+
+    page_token = _resolve_page_token(settings.fb_page_id, settings.meta_access_token)
+    caption = build_facebook_photo_caption(deal, settings)
+
+    # 1. Publicar como foto nativa si el producto tiene imagen (mayor alcance orgánico en Facebook)
+    if deal.image_url:
+        try:
+            res = _graph_request(
+                f"{settings.fb_page_id}/photos",
+                {
+                    "url": deal.image_url,
+                    "caption": caption,
+                    "access_token": page_token,
+                },
+                method="POST",
+                base_url=GRAPH_FB_API,
+            )
+            post_id = res.get("post_id") or res.get("id")
+            print(f"[OK Facebook Photo] Publicado chollo con foto (id={post_id})")
+            return str(post_id) if post_id else None
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="ignore")
+            print(f"[WARN Facebook Photo] HTTP {exc.code}: {body[:200]} -> reintentando como enlace")
+        except Exception as exc:
+            print(f"[WARN Facebook Photo] {exc} -> reintentando como enlace")
+
+    # 2. Fallback a publicación de enlace directo en /feed
+    try:
+        res = _graph_request(
+            f"{settings.fb_page_id}/feed",
+            {
+                "message": caption,
+                "link": deal.target_url,
+                "access_token": page_token,
+            },
+            method="POST",
+            base_url=GRAPH_FB_API,
+        )
+        post_id = res.get("id")
+        print(f"[OK Facebook Feed] Publicado chollo con enlace (id={post_id})")
+        return str(post_id) if post_id else None
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        print(f"[ERROR Facebook Feed] HTTP {exc.code}: {body[:300]}")
+        return None
+    except Exception as exc:
+        print(f"[ERROR Facebook Feed] {exc}")
         return None

@@ -6,6 +6,11 @@ from pathlib import Path
 
 from src.affiliate import chollometro_visit_url, extract_asin, monetize_deal
 from src.config import load_settings
+from src.copywriter import (
+    build_facebook_photo_caption,
+    build_short_script,
+    build_smart_hashtags,
+)
 from src.filter_engine import classify_and_score
 from src.models import Deal
 from src.site_generator import generate_site
@@ -141,6 +146,49 @@ class TestBotChollosCore(unittest.TestCase):
             html_txt = index.read_text(encoding="utf-8")
             self.assertIn("UGREEN Cargador 65W GaN", html_txt)
             self.assertIn("Afiliado de Amazon", html_txt)
+
+    def test_smart_hashtags_and_facebook_photo_caption(self) -> None:
+        deal = Deal(
+            deal_id="d_tags",
+            title="COSORI Freidora de Aire 5.5L Turbo Blaze",
+            source_name="test",
+            original_url="https://www.amazon.es/dp/B07N8N6C85",
+            merchant="Amazon",
+            asin="B07N8N6C85",
+            price=69.99,
+            old_price=149.99,
+            category="hogar_cocina",
+            category_label="Hogar y Cocina",
+            category_emoji="🏠",
+            is_monetized=True,
+        )
+        deal.compute_discount()
+        monetize_deal(deal, self.settings, resolve_redirects=False)
+
+        yt_tags = build_smart_hashtags(deal, self.settings, platform="youtube_api")
+        self.assertIn("cosori", yt_tags)
+        self.assertIn("freidoradeaire", yt_tags)
+        self.assertIn("cholloamazon", yt_tags)
+        self.assertIn("minimohistorico", yt_tags)
+        self.assertLessEqual(len(yt_tags), 15)
+
+        script = build_short_script(deal, self.settings)
+        self.assertIn("#cosori", script["youtube_description"])
+        self.assertIn("#shorts", script["youtube_description"])
+        self.assertIn("freidoradeaire", script["youtube_tags"])
+
+        fb_caption = build_facebook_photo_caption(deal, self.settings)
+        self.assertIn("https://www.amazon.es/dp/B07N8N6C85", fb_caption)
+        self.assertIn("#cosori", fb_caption)
+        self.assertIn("#freidoradeaire", fb_caption)
+
+    def test_fb_photo_rate_limit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = DealStorage(Path(tmp) / "state.json")
+            self.assertTrue(storage.can_post_fb_photo(45))
+            storage.mark_fb_photo_posted()
+            self.assertFalse(storage.can_post_fb_photo(45))
+            self.assertEqual(storage.data["stats"]["total_fb_photos"], 1)
 
 
 if __name__ == "__main__":

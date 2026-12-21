@@ -44,7 +44,7 @@ def _render_card_html(deal: Deal) -> str:
     )
 
     return f"""
-      <article class="card" data-category="{cat_key}" data-title="{title.lower()}">
+      <article class="card" data-category="{cat_key}" data-discount="{deal.discount_pct or 0}" data-title="{title.lower()}">
         <div class="card-media">
           {badge_html}
           <span class="merchant-pill">{merchant}</span>
@@ -69,7 +69,7 @@ def _build_rss_feed(deals: list[Deal], settings: Settings) -> str:
     site = settings.site_url or "https://example.com"
     now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     items = []
-    for d in deals[:30]:
+    for d in deals[:60]:
         price_str = f" — {format_eur(d.price)}" if d.price is not None else ""
         pct_str = f" (-{d.discount_pct}%)" if d.discount_pct else ""
         items.append(
@@ -115,7 +115,10 @@ def generate_site(
     )
 
     categories = settings.brand.get("categories", {})
-    filter_buttons = ['<button class="pill active" data-filter="all">🔥 Todos</button>']
+    filter_buttons = [
+        '<button class="pill active" data-filter="all">🔥 Todos</button>',
+        '<button class="pill" data-filter="mega">💥 Chollazos ≥50%</button>',
+    ]
     for key, cfg in categories.items():
         label = html.escape(f"{cfg.get('emoji', '•')} {cfg.get('label', key)}")
         filter_buttons.append(
@@ -321,7 +324,10 @@ def generate_site(
     function applyFilters() {{
       const q = (search.value || '').trim().toLowerCase();
       cards.forEach(card => {{
-        const matchCat = activeCat === 'all' || card.dataset.category === activeCat;
+        const disc = parseInt(card.dataset.discount || '0', 10);
+        const matchCat = activeCat === 'all'
+          || (activeCat === 'mega' && disc >= 50)
+          || card.dataset.category === activeCat;
         const matchQuery = !q || card.dataset.title.includes(q);
         card.classList.toggle('hidden', !(matchCat && matchQuery));
       }});

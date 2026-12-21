@@ -7,7 +7,7 @@ import urllib.parse
 import urllib.request
 
 from ..config import Settings
-from ..copywriter import build_short_script, format_eur
+from ..copywriter import build_short_script, build_smart_hashtags, format_eur, format_hashtags
 from ..models import Deal
 
 
@@ -60,9 +60,10 @@ def publish_to_tiktok(
         meta = build_short_script(deal, settings)
         price_now = format_eur(deal.price) or "OFERTA"
         pct = f"-{deal.discount_pct}% " if deal.discount_pct else ""
+        tags = format_hashtags(build_smart_hashtags(deal, settings, platform="tiktok"))
         title = (
             f"🚨 {pct}{meta['short_name']} por {price_now} · "
-            f"Enlace en bio / Telegram @RadarChollo_es #chollos #ofertas #amazon"
+            f"Enlace en bio / Telegram @RadarChollo_es {tags}"
         )
 
         source_info = {

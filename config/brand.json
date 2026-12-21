@@ -1,6 +1,6 @@
 {
   "brand_name": "RadarChollo",
-  "tagline": "Chollos reales y mínimos históricos de Hogar, Cocina y Tecnología — actualizados cada 30 min",
+  "tagline": "Chollos reales y mínimos históricos de Hogar, Cocina y Tecnología — actualizados cada 20 min",
   "niche": "hogar_tech",
   "language": "es",
   "currency": "€",
@@ -9,12 +9,14 @@
   "youtube_channel_url": "https://www.youtube.com/@RadarChollo-es",
   "x_profile_url": "",
   "pinterest_profile_url": "",
-  "max_deals_per_run": 3,
-  "max_deals_on_site": 60,
-  "min_score": 50,
-  "min_discount_pct": 25,
+  "max_deals_per_run": 6,
+  "max_deals_on_site": 250,
+  "max_fb_photo_posts_per_run": 1,
+  "fb_photo_min_interval_minutes": 45,
+  "min_score": 45,
+  "min_discount_pct": 20,
   "short_preferred_min_discount": 60,
-  "min_price_eur": 10.0,
+  "min_price_eur": 8.0,
   "max_price_eur": 1500.0,
   "prefer_amazon": true,
   "only_monetized_when_live": true,
@@ -45,7 +47,49 @@
       "type": "chollometro",
       "url": "https://www.chollometro.com/rss",
       "enabled": true,
-      "weight": 8
+      "weight": 10
+    },
+    {
+      "name": "chollometro_electronica",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/electronica",
+      "enabled": true,
+      "weight": 14
+    },
+    {
+      "name": "chollometro_hogar",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/hogar-y-jardin",
+      "enabled": true,
+      "weight": 14
+    },
+    {
+      "name": "chollometro_videojuegos",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/videojuegos",
+      "enabled": true,
+      "weight": 13
+    },
+    {
+      "name": "chollometro_telefonia",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/telefonia",
+      "enabled": true,
+      "weight": 13
+    },
+    {
+      "name": "chollometro_bricolaje",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/jardin-y-bricolaje",
+      "enabled": true,
+      "weight": 12
+    },
+    {
+      "name": "chollometro_moda",
+      "type": "chollometro",
+      "url": "https://www.chollometro.com/rss/categorias/moda-y-accesorios",
+      "enabled": true,
+      "weight": 11
     },
     {
       "name": "compradiccion",
@@ -60,6 +104,20 @@
       "url": "https://www.nolodejesescapar.com/feed/",
       "enabled": true,
       "weight": 12
+    },
+    {
+      "name": "cholloblog",
+      "type": "blog",
+      "url": "https://cholloblog.com/feed/",
+      "enabled": true,
+      "weight": 12
+    },
+    {
+      "name": "cazachollos",
+      "type": "blog",
+      "url": "https://www.cazachollos.com/feed/",
+      "enabled": true,
+      "weight": 10
     }
   ],
   "categories": {

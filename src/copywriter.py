@@ -2,9 +2,239 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 
 from .config import Settings
 from .models import Deal
+
+BRAND_HASHTAG_MAP: dict[str, str] = {
+    "apple": "apple",
+    "iphone": "iphone",
+    "ipad": "ipad",
+    "macbook": "macbook",
+    "airpods": "airpods",
+    "samsung": "samsung",
+    "galaxy": "samsunggalaxy",
+    "sony": "sony",
+    "lg": "lg",
+    "xiaomi": "xiaomi",
+    "redmi": "xiaomi",
+    "poco": "xiaomi",
+    "cosori": "cosori",
+    "cecofry": "cecofry",
+    "cecotec": "cecotec",
+    "dyson": "dyson",
+    "roomba": "roomba",
+    "roborock": "roborock",
+    "dreame": "dreame",
+    "nespresso": "nespresso",
+    "delonghi": "delonghi",
+    "de'longhi": "delonghi",
+    "krups": "krups",
+    "moulinex": "moulinex",
+    "ninja": "ninja",
+    "shark": "shark",
+    "philips": "philips",
+    "braun": "braun",
+    "oral-b": "oralb",
+    "bosch": "bosch",
+    "makita": "makita",
+    "dewalt": "dewalt",
+    "logitech": "logitech",
+    "razer": "razer",
+    "corsair": "corsair",
+    "hyperx": "hyperx",
+    "steelseries": "steelseries",
+    "nike": "nike",
+    "adidas": "adidas",
+    "asics": "asics",
+    "new balance": "newbalance",
+    "puma": "puma",
+    "salomon": "salomon",
+    "skechers": "skechers",
+    "vans": "vans",
+    "converse": "converse",
+    "levi's": "levis",
+    "levis": "levis",
+    "under armour": "underarmour",
+    "columbia": "columbia",
+    "north face": "thenorthface",
+    "lego": "lego",
+    "nintendo": "nintendo",
+    "switch": "nintendoswitch",
+    "playstation": "playstation",
+    "ps5": "ps5",
+    "xbox": "xbox",
+    "garmin": "garmin",
+    "amazfit": "amazfit",
+    "jbl": "jbl",
+    "bose": "bose",
+    "sennheiser": "sennheiser",
+    "anker": "anker",
+    "soundcore": "soundcore",
+    "ugreen": "ugreen",
+    "sandisk": "sandisk",
+    "crucial": "crucial",
+    "kingston": "kingston",
+    "lenovo": "lenovo",
+    "asus": "asus",
+    "msi": "msi",
+    "hp": "hp",
+    "acer": "acer",
+    "tapo": "tapo",
+    "tp-link": "tplink",
+    "kindle": "kindle",
+    "echo": "alexa",
+    "alexa": "alexa",
+    "fire tv": "firetv",
+    "stanley": "stanley",
+    "tefal": "tefal",
+    "bra": "cocina",
+    "ghd": "ghd",
+    "hisense": "hisense",
+    "tcl": "tcl",
+    "pixel": "googlepixel",
+    "oneplus": "oneplus",
+    "realme": "realme",
+    "gopro": "gopro",
+    "dji": "dji",
+    "insta360": "insta360",
+}
+
+PRODUCT_TYPE_HASHTAGS: list[tuple[tuple[str, ...], list[str]]] = [
+    (("freidora", "airfryer", "air fryer"), ["freidoradeaire", "airfryer"]),
+    (("auriculares", "earbuds", "cascos", "in-ear"), ["auriculares", "sonido"]),
+    (("robot aspirador", "aspirador", "aspiradora"), ["robotaspirador", "limpieza"]),
+    (("cafetera", "espresso", "cápsulas", "capsulas"), ["cafetera", "cafe"]),
+    (("zapatillas", "sneakers", "deportivas"), ["zapatillas", "modadeportiva"]),
+    (("portátil", "portatil", "laptop", "ultrabook"), ["portatil", "informatica"]),
+    (("monitor", "pantalla gaming"), ["monitor", "setupgaming"]),
+    (("televisor", "smart tv", "oled", "qled"), ["smarttv", "television"]),
+    (("smartwatch", "reloj inteligente", "pulsera de actividad"), ["smartwatch", "wearables"]),
+    (("teclado",), ["tecladogaming", "setup"]),
+    (("ratón", "raton", "mouse"), ["ratongaming", "setup"]),
+    (("sartén", "sarten", "olla", "batería de cocina", "cacerola"), ["menaje", "cocina"]),
+    (("taladro", "destornillador", "atornillador", "sierra", "amoladora"), ["bricolaje", "herramientas"]),
+    (("cargador", "powerbank", "batería externa", "gan"), ["cargador", "gadgets"]),
+    (("ssd", "nvme", "microsd", "disco duro", "pendrive"), ["almacenamiento", "pcgaming"]),
+    (("mando", "consola", "videojuego", "juego ps5", "juego switch"), ["videojuegos", "gaming"]),
+    (("cepillo eléctrico", "afeitadora", "recortadora", "depiladora", "secador"), ["cuidadopersonal", "belleza"]),
+    (("colchón", "colchon", "almohada", "edredón"), ["descanso", "hogar"]),
+    (("mochila", "maleta", "trolley"), ["viajes", "accesorios"]),
+    (("altavoz", "barra de sonido", "bluetooth"), ["altavoz", "audio"]),
+    (("cámara", "camara", "vigilancia", "timbre"), ["seguridadhogar", "domotica"]),
+    (("tablet", "ebook", "lector"), ["tablet", "lectura"]),
+    (("chaqueta", "sudadera", "camiseta", "pantalón", "vaqueros"), ["moda", "ropa"]),
+]
+
+CATEGORY_HASHTAGS: dict[str, list[str]] = {
+    "hogar_cocina": ["hogar", "cocina", "hogarinteligente", "amazonfinds", "casa"],
+    "tecnologia_gaming": ["tecnologia", "gadgets", "tech", "gamingespana", "setup"],
+    "deporte_salud": ["deporte", "fitness", "running", "cuidadopersonal", "salud"],
+    "otros_top": ["compras", "recomendados", "topventas", "ideasregalo"],
+}
+
+PLATFORM_TAG_LIMITS: dict[str, int] = {
+    "telegram": 5,
+    "x": 4,
+    "tiktok": 7,
+    "facebook": 8,
+    "instagram": 10,
+    "youtube_desc": 10,
+    "youtube_api": 15,
+}
+
+
+def _slug_tag(raw: str) -> str:
+    norm = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii")
+    cleaned = re.sub(r"[^a-zA-Z0-9]+", "", norm).lower()
+    return cleaned[:28]
+
+
+def build_smart_hashtags(
+    deal: Deal,
+    settings: Settings,
+    platform: str = "youtube_desc",
+) -> list[str]:
+    """Genera hashtags SEO dinámicos por marca, producto, categoría e intención de compra."""
+    text = f" {deal.title} {deal.description} ".lower()
+    tags: list[str] = []
+
+    def _add(tag: str) -> None:
+        clean = _slug_tag(tag)
+        if clean and len(clean) >= 2 and clean not in tags:
+            tags.append(clean)
+
+    # 1. Alta intención compradora principal
+    _add("chollos")
+    if deal.merchant.lower() == "amazon":
+        _add("cholloamazon")
+        _add("amazon")
+        if platform in ("tiktok", "instagram", "youtube_desc", "youtube_api", "facebook"):
+            _add("amazonfinds")
+    else:
+        _add(deal.merchant)
+        _add("ofertas")
+
+    # 2. Marca detectada en el título (máx 2)
+    brand_hits = 0
+    for kw, tag in BRAND_HASHTAG_MAP.items():
+        if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", text):
+            _add(tag)
+            brand_hits += 1
+            if brand_hits >= 2:
+                break
+
+    # 3. Tipo de producto específico (máx 2)
+    prod_hits = 0
+    for keywords, prod_tags in PRODUCT_TYPE_HASHTAGS:
+        if any(k in text for k in keywords):
+            for pt in prod_tags:
+                _add(pt)
+            prod_hits += 1
+            if prod_hits >= 2:
+                break
+
+    # 4. Etiquetas de descuento fuerte / urgencia
+    if deal.discount_pct and deal.discount_pct >= 50:
+        _add("minimohistorico")
+        _add("descuentazo")
+    elif deal.discount_pct and deal.discount_pct >= 30:
+        _add("ofertasdeldia")
+
+    # 5. Hashtags de categoría
+    for cat_tag in CATEGORY_HASHTAGS.get(deal.category, CATEGORY_HASHTAGS["otros_top"]):
+        _add(cat_tag)
+
+    # 6. Relleno viral España + plataforma
+    base_viral = [
+        "chollosespana",
+        "ofertas",
+        "descuentos",
+        "ahorro",
+        "ofertashoy",
+        "amazonespana",
+        settings.brand_name.lower(),
+    ]
+    if platform in ("youtube_desc", "youtube_api"):
+        base_viral.insert(0, "shorts")
+    elif platform == "tiktok":
+        base_viral.insert(0, "parati")
+    elif platform == "instagram":
+        base_viral.insert(0, "reelsespana")
+
+    for t in base_viral:
+        _add(t)
+
+    limit = PLATFORM_TAG_LIMITS.get(platform, 8)
+    result = tags[:limit]
+    if platform == "youtube_desc" and "shorts" not in result and result:
+        result[-1] = "shorts"
+    return result
+
+
+def format_hashtags(tags: list[str]) -> str:
+    return " ".join(f"#{t}" for t in tags if t)
 
 LEADING_CLICKBAIT_RE = re.compile(
     r"^\s*(?:¡?\s*(?:ofert[oó]n|preciazo|chollazo|chollo|descuento|rebaja|bajada|m[ií]nimo(?:\s+hist[oó]rico)?)(?:\s+(?:en\s+)?amazon)?\s*[!¡:\-–—]+)+\s*",
@@ -116,7 +346,44 @@ def build_telegram_html(deal: Deal, settings: Settings) -> str:
         )
 
     lines.append("")
-    lines.append(f"<i>#{deal.category} #chollos #{settings.brand_name.lower()}</i>")
+    tg_tags = format_hashtags(build_smart_hashtags(deal, settings, platform="telegram"))
+    lines.append(f"<i>{tg_tags}</i>")
+    return "\n".join(lines)
+
+
+def build_facebook_photo_caption(deal: Deal, settings: Settings) -> str:
+    """Copy de alta conversión para publicaciones con foto + enlace directo de afiliado en Facebook."""
+    badge = _headline_badge(deal)
+    short_name = humanize_product_title(deal.title, max_chars=72)
+    price_now = format_eur(deal.price) or "OFERTA"
+    price_old = format_eur(deal.old_price)
+    pct = f" (-{deal.discount_pct}%)" if deal.discount_pct else ""
+    lines = [
+        f"{badge} · {deal.category_emoji} {deal.category_label}",
+        "",
+        f"🔥 {short_name}",
+    ]
+    if deal.price is not None and deal.old_price is not None and deal.old_price > deal.price:
+        lines.append(f"💶 AHORA: {price_now} (antes {price_old}){pct}")
+        if deal.savings_eur and deal.savings_eur >= 5:
+            lines.append(f"✨ Te ahorras {format_eur(deal.savings_eur)} hoy")
+    elif deal.price is not None:
+        lines.append(f"💶 Precio hoy: {price_now}")
+
+    lines.extend(
+        [
+            "",
+            f"🛒 Enlace directo en {deal.merchant}: {deal.target_url}",
+            "",
+            "👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba de precio.",
+        ]
+    )
+    if settings.telegram_channel_url and "TU_CANAL" not in settings.telegram_channel_url:
+        lines.append(f"📲 Alertas al minuto en Telegram: {settings.telegram_channel_url}")
+    if settings.site_url and "TU-USUARIO" not in settings.site_url:
+        lines.append(f"🌐 Catálogo completo hoy: {settings.site_url}")
+    lines.append("")
+    lines.append(format_hashtags(build_smart_hashtags(deal, settings, platform="facebook")))
     return "\n".join(lines)
 
 
@@ -131,7 +398,7 @@ def build_x_post(deal: Deal, settings: Settings) -> str:
         price_part = f"\n💶 {format_eur(deal.price)}"
 
     url = deal.target_url
-    tags = "#chollos #ofertas #amazon" if deal.merchant.lower() == "amazon" else "#chollos #ofertas"
+    tags = format_hashtags(build_smart_hashtags(deal, settings, platform="x"))
     prefix = f"{badge}\n"
     suffix = f"{price_part}\n🛒 {url}\n{tags}"
 
@@ -214,6 +481,8 @@ def build_short_script(deal: Deal, settings: Settings) -> dict[str, str]:
         desc_lines.append(f"📲 Alertas al instante en Telegram: {settings.telegram_channel_url}")
     if settings.site_url and "TU-USUARIO" not in settings.site_url:
         desc_lines.append(f"🌐 Todos los chollos de hoy: {settings.site_url}")
+    yt_desc_tags = format_hashtags(build_smart_hashtags(deal, settings, platform="youtube_desc"))
+    yt_api_tags = build_smart_hashtags(deal, settings, platform="youtube_api")
     desc_lines.extend(
         [
             "",
@@ -221,7 +490,7 @@ def build_short_script(deal: Deal, settings: Settings) -> dict[str, str]:
             "Los precios pueden variar en cualquier momento.",
             "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
             "",
-            "#chollos #ofertas #amazon #descuentos #ahorro #shorts",
+            yt_desc_tags,
         ]
     )
 
@@ -235,6 +504,7 @@ def build_short_script(deal: Deal, settings: Settings) -> dict[str, str]:
         "voiceover": voiceover,
         "youtube_title": yt_title,
         "youtube_description": "\n".join(desc_lines),
+        "youtube_tags": yt_api_tags,
         "pinterest_title": f"{pct_tag}{short_name}"[:98],
         "pinterest_description": (
             f"Oferta detectada en {deal.merchant}: {short_name}. "
