@@ -340,7 +340,17 @@
     "chollometro_nuevos_243a5d6a338761",
     "chollometro_populares_18999e7cf4574f",
     "chollometro_populares_1ea080341e0d8c",
-    "chollometro_populares_1c1adb41893c8a"
+    "chollometro_populares_1c1adb41893c8a",
+    "ofertitas_971d17035154c2",
+    "ofertitas_7e3edd41f488e4",
+    "ofertitas_d79677bf2ee359",
+    "ofertitas_7a9f90fa37c8ff",
+    "chollometro_populares_9eb2b24d856c18",
+    "chollometro_populares_0fb8a0c45b31e6",
+    "chollometro_populares_51e1d1457782cc",
+    "chollometro_populares_1ed669e48ffc73",
+    "chollometro_populares_c91d4906a0113f",
+    "chollometro_populares_fba0f430c11b5d"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -400,9 +410,87 @@
     "B0D6GC21W1",
     "B007WVICK0",
     "B0H7K1XGBS",
-    "B0FD73WXTL"
+    "B0FD73WXTL",
+    "B0H6XTP84C",
+    "B01N56N8PE",
+    "B0G2D3H5JV"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_populares_fba0f430c11b5d",
+      "title": "Merrell Men's Morphlite Zapatillas de Trail Running. Tallas: 42 al 48. También en blanco",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/merrell-mens-morphlite-zapatillas-de-trail-running-2124579?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=merrell-mens-morphlite-zapatillas-de-trail-running-2124579",
+      "affiliate_url": "https://www.amazon.es/dp/B0G2D3H5JV?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0G2D3H5JV",
+      "price": 55.0,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/qqbIg/2124579_1/re/1024x1024/qt/90/2124579_1.jpg",
+      "description": "55€ - Amazon Parte superior jacquard con cordones y correas 100% reciclados Botines internos para un ajuste seguro Forro de malla transpirable 100% reciclado ...",
+      "category": "deporte_salud",
+      "category_label": "Deporte y Cuidado",
+      "category_emoji": "🏃",
+      "score": 90,
+      "community_temp": 207,
+      "is_monetized": true,
+      "published_at": "2026-12-21T01:59:49+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_c91d4906a0113f",
+      "title": "Asmodee Las Mansiones de la Locura Segunda Edición Juego de Mesa Cooperativo de Investigación y Terror",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/asmodee-las-mansiones-de-la-locura-segunda-edicion-juego-de-mesa-cooperativo-de-investigacion-y-terror-2124851?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=asmodee-las-mansiones-de-la-locura-segunda-edicion-juego-de-mesa-cooperativo-de-investigacion-y-terror-2124851",
+      "affiliate_url": "https://www.amazon.es/dp/B01N56N8PE?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B01N56N8PE",
+      "price": 80.39,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/vAHv7/2124851_1/re/1024x1024/qt/90/2124851_1.jpg",
+      "description": "80,39€ - Amazon JUEGO COOPERATIVO DE TERROR Y MISTERIO: Adéntrate en las oscuras estancias de las mansiones embrujadas de Arkham en una experiencia de tablero totalmente cooper...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 269,
+      "is_monetized": true,
+      "published_at": "2026-12-21T01:59:49+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_1ed669e48ffc73",
+      "title": "Dragon's Dogma 2 Dark Arisen - PS5",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/dragons-dogma-2-dark-arisen-ps5-2124887?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=dragons-dogma-2-dark-arisen-ps5-2124887",
+      "affiliate_url": "https://www.amazon.es/dp/B0H6XTP84C?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H6XTP84C",
+      "price": 34.7,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/RDjlG/2124887_1/re/1024x1024/qt/90/2124887_1.jpg",
+      "description": "34,70€ - Amazon Este juego incluye Dragon's Dogma 2 y la expansión Dragon's Dogma 2: Dark Arisen. Comienza tu épica aún por escribir. Dragon's Dogma 2...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 94,
+      "community_temp": 274,
+      "is_monetized": true,
+      "published_at": "2026-12-21T01:59:49+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_populares_1c1adb41893c8a",
       "title": "TR-Trofeo Vision 360 ARGB Negro, Cooler CPU Aio, Refrigeración por agua CPU, Pantalla IPS 6,86 pulgadas 1280 x 480, AM4/AM5, LGA1851/1700",
@@ -1680,8 +1768,8 @@
     }
   ],
   "stats": {
-    "total_published": 51,
+    "total_published": 54,
     "total_shorts": 4,
-    "last_run_utc": "2026-12-21T00:15:47+00:00"
+    "last_run_utc": "2026-12-21T02:00:00+00:00"
   }
 }
