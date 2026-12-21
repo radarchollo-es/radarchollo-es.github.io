@@ -43,6 +43,20 @@ def _build_social_caption(deal: Deal, settings: Settings) -> str:
     )
 
 
+def _resolve_page_token(page_id: str, token: str) -> str:
+    """Si el token es un System User Token permanente, obtiene el Page Access Token al vuelo."""
+    try:
+        res = _graph_request(
+            page_id,
+            {"fields": "access_token", "access_token": token},
+            method="GET",
+            base_url=GRAPH_FB_API,
+        )
+        return str(res.get("access_token") or token)
+    except Exception:
+        return token
+
+
 def publish_to_facebook_reel(
     public_video_url: str,
     deal: Deal,
@@ -55,6 +69,7 @@ def publish_to_facebook_reel(
         print(f"[Facebook:{status}] {deal.title[:55]}...")
         return None
 
+    page_token = _resolve_page_token(settings.fb_page_id, settings.meta_access_token)
     caption = _build_social_caption(deal, settings) + f"\n\n🛒 {deal.target_url}"
     try:
         res = _graph_request(
@@ -62,7 +77,7 @@ def publish_to_facebook_reel(
             {
                 "file_url": public_video_url,
                 "description": caption,
-                "access_token": settings.meta_access_token,
+                "access_token": page_token,
             },
             method="POST",
         )
