@@ -1005,7 +1005,19 @@
     "chollometro_populares_55f5e7ad92952c",
     "chollometro_hogar_9213b525311538",
     "chollometro_populares_e804c646f64d22",
-    "chollometro_electronica_a3ac8f1856c162"
+    "chollometro_electronica_a3ac8f1856c162",
+    "chollometro_populares_858ecd5c4dcd9b",
+    "chollometro_populares_ccdc30cdfa236a",
+    "chollometro_nuevos_7318f10d05d45d",
+    "chollometro_nuevos_d12164d1985b53",
+    "chollometro_videojuegos_3259ab47371bac",
+    "chollometro_videojuegos_f9b9cfffef1b96",
+    "chollometro_populares_f63f9710866c13",
+    "chollometro_populares_09af4b0e7e2ca6",
+    "chollometro_nuevos_cbec35450ccdcc",
+    "chollometro_electronica_c1cd658cd0c409",
+    "chollometro_hogar_5b5086ab4570d8",
+    "chollometro_hogar_9d92f9211bc7f5"
   ],
   "seen_asins": [
     "B0757JMQG8",
@@ -1171,9 +1183,165 @@
     "B09Y9FJDG9",
     "B0HBR77H8S",
     "B0FDBPC1MX",
-    "B0H5QCYMTN"
+    "B0H5QCYMTN",
+    "B0HLQ4XX6Q",
+    "B0FK1FS7X4",
+    "B0G4NDYG7D",
+    "B00JLZZ19K",
+    "B0CVRVLNW1"
   ],
   "published_deals": [
+    {
+      "deal_id": "chollometro_hogar_9d92f9211bc7f5",
+      "title": "FISURA - Reloj de Cuco Degradado Menta y Rosa. Reloj de Pared Original. Con lista de nacimiento 56€",
+      "source_name": "chollometro_hogar",
+      "original_url": "https://www.chollometro.com/ofertas/fisura-reloj-de-cuco-degradado-menta-y-rosa-reloj-de-pared-original-con-lista-de-nacimiento-56eur-2126203?utm_source=rss&utm_medium=rss&utm_campaign=group-hogar-y-jardin&utm_content=fisura-reloj-de-cuco-degradado-menta-y-rosa-reloj-de-pared-original-con-lista-de-nacimiento-56eur-2126203",
+      "affiliate_url": "https://www.amazon.es/dp/B0CVRVLNW1?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0CVRVLNW1",
+      "price": 66.32,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/2hXAm/2126203_1/re/1024x1024/qt/90/2126203_1.jpg",
+      "description": "66,32€ - Amazon RELOJ DECORATIVO – Si buscas un reloj único con el que darle personalidad a tu hogar, este reloj moderno y minimalista es para ti.Y con su pájaro que sale de la casita para hacer \"pio pio\" te sacará una sonrisa cada vez que lo escuches cantar. RELOJ DE PARED COLORIDO – Con sus tonos degradados del menta",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 86,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:03+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_hogar_5b5086ab4570d8",
+      "title": "Melitta Cafetera de filtro con jarra de vidrio, Para 5 tazas de café, Single 5, Blanco, M720-1/1",
+      "source_name": "chollometro_hogar",
+      "original_url": "https://www.chollometro.com/ofertas/melitta-cafetera-de-filtro-con-jarra-de-vidrio-para-5-tazas-de-cafe-single-5-blanco-m720-11-2126342?utm_source=rss&utm_medium=rss&utm_campaign=group-hogar-y-jardin&utm_content=melitta-cafetera-de-filtro-con-jarra-de-vidrio-para-5-tazas-de-cafe-single-5-blanco-m720-11-2126342",
+      "affiliate_url": "https://www.amazon.es/dp/B00JLZZ19K?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B00JLZZ19K",
+      "price": 27.4,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/AZ0c4/2126342_1/re/1024x1024/qt/90/2126342_1.jpg",
+      "description": "27,40€ - Amazon Despiértate con una deliciosa taza de café sabroso y aromático, Depósito de agua con indicador de capacidad para 5 tazas grandes (125 ml) o 7 tazas pequeñas (85 ml) Sabor excepcional: temperatura óptima de preparación incluso en pequeñas cantidades gracias a la válvula de ajuste, Mantiene el café calien",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 86,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:03+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_electronica_c1cd658cd0c409",
+      "title": "Ventilador triple CORSAIR RS360 II 360mm Marco Unificado",
+      "source_name": "chollometro_electronica",
+      "original_url": "https://www.chollometro.com/ofertas/ventilador-triple-corsair-rs360-ii-360mm-marco-unificado-2126079?utm_source=rss&utm_medium=rss&utm_campaign=group-electronica&utm_content=ventilador-triple-corsair-rs360-ii-360mm-marco-unificado-2126079",
+      "affiliate_url": "https://www.amazon.es/dp/B0H8ZN6JT3?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0H8ZN6JT3",
+      "price": 19.95,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/Y4h3r/2126079_1/re/1024x1024/qt/90/2126079_1.jpg",
+      "description": "19,95€ - Amazon El CORSAIR RS360 II es un conjunto de ventilación para caja o radiador que integra tres ventiladores de 120 mm en un marco unificado de 360 mm , de forma que se instala como una sola pieza con solo cuatro tornillos , con control PWM de 4 pines para ajustar la velocidad desde la placa base, conexión en c",
+      "category": "hogar_cocina",
+      "category_label": "Hogar y Cocina",
+      "category_emoji": "🏠",
+      "score": 86,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:03+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_nuevos_cbec35450ccdcc",
+      "title": "Asmodee - DEWAN - Juego de Mesa estratégico, colocación y Conquista [7,4 en BGG]",
+      "source_name": "chollometro_nuevos",
+      "original_url": "https://www.chollometro.com/ofertas/asmodee-dewan-jueg-mesa-estrategico-colocacion-y-conquista-2126405?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=asmodee-dewan-jueg-mesa-estrategico-colocacion-y-conquista-2126405",
+      "affiliate_url": "https://www.amazon.es/dp/B0G4NDYG7D?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0G4NDYG7D",
+      "price": 26.69,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/AzsJ4/2126405_1/re/1024x1024/qt/90/2126405_1.jpg",
+      "description": "26,69€ - Amazon Mínimo actual en España para Dewan , 5/5 4m reviews de Amazon; novedad estratégica en español de Asmodee / Space Cowboys diseñada por Johannes Goupy ( Faraway , Pixies ) y Yoann Levet ( Turing Machine ) con ilustraciones de Arthus Pilorget ( Arcane , Klaus ). En Oferta Flash Autores y arte de primer niv",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 86,
+      "community_temp": null,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:02+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_09af4b0e7e2ca6",
+      "title": "UNO - El Señor de los Anillos",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/uno-el-senor-de-los-anillos-2125771?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=uno-el-senor-de-los-anillos-2125771",
+      "affiliate_url": "https://www.amazon.es/dp/B0FK1FS7X4?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0FK1FS7X4",
+      "price": 8.0,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/yyipc/2125771_1/re/1024x1024/qt/90/2125771_1.jpg",
+      "description": "8€ - Amazon ¡La aventura por la Tierra Media llega al clásico UNO! Esta edición especial de Mattel combina las reglas tradicionales del popular juego de cartas con perso...",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 86,
+      "community_temp": 216,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:01+00:00",
+      "channels_posted": [
+        "telegram"
+      ],
+      "short_generated": false
+    },
+    {
+      "deal_id": "chollometro_populares_f63f9710866c13",
+      "title": "ALPRO BEBIDA VEGETAL CARAMEL BARISTA 8x1L",
+      "source_name": "chollometro_populares",
+      "original_url": "https://www.chollometro.com/ofertas/alpro-bebida-vegetal-caramel-barista-8x1l-2126319?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=alpro-bebida-vegetal-caramel-barista-8x1l-2126319",
+      "affiliate_url": "https://www.amazon.es/dp/B0HLQ4XX6Q?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+      "merchant": "Amazon",
+      "asin": "B0HLQ4XX6Q",
+      "price": 15.12,
+      "old_price": null,
+      "discount_pct": null,
+      "image_url": "https://static.chollometro.com/threads/raw/OmW68/2126319_1/re/1024x1024/qt/90/2126319_1.jpg",
+      "description": "15,12€ - Amazon Bebida de avena y soja UHT, sabor caramelo, con adición de calcio y vitaminas B2, D2",
+      "category": "tecnologia_gaming",
+      "category_label": "Tecnología y Gaming",
+      "category_emoji": "⚡",
+      "score": 92,
+      "community_temp": 188,
+      "is_monetized": true,
+      "published_at": "2026-12-22T01:45:01+00:00",
+      "channels_posted": [
+        "telegram",
+        "facebook_photo"
+      ],
+      "short_generated": false
+    },
     {
       "deal_id": "chollometro_electronica_a3ac8f1856c162",
       "title": "CORSAIR iCUE LINK LX360 RGB Ventiladores PWM con Marco Unificado - 2 colores",
@@ -3429,10 +3597,10 @@
     }
   ],
   "stats": {
-    "total_published": 144,
+    "total_published": 150,
     "total_shorts": 9,
-    "last_run_utc": "2026-12-22T00:38:08+00:00",
-    "total_fb_photos": 3,
-    "last_fb_photo_utc": "2026-12-22T00:38:03+00:00"
+    "last_run_utc": "2026-12-22T01:45:41+00:00",
+    "total_fb_photos": 4,
+    "last_fb_photo_utc": "2026-12-22T01:45:36+00:00"
   }
 }
