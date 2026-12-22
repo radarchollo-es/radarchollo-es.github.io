@@ -111,8 +111,17 @@ def build_awin_url(target_url: str, merchant_id: str, awin_aff_id: str) -> str:
 
 
 def clean_url_tracking(url: str) -> str:
-    """Elimina parámetros de afiliado o tracking de terceros."""
+    """Elimina parámetros de afiliado o tracking de terceros y repara ? codificados (%3F)."""
     parsed = urllib.parse.urlparse(url)
+    # Reparar URLs de redirección que llegan con '%3F' dentro del path (p.ej. /s%3Fk%3D...)
+    if "%3f" in parsed.path.lower():
+        repaired_path = urllib.parse.unquote(parsed.path)
+        if "?" in repaired_path:
+            new_path, extra_q = repaired_path.split("?", 1)
+            combined_q = f"{extra_q}&{parsed.query}" if parsed.query else extra_q
+            parsed = parsed._replace(path=new_path, query=combined_q)
+        else:
+            parsed = parsed._replace(path=repaired_path)
     query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
     blocked_prefixes = ("utm_", "tag", "ascsubtag", "ref", "fbclid", "gclid", "aff")
     kept = [
@@ -158,6 +167,12 @@ def monetize_deal(
     if "amazon.es" in host:
         deal.merchant = "Amazon"
         cleaned = clean_url_tracking(url)
+        asin_retry = extract_asin(cleaned)
+        if asin_retry:
+            deal.asin = asin_retry
+            deal.affiliate_url = build_amazon_affiliate_url(asin_retry, settings.amazon_tag)
+            deal.is_monetized = bool(settings.amazon_tag)
+            return deal
         if settings.amazon_tag:
             sep = "&" if "?" in cleaned else "?"
             deal.affiliate_url = f"{cleaned}{sep}tag={urllib.parse.quote(settings.amazon_tag)}"

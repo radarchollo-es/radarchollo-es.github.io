@@ -190,6 +190,18 @@ class TestBotChollosCore(unittest.TestCase):
             self.assertFalse(storage.can_post_fb_photo(45))
             self.assertEqual(storage.data["stats"]["total_fb_photos"], 1)
 
+    def test_repair_encoded_question_mark_in_amazon_url(self) -> None:
+        deal = Deal(
+            deal_id="d_enc",
+            title="BAD PEOPLE Conjunto Completo",
+            source_name="test",
+            original_url="https://www.amazon.es/s%3Fk%3DBAD%2BPEOPLE%2BConjunto%2BCompleto",
+        )
+        monetize_deal(deal, self.settings, resolve_redirects=False)
+        self.assertIn("https://www.amazon.es/s?k=", deal.affiliate_url)
+        self.assertNotIn("%3F", deal.affiliate_url)
+        self.assertIn("tag=radarchollo-21", deal.affiliate_url)
+
 
 if __name__ == "__main__":
     unittest.main()
