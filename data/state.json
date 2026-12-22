@@ -4143,7 +4143,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_moda_aa171b1d42756e",
@@ -7635,11 +7635,11 @@
   ],
   "stats": {
     "total_published": 276,
-    "total_shorts": 16,
-    "last_run_utc": "2026-12-22T21:30:22+00:00",
+    "total_shorts": 17,
+    "last_run_utc": "2026-12-22T21:49:33+00:00",
     "total_fb_photos": 22,
     "last_fb_photo_utc": "2026-12-22T20:58:44+00:00",
-    "last_short_category": "hogar_cocina",
+    "last_short_category": "otros_top",
     "yt_uploads_date": "2026-12-22",
     "yt_uploads_today": 6
   }
