@@ -80,7 +80,7 @@ class DealStorage:
         return [Deal.from_dict(d) for d in self.data.get("published_deals", [])]
 
     def pick_best_deal_for_short(self, preferred_min_discount: int = 60) -> Deal | None:
-        """Elige el mejor chollo reciente para Short priorizando descuentos >= 60% con foto y precio real."""
+        """Elige el mejor chollo pendiente alternando categorías con orden y priorizando descuentos altos."""
         candidates = [
             Deal.from_dict(d)
             for d in self.data.get("published_deals", [])
@@ -88,13 +88,15 @@ class DealStorage:
         ]
         if not candidates:
             return None
+        last_cat = str(self.data.get("stats", {}).get("last_short_category", "") or "")
         candidates.sort(
             key=lambda d: (
                 d.is_monetized,
-                (d.discount_pct or 0) >= preferred_min_discount,
-                (d.discount_pct or 0) >= 45,
                 d.old_price is not None and d.price is not None,
                 bool(d.image_url),
+                (d.discount_pct or 0) >= preferred_min_discount,
+                (d.category != last_cat) if last_cat else True,
+                (d.discount_pct or 0) >= 45,
                 d.discount_pct or 0,
                 d.score,
             ),
@@ -103,13 +105,33 @@ class DealStorage:
         return candidates[0]
 
     def mark_short_generated(self, deal_id: str) -> None:
+        matched_cat = ""
         for item in self.data.get("published_deals", []):
             if item.get("deal_id") == deal_id:
                 item["short_generated"] = True
+                matched_cat = str(item.get("category") or "")
                 break
-        self.data["stats"]["total_shorts"] = int(
-            self.data["stats"].get("total_shorts", 0)
-        ) + 1
+        stats = self.data.setdefault("stats", {})
+        stats["total_shorts"] = int(stats.get("total_shorts", 0)) + 1
+        if matched_cat:
+            stats["last_short_category"] = matched_cat
+
+    def can_upload_youtube_today(self, max_daily: int = 6) -> bool:
+        """Controla cuota gratuita YouTube Data API v3 (10.000 uds/día -> máx 6 Shorts/día)."""
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        stats = self.data.get("stats", {})
+        if stats.get("yt_uploads_date") != today:
+            return True
+        return int(stats.get("yt_uploads_today", 0)) < max_daily
+
+    def record_youtube_upload_today(self) -> None:
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        stats = self.data.setdefault("stats", {})
+        if stats.get("yt_uploads_date") != today:
+            stats["yt_uploads_date"] = today
+            stats["yt_uploads_today"] = 1
+        else:
+            stats["yt_uploads_today"] = int(stats.get("yt_uploads_today", 0)) + 1
 
     def can_post_fb_photo(self, min_interval_minutes: int = 45) -> bool:
         """Evita publicar demasiadas fotos seguidas en Facebook respetando un intervalo seguro."""

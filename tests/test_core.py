@@ -202,6 +202,49 @@ class TestBotChollosCore(unittest.TestCase):
         self.assertNotIn("%3F", deal.affiliate_url)
         self.assertIn("tag=radarchollo-21", deal.affiliate_url)
 
+    def test_short_category_rotation_and_yt_quota(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = DealStorage(Path(tmp) / "state.json")
+            d1 = Deal(
+                deal_id="d_hogar",
+                title="Cafetera Top",
+                source_name="test",
+                original_url="https://www.amazon.es/dp/B000000001",
+                merchant="Amazon",
+                price=49.0,
+                old_price=120.0,
+                discount_pct=59,
+                image_url="https://example.com/1.jpg",
+                category="hogar_cocina",
+                score=95,
+                is_monetized=True,
+            )
+            d2 = Deal(
+                deal_id="d_tech",
+                title="Auriculares Top",
+                source_name="test",
+                original_url="https://www.amazon.es/dp/B000000002",
+                merchant="Amazon",
+                price=39.0,
+                old_price=95.0,
+                discount_pct=59,
+                image_url="https://example.com/2.jpg",
+                category="tecnologia_gaming",
+                score=92,
+                is_monetized=True,
+            )
+            storage.record_published(d1)
+            storage.record_published(d2)
+            storage.data["stats"]["last_short_category"] = "hogar_cocina"
+            picked = storage.pick_best_deal_for_short(preferred_min_discount=60)
+            self.assertIsNotNone(picked)
+            self.assertEqual(picked.deal_id, "d_tech")
+
+            for _ in range(6):
+                self.assertTrue(storage.can_upload_youtube_today(6))
+                storage.record_youtube_upload_today()
+            self.assertFalse(storage.can_upload_youtube_today(6))
+
 
 if __name__ == "__main__":
     unittest.main()

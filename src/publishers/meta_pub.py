@@ -6,6 +6,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 
 from ..config import Settings
 from ..copywriter import (
@@ -85,10 +86,10 @@ def publish_to_facebook_reel(
 
     # Preferir subida directa binaria multipart (100% fiable, sin redirecciones de URL)
     if video_path and video_path.exists():
+        url = f"{GRAPH_FB_VIDEO_API}/{settings.fb_page_id}/videos"
         try:
             import requests
 
-            url = f"{GRAPH_FB_VIDEO_API}/{settings.fb_page_id}/videos"
             with video_path.open("rb") as fh:
                 resp = requests.post(
                     url,
@@ -106,6 +107,49 @@ def publish_to_facebook_reel(
                 return vid_id
             print(f"[ERROR Facebook] HTTP {resp.status_code}: {resp.text[:300]}")
             return None
+        except ImportError:
+            try:
+                boundary = f"fbpart_{uuid.uuid4().hex}"
+                parts: list[bytes] = []
+                for k, v in (
+                    ("title", title),
+                    ("description", caption),
+                    ("access_token", page_token),
+                ):
+                    parts.append(
+                        f"--{boundary}\r\n"
+                        f'Content-Disposition: form-data; name="{k}"\r\n\r\n'
+                        f"{v}\r\n".encode("utf-8")
+                    )
+                parts.append(
+                    f"--{boundary}\r\n"
+                    f'Content-Disposition: form-data; name="source"; filename="{video_path.name}"\r\n'
+                    f"Content-Type: video/mp4\r\n\r\n".encode("utf-8")
+                    + video_path.read_bytes()
+                    + f"\r\n--{boundary}--\r\n".encode("utf-8")
+                )
+                body_bytes = b"".join(parts)
+                req = urllib.request.Request(
+                    url,
+                    data=body_bytes,
+                    headers={
+                        "Content-Type": f"multipart/form-data; boundary={boundary}",
+                        "Content-Length": str(len(body_bytes)),
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    res_json = json.loads(r.read().decode("utf-8"))
+                vid_id = res_json.get("id")
+                print(f"[OK Facebook] Vídeo publicado en Página RadarChollo: https://www.facebook.com/{vid_id}")
+                return str(vid_id) if vid_id else None
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="ignore")
+                print(f"[ERROR Facebook] HTTP {exc.code}: {err_body[:300]}")
+                return None
+            except Exception as exc:
+                print(f"[ERROR Facebook] {exc}")
+                return None
         except Exception as exc:
             print(f"[ERROR Facebook] {exc}")
             return None

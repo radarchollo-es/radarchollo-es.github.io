@@ -236,10 +236,16 @@ def run_short_pipeline(
     if video_path:
         published_any = False
 
-        # 1. YouTube Shorts
-        video_id = upload_youtube_short(video_path, deal, settings, dry_run=dry_run)
-        if video_id:
-            published_any = True
+        # 1. YouTube Shorts (máx 6/día para respetar cuota gratuita de 10.000 unidades/día)
+        max_yt_daily = int(settings.brand.get("max_youtube_shorts_per_day", 6))
+        if dry_run or storage.can_upload_youtube_today(max_daily=max_yt_daily):
+            video_id = upload_youtube_short(video_path, deal, settings, dry_run=dry_run)
+            if video_id:
+                published_any = True
+                if not dry_run:
+                    storage.record_youtube_upload_today()
+        else:
+            print(f"[YouTube Shorts:CUOTA] Límite diario alcanzado ({max_yt_daily}/día) -> continuando con Facebook/IG/TikTok.")
 
         # 2. Facebook Page + TikTok (subida binaria directa) + Instagram Reels (URL pública)
         if publish_to_facebook_reel(video_path, "", deal, settings, dry_run=dry_run):
