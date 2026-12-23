@@ -3211,7 +3211,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_nuevos_e1e1d129f28335",
@@ -9349,11 +9349,11 @@
   ],
   "stats": {
     "total_published": 432,
-    "total_shorts": 24,
-    "last_run_utc": "2026-12-23T21:16:29+00:00",
+    "total_shorts": 25,
+    "last_run_utc": "2026-12-23T21:50:54+00:00",
     "total_fb_photos": 43,
     "last_fb_photo_utc": "2026-12-23T20:37:34+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "otros_top",
     "yt_uploads_date": "2026-12-23",
     "yt_uploads_today": 6
   }
