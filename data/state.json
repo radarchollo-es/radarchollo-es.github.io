@@ -6607,7 +6607,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_populares_df51ad14d893e7",
@@ -8975,12 +8975,12 @@
   ],
   "stats": {
     "total_published": 378,
-    "total_shorts": 20,
-    "last_run_utc": "2026-12-23T13:26:31+00:00",
+    "total_shorts": 21,
+    "last_run_utc": "2026-12-23T14:11:21+00:00",
     "total_fb_photos": 36,
     "last_fb_photo_utc": "2026-12-23T13:26:20+00:00",
-    "last_short_category": "hogar_cocina",
+    "last_short_category": "deporte_salud",
     "yt_uploads_date": "2026-12-23",
-    "yt_uploads_today": 3
+    "yt_uploads_today": 4
   }
 }
