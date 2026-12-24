@@ -3686,7 +3686,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_electronica_74f0c01962e3c3",
@@ -9671,12 +9671,12 @@
   ],
   "stats": {
     "total_published": 504,
-    "total_shorts": 25,
-    "last_run_utc": "2026-12-24T07:57:42+00:00",
+    "total_shorts": 26,
+    "last_run_utc": "2026-12-24T08:23:08+00:00",
     "total_fb_photos": 53,
     "last_fb_photo_utc": "2026-12-24T07:57:38+00:00",
-    "last_short_category": "otros_top",
-    "yt_uploads_date": "2026-12-23",
-    "yt_uploads_today": 6
+    "last_short_category": "hogar_cocina",
+    "yt_uploads_date": "2026-12-24",
+    "yt_uploads_today": 1
   }
 }
