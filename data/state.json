@@ -4408,7 +4408,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_hogar_a255ef0e7f2639",
@@ -9817,12 +9817,12 @@
   ],
   "stats": {
     "total_published": 528,
-    "total_shorts": 27,
-    "last_run_utc": "2026-12-24T11:38:01+00:00",
+    "total_shorts": 28,
+    "last_run_utc": "2026-12-24T11:55:58+00:00",
     "total_fb_photos": 57,
     "last_fb_photo_utc": "2026-12-24T11:37:54+00:00",
-    "last_short_category": "otros_top",
+    "last_short_category": "hogar_cocina",
     "yt_uploads_date": "2026-12-24",
-    "yt_uploads_today": 2
+    "yt_uploads_today": 3
   }
 }
