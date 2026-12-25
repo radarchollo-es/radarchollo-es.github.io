@@ -4624,7 +4624,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_nuevos_9e5bcf9551e761",
@@ -10004,8 +10004,8 @@
   ],
   "stats": {
     "total_published": 768,
-    "total_shorts": 40,
-    "last_run_utc": "2026-12-25T21:14:30+00:00",
+    "total_shorts": 41,
+    "last_run_utc": "2026-12-25T21:47:13+00:00",
     "total_fb_photos": 87,
     "last_fb_photo_utc": "2026-12-25T21:14:24+00:00",
     "last_short_category": "tecnologia_gaming",
