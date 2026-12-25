@@ -3856,7 +3856,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_videojuegos_201f374fbcc820",
@@ -9990,11 +9990,11 @@
   ],
   "stats": {
     "total_published": 750,
-    "total_shorts": 39,
-    "last_run_utc": "2026-12-25T19:01:43+00:00",
+    "total_shorts": 40,
+    "last_run_utc": "2026-12-25T19:51:27+00:00",
     "total_fb_photos": 85,
     "last_fb_photo_utc": "2026-12-25T19:01:38+00:00",
-    "last_short_category": "otros_top",
+    "last_short_category": "tecnologia_gaming",
     "yt_uploads_date": "2026-12-25",
     "yt_uploads_today": 6
   }
