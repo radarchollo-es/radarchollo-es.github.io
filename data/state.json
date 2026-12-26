@@ -4292,7 +4292,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_hogar_25abc435cba18e",
@@ -10122,12 +10122,12 @@
   ],
   "stats": {
     "total_published": 912,
-    "total_shorts": 45,
-    "last_run_utc": "2026-12-26T15:08:55+00:00",
+    "total_shorts": 46,
+    "last_run_utc": "2026-12-26T15:44:37+00:00",
     "total_fb_photos": 103,
     "last_fb_photo_utc": "2026-12-26T15:08:51+00:00",
-    "last_short_category": "otros_top",
+    "last_short_category": "tecnologia_gaming",
     "yt_uploads_date": "2026-12-26",
-    "yt_uploads_today": 4
+    "yt_uploads_today": 5
   }
 }
