@@ -4308,7 +4308,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_videojuegos_3154bd655567ef",
@@ -10137,12 +10137,12 @@
   ],
   "stats": {
     "total_published": 930,
-    "total_shorts": 46,
-    "last_run_utc": "2026-12-26T17:09:58+00:00",
+    "total_shorts": 47,
+    "last_run_utc": "2026-12-26T17:43:46+00:00",
     "total_fb_photos": 104,
     "last_fb_photo_utc": "2026-12-26T16:26:55+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "hogar_cocina",
     "yt_uploads_date": "2026-12-26",
-    "yt_uploads_today": 5
+    "yt_uploads_today": 6
   }
 }
