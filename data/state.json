@@ -4785,7 +4785,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_hogar_3c91a3c8b0347a",
@@ -10315,11 +10315,11 @@
   ],
   "stats": {
     "total_published": 1134,
-    "total_shorts": 55,
-    "last_run_utc": "2026-12-27T19:35:42+00:00",
+    "total_shorts": 56,
+    "last_run_utc": "2026-12-27T19:47:25+00:00",
     "total_fb_photos": 127,
     "last_fb_photo_utc": "2026-12-27T19:00:25+00:00",
-    "last_short_category": "deporte_salud",
+    "last_short_category": "tecnologia_gaming",
     "yt_uploads_date": "2026-12-27",
     "yt_uploads_today": 6
   }
