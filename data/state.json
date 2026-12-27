@@ -6383,7 +6383,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_populares_9e514314300499",
@@ -10254,12 +10254,12 @@
   ],
   "stats": {
     "total_published": 1062,
-    "total_shorts": 51,
-    "last_run_utc": "2026-12-27T11:14:45+00:00",
+    "total_shorts": 52,
+    "last_run_utc": "2026-12-27T11:51:25+00:00",
     "total_fb_photos": 120,
     "last_fb_photo_utc": "2026-12-27T11:14:41+00:00",
-    "last_short_category": "otros_top",
+    "last_short_category": "tecnologia_gaming",
     "yt_uploads_date": "2026-12-27",
-    "yt_uploads_today": 2
+    "yt_uploads_today": 3
   }
 }
