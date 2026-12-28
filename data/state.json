@@ -7544,7 +7544,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_moda_190678e83f8d4e",
@@ -10388,12 +10388,12 @@
   ],
   "stats": {
     "total_published": 1224,
-    "total_shorts": 58,
-    "last_run_utc": "2026-12-28T09:39:25+00:00",
+    "total_shorts": 59,
+    "last_run_utc": "2026-12-28T10:14:34+00:00",
     "total_fb_photos": 139,
     "last_fb_photo_utc": "2026-12-28T09:39:21+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "deporte_salud",
     "yt_uploads_date": "2026-12-28",
-    "yt_uploads_today": 1
+    "yt_uploads_today": 2
   }
 }
