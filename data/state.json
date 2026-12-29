@@ -4369,7 +4369,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_electronica_8cb857d12b8a78",
@@ -10506,12 +10506,12 @@
   ],
   "stats": {
     "total_published": 1362,
-    "total_shorts": 66,
-    "last_run_utc": "2026-12-29T09:43:25+00:00",
+    "total_shorts": 67,
+    "last_run_utc": "2026-12-29T10:01:17+00:00",
     "total_fb_photos": 159,
     "last_fb_photo_utc": "2026-12-29T09:43:22+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "otros_top",
     "yt_uploads_date": "2026-12-29",
-    "yt_uploads_today": 1
+    "yt_uploads_today": 2
   }
 }
