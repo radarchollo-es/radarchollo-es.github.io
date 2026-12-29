@@ -20,7 +20,35 @@ from ..models import Deal
 
 GRAPH_FB_API = "https://graph.facebook.com/v21.0"
 GRAPH_FB_VIDEO_API = "https://graph-video.facebook.com/v21.0"
+GRAPH_FB_RUPLOAD_API = "https://rupload.facebook.com/video-upload/v21.0"
 GRAPH_IG_API = "https://graph.instagram.com/v21.0"
+
+
+def _post_facebook_comment(object_id: str, message: str, page_token: str) -> bool:
+    """Publica el enlace directo de afiliado en el primer comentario (evita penalización de alcance en Meta)."""
+    if not (object_id and message and page_token):
+        return False
+    try:
+        _graph_request(
+            f"{object_id}/comments",
+            {"message": message, "access_token": page_token},
+            method="POST",
+            base_url=GRAPH_FB_API,
+        )
+        print(f"[OK Facebook Comment] Enlace publicado en primer comentario de {object_id}")
+        return True
+    except Exception as exc:
+        print(f"[WARN Facebook Comment] No se pudo comentar en {object_id}: {exc}")
+        return False
+
+
+def _build_first_comment(deal: Deal, settings: Settings) -> str:
+    lines = [f"🛒 Enlace directo en {deal.merchant}: {deal.target_url}"]
+    if settings.telegram_channel_url and "TU_CANAL" not in settings.telegram_channel_url:
+        lines.append(f"📲 Alertas al minuto en Telegram: {settings.telegram_channel_url}")
+    if settings.site_url and "TU-USUARIO" not in settings.site_url:
+        lines.append(f"🌐 Todos los chollos de hoy: {settings.site_url}")
+    return "\n".join(lines)
 
 
 def _graph_request(path: str, params: dict[str, str], method: str = "POST", base_url: str = GRAPH_FB_API) -> dict:
@@ -42,13 +70,18 @@ def _build_social_caption(deal: Deal, settings: Settings, platform: str = "insta
     pct = f"-{deal.discount_pct}% " if deal.discount_pct else ""
     old_txt = f" (antes {price_old})" if price_old else ""
     tg = settings.telegram_channel_id or "@RadarChollo_es"
-    site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
     hashtags = format_hashtags(build_smart_hashtags(deal, settings, platform=platform))
+
+    if platform == "facebook":
+        cta_line = f"👇 Enlace directo en el PRIMER COMENTARIO y en Telegram ({tg})"
+    else:
+        site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
+        cta_line = f"📲 Enlace directo en nuestro Telegram ({tg}) y en la bio ({site})"
 
     return (
         f"🚨 {pct}{meta['short_name']} por {price_now}{old_txt} en {deal.merchant}\n\n"
         f"👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba.\n"
-        f"📲 Enlace directo en nuestro Telegram ({tg}) y en la bio ({site})\n\n"
+        f"{cta_line}\n\n"
         f"{hashtags}"
     )
 
@@ -74,17 +107,68 @@ def publish_to_facebook_reel(
     settings: Settings,
     dry_run: bool = False,
 ) -> str | None:
-    """Publica el vídeo-spot MP4 en la Página de Facebook (subida binaria directa a graph-video.facebook.com)."""
+    """Publica el MP4 como Facebook Reel nativo (/video_reels) con enlace en el primer comentario."""
     if dry_run or not settings.has_facebook or (not video_path and not public_video_url):
         status = "DRY-RUN" if dry_run else "SIN CONFIGURAR"
         print(f"[Facebook:{status}] {deal.title[:55]}...")
         return None
 
     page_token = _resolve_page_token(settings.fb_page_id, settings.meta_access_token)
-    caption = _build_social_caption(deal, settings, platform="facebook") + f"\n\n🛒 {deal.target_url}"
+    caption = _build_social_caption(deal, settings, platform="facebook")
+    first_comment = _build_first_comment(deal, settings)
     title = build_short_script(deal, settings)["pinterest_title"]
 
-    # Preferir subida directa binaria multipart (100% fiable, sin redirecciones de URL)
+    # 1. Intentar publicación nativa como Facebook Reel (/video_reels) -> máximo alcance orgánico
+    if video_path and video_path.exists():
+        try:
+            video_bytes = video_path.read_bytes()
+            start_res = _graph_request(
+                f"{settings.fb_page_id}/video_reels",
+                {"upload_phase": "start", "access_token": page_token},
+                method="POST",
+                base_url=GRAPH_FB_API,
+            )
+            vid_id = str(start_res.get("video_id") or "")
+            upload_url = str(start_res.get("upload_url") or f"{GRAPH_FB_RUPLOAD_API}/{vid_id}")
+            if vid_id:
+                up_req = urllib.request.Request(
+                    upload_url,
+                    data=video_bytes,
+                    headers={
+                        "Authorization": f"OAuth {page_token}",
+                        "offset": "0",
+                        "file_size": str(len(video_bytes)),
+                        "Content-Type": "application/octet-stream",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(up_req, timeout=180) as up_resp:
+                    up_json = json.loads(up_resp.read().decode("utf-8"))
+                if up_json.get("success") or up_resp.status in (200, 201):
+                    fin_res = _graph_request(
+                        f"{settings.fb_page_id}/video_reels",
+                        {
+                            "upload_phase": "finish",
+                            "video_id": vid_id,
+                            "video_state": "PUBLISHED",
+                            "description": caption,
+                            "access_token": page_token,
+                        },
+                        method="POST",
+                        base_url=GRAPH_FB_API,
+                    )
+                    if fin_res.get("success") or fin_res.get("post_id"):
+                        comment_target = str(fin_res.get("post_id") or vid_id)
+                        print(f"[OK Facebook Reel] Publicado Reel nativo: https://www.facebook.com/reel/{vid_id}")
+                        _post_facebook_comment(comment_target, first_comment, page_token)
+                        return vid_id
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="ignore")
+            print(f"[WARN Facebook Reel] HTTP {exc.code}: {err_body[:220]} -> fallback a /videos")
+        except Exception as exc:
+            print(f"[WARN Facebook Reel] {exc} -> fallback a /videos")
+
+    # 2. Fallback: subida directa binaria multipart a /videos + primer comentario con enlace
     if video_path and video_path.exists():
         url = f"{GRAPH_FB_VIDEO_API}/{settings.fb_page_id}/videos"
         try:
@@ -102,8 +186,9 @@ def publish_to_facebook_reel(
                     timeout=120,
                 )
             if resp.status_code in (200, 201):
-                vid_id = resp.json().get("id")
+                vid_id = str(resp.json().get("id") or "")
                 print(f"[OK Facebook] Vídeo publicado en Página RadarChollo: https://www.facebook.com/{vid_id}")
+                _post_facebook_comment(vid_id, first_comment, page_token)
                 return vid_id
             print(f"[ERROR Facebook] HTTP {resp.status_code}: {resp.text[:300]}")
             return None
@@ -140,9 +225,10 @@ def publish_to_facebook_reel(
                 )
                 with urllib.request.urlopen(req, timeout=180) as r:
                     res_json = json.loads(r.read().decode("utf-8"))
-                vid_id = res_json.get("id")
+                vid_id = str(res_json.get("id") or "")
                 print(f"[OK Facebook] Vídeo publicado en Página RadarChollo: https://www.facebook.com/{vid_id}")
-                return str(vid_id) if vid_id else None
+                _post_facebook_comment(vid_id, first_comment, page_token)
+                return vid_id or None
             except urllib.error.HTTPError as exc:
                 err_body = exc.read().decode("utf-8", errors="ignore")
                 print(f"[ERROR Facebook] HTTP {exc.code}: {err_body[:300]}")
@@ -281,6 +367,8 @@ def publish_deal_photo_to_facebook(
             )
             post_id = res.get("post_id") or res.get("id")
             print(f"[OK Facebook Photo] Publicado chollo con foto (id={post_id})")
+            if post_id:
+                _post_facebook_comment(str(post_id), _build_first_comment(deal, settings), page_token)
             return str(post_id) if post_id else None
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="ignore")

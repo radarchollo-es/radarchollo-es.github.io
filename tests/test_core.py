@@ -178,7 +178,8 @@ class TestBotChollosCore(unittest.TestCase):
         self.assertIn("freidoradeaire", script["youtube_tags"])
 
         fb_caption = build_facebook_photo_caption(deal, self.settings)
-        self.assertIn("https://www.amazon.es/dp/B07N8N6C85", fb_caption)
+        self.assertIn("PRIMER COMENTARIO", fb_caption)
+        self.assertNotIn("https://www.amazon.es/dp/B07N8N6C85", fb_caption)
         self.assertIn("#cosori", fb_caption)
         self.assertIn("#freidoradeaire", fb_caption)
 
@@ -239,6 +240,30 @@ class TestBotChollosCore(unittest.TestCase):
             picked = storage.pick_best_deal_for_short(preferred_min_discount=60)
             self.assertIsNotNone(picked)
             self.assertEqual(picked.deal_id, "d_tech")
+
+            # Deduplicación estricta por ASIN: marcar d_tech también bloquea otro deal_id con el mismo ASIN
+            d2.asin = "B000000002"
+            d2_dup = Deal(
+                deal_id="d_tech_dup",
+                title="Auriculares Top (otro feed)",
+                source_name="other_feed",
+                original_url="https://www.amazon.es/dp/B000000002",
+                merchant="Amazon",
+                asin="B000000002",
+                price=39.0,
+                old_price=95.0,
+                discount_pct=59,
+                image_url="https://example.com/2.jpg",
+                category="tecnologia_gaming",
+                score=99,
+                is_monetized=True,
+            )
+            storage.record_published(d2)
+            storage.record_published(d2_dup)
+            storage.mark_short_generated("d_tech")
+            next_pick = storage.pick_best_deal_for_short(preferred_min_discount=60)
+            self.assertIsNotNone(next_pick)
+            self.assertEqual(next_pick.deal_id, "d_hogar")
 
             for _ in range(6):
                 self.assertTrue(storage.can_upload_youtube_today(6))

@@ -13,6 +13,7 @@
   "max_deals_on_site": 250,
   "max_fb_photo_posts_per_run": 1,
   "fb_photo_min_interval_minutes": 45,
+  "max_youtube_shorts_per_day": 3,
   "min_score": 45,
   "min_discount_pct": 20,
   "short_preferred_min_discount": 60,
@@ -176,6 +177,7 @@
     "muestra gratis", "sorteo", "concurso", "encuesta", "cashback app",
     "solo nuevos usuarios", "código referido", "invita a un amigo",
     "clientes seleccionados", "cuentas seleccionadas",
-    "selección cazachollos", "recopilación", "segunda mano", "reacondicionado", "warehouse"
+    "selección cazachollos", "recopilación", "segunda mano", "reacondicionado", "warehouse",
+    "moda de marca en amazon", "+15 artículos", "+10 artículos", "sfp +", "stacking cable", "patch panel"
   ]
 }

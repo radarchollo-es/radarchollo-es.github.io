@@ -20,6 +20,7 @@ class DealStorage:
         self.data: dict[str, Any] = {
             "seen_ids": [],
             "seen_asins": [],
+            "short_asins": [],
             "published_deals": [],
             "stats": {
                 "total_published": 0,
@@ -80,11 +81,17 @@ class DealStorage:
         return [Deal.from_dict(d) for d in self.data.get("published_deals", [])]
 
     def pick_best_deal_for_short(self, preferred_min_discount: int = 60) -> Deal | None:
-        """Elige el mejor chollo pendiente alternando categorías con orden y priorizando descuentos altos."""
+        """Elige el mejor chollo pendiente alternando categorías, sin repetir ASIN y evitando ruido."""
+        done_asins = set(self.data.get("short_asins", []))
+        for item in self.data.get("published_deals", []):
+            if item.get("short_generated") and item.get("asin"):
+                done_asins.add(item["asin"])
+
         candidates = [
             Deal.from_dict(d)
             for d in self.data.get("published_deals", [])
             if not d.get("short_generated")
+            and (not d.get("asin") or d.get("asin") not in done_asins)
         ]
         if not candidates:
             return None
@@ -106,11 +113,22 @@ class DealStorage:
 
     def mark_short_generated(self, deal_id: str) -> None:
         matched_cat = ""
+        matched_asin = ""
         for item in self.data.get("published_deals", []):
             if item.get("deal_id") == deal_id:
                 item["short_generated"] = True
                 matched_cat = str(item.get("category") or "")
+                matched_asin = str(item.get("asin") or "")
                 break
+        if matched_asin:
+            short_asins = self.data.setdefault("short_asins", [])
+            if matched_asin not in short_asins:
+                short_asins.append(matched_asin)
+                self.data["short_asins"] = short_asins[-MAX_SEEN_IDS:]
+            # Marcar también cualquier otro registro duplicado del mismo ASIN
+            for item in self.data.get("published_deals", []):
+                if item.get("asin") == matched_asin:
+                    item["short_generated"] = True
         stats = self.data.setdefault("stats", {})
         stats["total_shorts"] = int(stats.get("total_shorts", 0)) + 1
         if matched_cat:

@@ -373,15 +373,10 @@ def build_facebook_photo_caption(deal: Deal, settings: Settings) -> str:
     lines.extend(
         [
             "",
-            f"🛒 Enlace directo en {deal.merchant}: {deal.target_url}",
-            "",
-            "👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba de precio.",
+            "👇 Te dejo el enlace directo a la oferta en el PRIMER COMENTARIO.",
+            "Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba de precio.",
         ]
     )
-    if settings.telegram_channel_url and "TU_CANAL" not in settings.telegram_channel_url:
-        lines.append(f"📲 Alertas al minuto en Telegram: {settings.telegram_channel_url}")
-    if settings.site_url and "TU-USUARIO" not in settings.site_url:
-        lines.append(f"🌐 Catálogo completo hoy: {settings.site_url}")
     lines.append("")
     lines.append(format_hashtags(build_smart_hashtags(deal, settings, platform="facebook")))
     return "\n".join(lines)
@@ -465,9 +460,20 @@ def build_short_script(deal: Deal, settings: Settings) -> dict[str, str]:
     voiceover = f"{hook_voice} {body_voice} {cta_voice}"
 
     pct_tag = f"-{deal.discount_pct}% " if deal.discount_pct else ""
-    yt_title = f"🚨 {pct_tag}{short_name} por {price_now_fmt}" if deal.price else f"🚨 {pct_tag}{short_name}"
-    if len(yt_title) > 92:
-        yt_title = yt_title[:89] + "..."
+    variant_idx = sum(ord(ch) for ch in deal.deal_id) % 4
+    if deal.price:
+        if variant_idx == 0:
+            yt_title = f"{short_name} a {price_now_fmt} ({pct_tag.strip() or 'mínimo'})"
+        elif variant_idx == 1:
+            yt_title = f"¿Error de precio? {short_name} por {price_now_fmt}"
+        elif variant_idx == 2:
+            yt_title = f"Bajada histórica: {short_name} ({price_now_fmt})"
+        else:
+            yt_title = f"{pct_tag}{short_name} hoy por {price_now_fmt}"
+    else:
+        yt_title = f"{pct_tag}{short_name}"
+    if len(yt_title) > 90:
+        yt_title = yt_title[:87] + "..."
     yt_title = f"{yt_title} #Shorts"
 
     desc_lines = [
