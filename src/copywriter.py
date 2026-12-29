@@ -373,10 +373,15 @@ def build_facebook_photo_caption(deal: Deal, settings: Settings) -> str:
     lines.extend(
         [
             "",
-            "👇 Te dejo el enlace directo a la oferta en el PRIMER COMENTARIO.",
-            "Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba de precio.",
+            f"🛒 Enlace directo en {deal.merchant}: {deal.target_url}",
+            "",
+            "👇 Guarda este chollo, menciona a quien lo necesite y comparte antes de que suba de precio.",
         ]
     )
+    if settings.telegram_channel_url and "TU_CANAL" not in settings.telegram_channel_url:
+        lines.append(f"📲 Alertas al minuto en Telegram: {settings.telegram_channel_url}")
+    if settings.site_url and "TU-USUARIO" not in settings.site_url:
+        lines.append(f"🌐 Catálogo completo hoy: {settings.site_url}")
     lines.append("")
     lines.append(format_hashtags(build_smart_hashtags(deal, settings, platform="facebook")))
     return "\n".join(lines)

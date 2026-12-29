@@ -73,7 +73,8 @@ def _build_social_caption(deal: Deal, settings: Settings, platform: str = "insta
     hashtags = format_hashtags(build_smart_hashtags(deal, settings, platform=platform))
 
     if platform == "facebook":
-        cta_line = f"👇 Enlace directo en el PRIMER COMENTARIO y en Telegram ({tg})"
+        site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
+        cta_line = f"🛒 Enlace directo: {deal.target_url}\n📲 Telegram ({tg}) · Web: {site}"
     else:
         site = (settings.site_url or "https://radarchollo-es.github.io").replace("https://", "")
         cta_line = f"📲 Enlace directo en nuestro Telegram ({tg}) y en la bio ({site})"

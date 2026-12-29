@@ -178,8 +178,7 @@ class TestBotChollosCore(unittest.TestCase):
         self.assertIn("freidoradeaire", script["youtube_tags"])
 
         fb_caption = build_facebook_photo_caption(deal, self.settings)
-        self.assertIn("PRIMER COMENTARIO", fb_caption)
-        self.assertNotIn("https://www.amazon.es/dp/B07N8N6C85", fb_caption)
+        self.assertIn("https://www.amazon.es/dp/B07N8N6C85", fb_caption)
         self.assertIn("#cosori", fb_caption)
         self.assertIn("#freidoradeaire", fb_caption)
 
