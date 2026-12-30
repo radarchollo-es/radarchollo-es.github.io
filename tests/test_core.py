@@ -82,7 +82,11 @@ class TestBotChollosCore(unittest.TestCase):
         self.assertEqual(d.price, 79.99)
         self.assertEqual(d.old_price, 139.99)
         self.assertEqual(d.discount_pct, 43)
+        # Con 43% y sin temperatura alta se descarta; si es superventas (>=250°), pasa la doble puerta TOP
         monetize_deal(d, self.settings, resolve_redirects=False)
+        ok_low, _ = classify_and_score(d, self.settings, source_weight=18)
+        self.assertFalse(ok_low)
+        d.community_temp = 320
         ok, reason = classify_and_score(d, self.settings, source_weight=18)
         self.assertTrue(ok, reason)
         self.assertEqual(d.category, "hogar_cocina")
@@ -268,6 +272,27 @@ class TestBotChollosCore(unittest.TestCase):
                 self.assertTrue(storage.can_upload_youtube_today(6))
                 storage.record_youtube_upload_today()
             self.assertFalse(storage.can_upload_youtube_today(6))
+
+            # Cupo diario estricto de 3 chollos TOP/día
+            self.assertEqual(storage.remaining_deals_quota_today(3), 3)
+            for _ in range(3):
+                storage.record_deal_published_today()
+            self.assertEqual(storage.remaining_deals_quota_today(3), 0)
+
+    def test_top_gate_accepts_mega_discount_without_temp(self) -> None:
+        deal = Deal(
+            deal_id="d_mega60",
+            title="COSORI Freidora de Aire 5.5L",
+            source_name="test",
+            original_url="https://www.amazon.es/dp/B07N8N6C85",
+            price=55.0,
+            old_price=139.99,
+            image_url="https://example.com/cosori.jpg",
+        )
+        monetize_deal(deal, self.settings, resolve_redirects=False)
+        ok, reason = classify_and_score(deal, self.settings, source_weight=16)
+        self.assertTrue(ok, reason)
+        self.assertGreaterEqual(deal.discount_pct or 0, 55)
 
 
 if __name__ == "__main__":

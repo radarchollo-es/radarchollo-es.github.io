@@ -29,11 +29,23 @@ def classify_and_score(
         if deal.price > max_price:
             return False, f"precio demasiado alto ({deal.price}€ > {max_price}€)"
 
-    # 3. Recalcular descuento
+    # 3. Recalcular descuento y aplicar doble puerta TOP (mucho descuento O superventas muy caliente)
     deal.compute_discount()
     min_discount = int(brand.get("min_discount_pct", 15))
+    top_discount = int(brand.get("top_discount_threshold", 55))
+    top_temp = int(brand.get("top_sales_temp_threshold", 250))
+
     if deal.discount_pct is not None and deal.discount_pct < min_discount:
         return False, f"descuento insuficiente ({deal.discount_pct}% < {min_discount}%)"
+
+    # Regla de curación TOP: solo pasa si tiene MUCHO descuento (>=55%) O MUCHAS VENTAS/HYPE (temp >= 250°)
+    is_mega_discount = (deal.discount_pct or 0) >= top_discount
+    is_high_sales_viral = (deal.community_temp or 0) >= top_temp
+    if not (is_mega_discount or is_high_sales_viral):
+        return (
+            False,
+            f"no alcanza nivel TOP (dto={deal.discount_pct}% < {top_discount}% y temp={deal.community_temp} < {top_temp}°)",
+        )
 
     # 4. Clasificar categoría por nicho
     categories: dict[str, Any] = brand.get("categories", {})

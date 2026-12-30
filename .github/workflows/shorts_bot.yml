@@ -2,9 +2,8 @@ name: RadarChollo — Fábrica Automática de YouTube Shorts
 
 on:
   schedule:
-    # 4 vídeo-spots automáticos al día en horario prime España (~09:17, 13:17, 17:17 y 20:17)
-    # YouTube sube 3/día (evita filtro anti-spam en cuenta nueva) y Facebook Reels los 4 completos
-    - cron: "17 8,12,16,19 * * *"
+    # 3 vídeo-spots al día sincronizados 1:1 con los 3 chollos TOP (~09:35, 14:35 y 19:35 España)
+    - cron: "35 8,13,18 * * *"
   workflow_dispatch:
 
 permissions:

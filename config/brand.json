@@ -1,6 +1,6 @@
 {
   "brand_name": "RadarChollo",
-  "tagline": "Chollos reales y mínimos históricos de Hogar, Cocina y Tecnología — actualizados cada 20 min",
+  "tagline": "Solo los 3 mejores chollos reales del día en Amazon España — superventas y bajadas históricas",
   "niche": "hogar_tech",
   "language": "es",
   "currency": "€",
@@ -9,15 +9,18 @@
   "youtube_channel_url": "https://www.youtube.com/@RadarChollo-es",
   "x_profile_url": "",
   "pinterest_profile_url": "",
-  "max_deals_per_run": 6,
-  "max_deals_on_site": 250,
+  "max_deals_per_run": 1,
+  "max_deals_per_day": 3,
+  "max_deals_on_site": 60,
   "max_fb_photo_posts_per_run": 1,
-  "fb_photo_min_interval_minutes": 45,
+  "fb_photo_min_interval_minutes": 180,
   "max_youtube_shorts_per_day": 3,
-  "min_score": 45,
-  "min_discount_pct": 20,
-  "short_preferred_min_discount": 60,
-  "min_price_eur": 8.0,
+  "min_score": 70,
+  "min_discount_pct": 15,
+  "top_discount_threshold": 55,
+  "top_sales_temp_threshold": 250,
+  "short_preferred_min_discount": 55,
+  "min_price_eur": 12.0,
   "max_price_eur": 1500.0,
   "prefer_amazon": true,
   "only_monetized_when_live": true,
@@ -178,6 +181,7 @@
     "solo nuevos usuarios", "código referido", "invita a un amigo",
     "clientes seleccionados", "cuentas seleccionadas",
     "selección cazachollos", "recopilación", "segunda mano", "reacondicionado", "warehouse",
-    "moda de marca en amazon", "+15 artículos", "+10 artículos", "sfp +", "stacking cable", "patch panel"
+    "moda de marca en amazon", "+15 artículos", "+10 artículos", "sfp +", "stacking cable", "patch panel",
+    "diadema", "corona para el pelo", "repuesto genérico", "soporte de estante", "chasis rc"
   ]
 }

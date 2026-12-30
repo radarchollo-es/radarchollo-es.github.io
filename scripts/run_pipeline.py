@@ -119,10 +119,27 @@ def run_deals_pipeline(
 
         approved.append(deal)
 
-    # Ordenar por mejor combinación: monetizado + score + descuento
-    approved.sort(key=lambda d: (d.is_monetized, d.score, d.discount_pct or 0), reverse=True)
-    max_per_run = int(settings.brand.get("max_deals_per_run", 3))
-    selected = approved[: (len(approved) if demo else max_per_run)]
+    # Ordenar por mejor combinación: monetizado + imagen real + score + (superventas o mega-descuento)
+    approved.sort(
+        key=lambda d: (
+            d.is_monetized,
+            bool(d.image_url),
+            d.old_price is not None and d.price is not None,
+            d.score,
+            max(d.discount_pct or 0, min(95, (d.community_temp or 0) // 6)),
+        ),
+        reverse=True,
+    )
+    max_per_run = int(settings.brand.get("max_deals_per_run", 1))
+    max_per_day = int(settings.brand.get("max_deals_per_day", 3))
+    if demo:
+        selected = approved
+    else:
+        remaining_today = storage.remaining_deals_quota_today(max_daily=max_per_day)
+        limit_now = min(max_per_run, remaining_today)
+        if limit_now <= 0:
+            print(f"▶ Cupo diario de chollos TOP alcanzado ({max_per_day}/día). No se publica relleno.")
+        selected = approved[:limit_now]
 
     print(f"▶ Chollos aprobados: {len(approved)} | Seleccionados para publicar: {len(selected)}")
 
@@ -155,8 +172,9 @@ def run_deals_pipeline(
         if not dry_run and not demo:
             storage.record_published(
                 deal,
-                max_deals_on_site=int(settings.brand.get("max_deals_on_site", 250)),
+                max_deals_on_site=int(settings.brand.get("max_deals_on_site", 60)),
             )
+            storage.record_deal_published_today()
 
         print(
             f"  ✅ [Score {deal.score}] {deal.title[:65]} | "

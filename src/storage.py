@@ -151,6 +151,24 @@ class DealStorage:
         else:
             stats["yt_uploads_today"] = int(stats.get("yt_uploads_today", 0)) + 1
 
+    def remaining_deals_quota_today(self, max_daily: int = 3) -> int:
+        """Devuelve cuántos chollos TOP quedan por publicar hoy (máx 3/día)."""
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        stats = self.data.get("stats", {})
+        if stats.get("deals_published_date") != today:
+            return max_daily
+        used = int(stats.get("deals_published_today", 0))
+        return max(0, max_daily - used)
+
+    def record_deal_published_today(self) -> None:
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        stats = self.data.setdefault("stats", {})
+        if stats.get("deals_published_date") != today:
+            stats["deals_published_date"] = today
+            stats["deals_published_today"] = 1
+        else:
+            stats["deals_published_today"] = int(stats.get("deals_published_today", 0)) + 1
+
     def can_post_fb_photo(self, min_interval_minutes: int = 45) -> bool:
         """Evita publicar demasiadas fotos seguidas en Facebook respetando un intervalo seguro."""
         last_str = str(self.data.get("stats", {}).get("last_fb_photo_utc", "") or "")
