@@ -4426,7 +4426,8 @@
   ],
   "short_asins": [
     "B0FBGR3Z9F",
-    "B0C7L2WY7C"
+    "B0C7L2WY7C",
+    "B0B21RZQPY"
   ],
   "published_deals": [
     {
@@ -4453,7 +4454,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_electronica_1479da0e86bc95",
@@ -5941,13 +5942,13 @@
   ],
   "stats": {
     "total_published": 1502,
-    "total_shorts": 73,
-    "last_run_utc": "2026-12-30T14:04:27+00:00",
+    "total_shorts": 74,
+    "last_run_utc": "2026-12-30T14:27:02+00:00",
     "total_fb_photos": 181,
     "last_fb_photo_utc": "2026-12-30T14:04:27+00:00",
-    "last_short_category": "hogar_cocina",
+    "last_short_category": "otros_top",
     "yt_uploads_date": "2026-12-30",
-    "yt_uploads_today": 1,
+    "yt_uploads_today": 2,
     "deals_published_date": "2026-12-30",
     "deals_published_today": 2
   }
