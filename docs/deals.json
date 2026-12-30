@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "chollometro_nuevos_a63bd1bf34f3e1",
+    "title": "Zapatillas running Reebok Viva Speed hombre (Grey 4 Grey 5 Black, tallas 38.5, 39 y 40.5 EU)",
+    "source_name": "chollometro_nuevos",
+    "original_url": "https://www.chollometro.com/ofertas/zapatillas-running-reebok-viva-speed-hombre-grey-4-grey-5-black-tallas-385-39-y-405-eu-2137054?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=zapatillas-running-reebok-viva-speed-hombre-grey-4-grey-5-black-tallas-385-39-y-405-eu-2137054",
+    "affiliate_url": "https://www.amazon.es/dp/B0G27HB88Q?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0G27HB88Q",
+    "price": 24.0,
+    "old_price": 60.0,
+    "discount_pct": 60,
+    "image_url": "https://static.chollometro.com/threads/raw/izYj3/2137054_1/re/1024x1024/qt/90/2137054_1.jpg",
+    "description": "24€ - Amazon Muy buen precio en Amazon para las zapatillas de running Reebok Viva Speed Hombre en color Grey 4 Grey 5 Black : bajan a 24,00 € (-60 %) frente a su precio recomendado de 60,00 € . (Nota: el precio de 24,00 € se encuentra en las tallas 38.5 EU, 39 EU y 40.5 EU ; comprueba tu talla antes de comprar por si v",
+    "category": "deporte_salud",
+    "category_label": "Deporte y Cuidado",
+    "category_emoji": "🏃",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-30T18:56:12+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "nolodejesescapar_b42e59643cea91",
     "title": "Ofertón Amazon! Maletín Artista Pokémon Crayola 115 piezas a 12€",
     "source_name": "nolodejesescapar",
@@ -23,7 +49,7 @@
       "telegram",
       "facebook_photo"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_electronica_1479da0e86bc95",
@@ -1474,31 +1500,6 @@
     "category": "hogar_cocina",
     "category_label": "Hogar y Cocina",
     "category_emoji": "🏠",
-    "score": 100,
-    "community_temp": null,
-    "is_monetized": true,
-    "published_at": "2026-12-29T22:30:36+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_nuevos_79f3a1356e4743",
-    "title": "Pokémon Juego de Cartas Primer Compañero 30 Aniversario Vol. 2 edición en chino, cartas coleccionables del 30 aniversario",
-    "source_name": "chollometro_nuevos",
-    "original_url": "https://www.chollometro.com/ofertas/pokemon-juego-de-cartas-primer-companero-30-aniversario-vol-2-edicion-en-chino-cartas-coleccionables-del-30-aniversario-2135908?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=pokemon-juego-de-cartas-primer-companero-30-aniversario-vol-2-edicion-en-chino-cartas-coleccionables-del-30-aniversario-2135908",
-    "affiliate_url": "https://www.amazon.es/dp/B0H82Z5XX1?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0H82Z5XX1",
-    "price": 18.71,
-    "old_price": 30.47,
-    "discount_pct": 39,
-    "image_url": "https://static.chollometro.com/threads/raw/phlqL/2135908_1/re/1024x1024/qt/90/2135908_1.jpg",
-    "description": "18,71€ - Amazon Pokémon Primer Compañero 30 Aniversario Vol. 2 a precio de derribo: 18,71 €, un 39% por debajo de su precio medio de los últimos 90 días (30,47 €). Vendido por Amazon. Edición en chino. ⭐ PUNTOS CLAVE • Juego de cartas Pokémon del 30 aniversario • Volumen 2, serie Primer Compañero • Edición en chino, id",
-    "category": "tecnologia_gaming",
-    "category_label": "Tecnología y Gaming",
-    "category_emoji": "⚡",
     "score": 100,
     "community_temp": null,
     "is_monetized": true,
