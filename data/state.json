@@ -4473,7 +4473,8 @@
   "short_asins": [
     "B0FBGR3Z9F",
     "B0C7L2WY7C",
-    "B0B21RZQPY"
+    "B0B21RZQPY",
+    "B0G27HB88Q"
   ],
   "published_deals": [
     {
@@ -4500,7 +4501,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "nolodejesescapar_b42e59643cea91",
@@ -5989,13 +5990,13 @@
   ],
   "stats": {
     "total_published": 1503,
-    "total_shorts": 74,
-    "last_run_utc": "2026-12-30T18:57:06+00:00",
+    "total_shorts": 75,
+    "last_run_utc": "2026-12-30T23:20:57+00:00",
     "total_fb_photos": 182,
     "last_fb_photo_utc": "2026-12-30T18:57:06+00:00",
-    "last_short_category": "otros_top",
+    "last_short_category": "deporte_salud",
     "yt_uploads_date": "2026-12-30",
-    "yt_uploads_today": 2,
+    "yt_uploads_today": 3,
     "deals_published_date": "2026-12-30",
     "deals_published_today": 3
   }
