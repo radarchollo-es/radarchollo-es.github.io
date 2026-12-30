@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "nolodejesescapar_b42e59643cea91",
+    "title": "Ofertón Amazon! Maletín Artista Pokémon Crayola 115 piezas a 12€",
+    "source_name": "nolodejesescapar",
+    "original_url": "https://www.amazon.es/dp/B0B21RZQPY",
+    "affiliate_url": "https://www.amazon.es/dp/B0B21RZQPY?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0B21RZQPY",
+    "price": 12.0,
+    "old_price": 29.99,
+    "discount_pct": 60,
+    "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/fnac-es.png",
+    "description": "Maletín Pokémon de 115 piezas para dibujar y colorear: incluye 56 ceras, 28 rotuladores lavables, 15 lápices cortos y 15 láminas. Con asa y recomendado a partir de los 5 años. La entrada Ofertón Amazon! Maletín Artista Pokémon Crayola 115 piezas a 12€ se publicó primero en No lo dejes escapar .",
+    "category": "otros_top",
+    "category_label": "Otros Chollos Top",
+    "category_emoji": "🔥",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2026-12-30T14:03:47+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_electronica_1479da0e86bc95",
     "title": "Proyector compacto 4K UHD Acer PD1810ic LED de 1000 lúmenes",
     "source_name": "chollometro_electronica",
@@ -173,7 +199,7 @@
       "telegram",
       "facebook_photo"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_moda_6e6cef3aaadd24",
@@ -1470,31 +1496,6 @@
     "discount_pct": 39,
     "image_url": "https://static.chollometro.com/threads/raw/phlqL/2135908_1/re/1024x1024/qt/90/2135908_1.jpg",
     "description": "18,71€ - Amazon Pokémon Primer Compañero 30 Aniversario Vol. 2 a precio de derribo: 18,71 €, un 39% por debajo de su precio medio de los últimos 90 días (30,47 €). Vendido por Amazon. Edición en chino. ⭐ PUNTOS CLAVE • Juego de cartas Pokémon del 30 aniversario • Volumen 2, serie Primer Compañero • Edición en chino, id",
-    "category": "tecnologia_gaming",
-    "category_label": "Tecnología y Gaming",
-    "category_emoji": "⚡",
-    "score": 100,
-    "community_temp": null,
-    "is_monetized": true,
-    "published_at": "2026-12-29T22:30:36+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_nuevos_dec4af0163576c",
-    "title": "Cassette KMC React 11 HG Speed 11/50T negro para MTB, 11 velocidades compatible con Shimano HG, piñones de acero ligero",
-    "source_name": "chollometro_nuevos",
-    "original_url": "https://www.chollometro.com/ofertas/cassette-kmc-react-11-hg-speed-1150t-negro-para-mtb-11-velocidades-compatible-con-shimano-hg-pinones-de-acero-ligero-2135903?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=cassette-kmc-react-11-hg-speed-1150t-negro-para-mtb-11-velocidades-compatible-con-shimano-hg-pinones-de-acero-ligero-2135903",
-    "affiliate_url": "https://www.amazon.es/dp/B0CDQH9QP7?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0CDQH9QP7",
-    "price": 29.99,
-    "old_price": 50.2,
-    "discount_pct": 40,
-    "image_url": "https://static.chollometro.com/threads/raw/gtlZG/2135903_1/re/1024x1024/qt/90/2135903_1.jpg",
-    "description": "29,99€ - Amazon Cassette KMC React 11 HG Speed a precio de derribo: 29,99 €, un 40% por debajo de su precio medio de los últimos 90 días (50,20 €). Vendido por Amazon. ⭐ PUNTOS CLAVE • 11 velocidades, desarrollo 11/50T • Compatible con Shimano HG de 11 velocidades • Piñones de acero ligero para MTB • Rampa de cambio de",
     "category": "tecnologia_gaming",
     "category_label": "Tecnología y Gaming",
     "category_emoji": "⚡",
