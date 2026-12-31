@@ -4559,7 +4559,8 @@
     "B0C7L2WY7C",
     "B0B21RZQPY",
     "B0G27HB88Q",
-    "B0CG9TFYQV"
+    "B0CG9TFYQV",
+    "B0GZHBH65F"
   ],
   "published_deals": [
     {
@@ -4689,7 +4690,7 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_videojuegos_61a5f1296b74bb",
@@ -6077,13 +6078,13 @@
   ],
   "stats": {
     "total_published": 1505,
-    "total_shorts": 76,
-    "last_run_utc": "2026-12-31T14:03:43+00:00",
+    "total_shorts": 77,
+    "last_run_utc": "2026-12-31T14:28:59+00:00",
     "total_fb_photos": 184,
     "last_fb_photo_utc": "2026-12-31T14:03:43+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "hogar_cocina",
     "yt_uploads_date": "2026-12-31",
-    "yt_uploads_today": 1,
+    "yt_uploads_today": 2,
     "deals_published_date": "2026-12-31",
     "deals_published_today": 2
   }
