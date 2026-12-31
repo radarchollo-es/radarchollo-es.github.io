@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "chollometro_populares_6d324b41ca74e2",
+    "title": "Stanley 1913 Adventure Manten la cerveza fria t 0.47L - Hammertone Green",
+    "source_name": "chollometro_populares",
+    "original_url": "https://www.chollometro.com/ofertas/stanley-1913-adventure-manten-la-cerveza-fria-t-047l-hammertone-green-2138042?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=stanley-1913-adventure-manten-la-cerveza-fria-t-047l-hammertone-green-2138042",
+    "affiliate_url": "https://www.amazon.es/dp/B07PZSJDBK?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B07PZSJDBK",
+    "price": 16.8,
+    "old_price": null,
+    "discount_pct": null,
+    "image_url": "https://static.chollometro.com/threads/raw/LaLcT/2138042_1/re/1024x1024/qt/90/2138042_1.jpg",
+    "description": "16,80€ - Amazon Stanley 1913 Adventure Stacking Beer Pint 0.47L - Hammertone Green MANTIENE LA CERVEZA FRÍA: Para mantener tu cerveza con sabor, espuma...",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 100,
+    "community_temp": 255,
+    "is_monetized": true,
+    "published_at": "2026-12-31T18:51:32+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_populares_4b4d3b879c02c7",
     "title": "Placa base ASUS TUF Gaming B760M-PLUS II, LGA1700, DDR5 7800+ MT/s, PCIe 5.0, 3x M.2, LAN 2.5G",
     "source_name": "chollometro_populares",
@@ -126,7 +152,7 @@
     "channels_posted": [
       "telegram"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_videojuegos_61a5f1296b74bb",
@@ -1481,31 +1507,6 @@
     "community_temp": null,
     "is_monetized": true,
     "published_at": "2026-12-29T23:08:10+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_dca3f8cc3511f8",
-    "title": "FairyStyle Alfombra de Navidad, diseño de patchwork. 160 x 230",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/fairystyle-alfombra-de-navidad-diseno-de-patchwork-160-x-230-2135866?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=fairystyle-alfombra-de-navidad-diseno-de-patchwork-160-x-230-2135866",
-    "affiliate_url": "https://www.amazon.es/dp/B0H8YGGP5G?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0H8YGGP5G",
-    "price": 22.48,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/hMmza/2135866_1/re/1024x1024/qt/90/2135866_1.jpg",
-    "description": "22,48€ - Amazon Tamaño160 x 230 cm (Rectangular) Peso del producto4,57 kg Tipo de material de refuerzoElastómero termoplástico (TPE) ColorRed Patchwork Es r...",
-    "category": "hogar_cocina",
-    "category_label": "Hogar y Cocina",
-    "category_emoji": "🏠",
-    "score": 94,
-    "community_temp": 184,
-    "is_monetized": true,
-    "published_at": "2026-12-29T22:30:35+00:00",
     "channels_posted": [
       "telegram"
     ],
