@@ -4607,7 +4607,8 @@
     "B0B21RZQPY",
     "B0G27HB88Q",
     "B0CG9TFYQV",
-    "B0GZHBH65F"
+    "B0GZHBH65F",
+    "B0FMS3PW7P"
   ],
   "published_deals": [
     {
@@ -6121,18 +6122,18 @@
       "channels_posted": [
         "telegram"
       ],
-      "short_generated": false
+      "short_generated": true
     }
   ],
   "stats": {
     "total_published": 1506,
-    "total_shorts": 77,
-    "last_run_utc": "2026-12-31T18:52:16+00:00",
+    "total_shorts": 78,
+    "last_run_utc": "2026-12-31T19:23:05+00:00",
     "total_fb_photos": 185,
     "last_fb_photo_utc": "2026-12-31T18:52:16+00:00",
-    "last_short_category": "hogar_cocina",
+    "last_short_category": "tecnologia_gaming",
     "yt_uploads_date": "2026-12-31",
-    "yt_uploads_today": 2,
+    "yt_uploads_today": 3,
     "deals_published_date": "2026-12-31",
     "deals_published_today": 3
   }
