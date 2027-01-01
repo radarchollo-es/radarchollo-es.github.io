@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "nolodejesescapar_8c4ab74415312d",
+    "title": "Rebaja Amazon! Coche teledirigido Carrera Mario Kart Mach 8 Luigi a escala 1:18 a 22€",
+    "source_name": "nolodejesescapar",
+    "original_url": "https://www.amazon.es/dp/B07P768QLW",
+    "affiliate_url": "https://www.amazon.es/dp/B07P768QLW?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B07P768QLW",
+    "price": 22.0,
+    "old_price": 53.5,
+    "discount_pct": 59,
+    "image_url": "https://nolodejesescapar.com/wp-content/uploads/ce-logos/amazon-es.png",
+    "description": "Kart teledirigido de 25,5 cm a escala 1:18. Luigi se inclina al girar y la batería da 20 minutos de juego por carga. La entrada Rebaja Amazon! Coche teledirigido Carrera Mario Kart Mach 8 Luigi a escala 1:18 a 22€ se publicó primero en No lo dejes escapar .",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2027-01-01T13:59:58+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_bricolaje_37c14eaecc0c67",
     "title": "Sierra Fiskars para pértigas UPX82/UPX86 compatible con ramas de hasta 8 cm",
     "source_name": "chollometro_bricolaje",
@@ -23,7 +49,7 @@
       "telegram",
       "facebook_photo"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_populares_6d324b41ca74e2",
@@ -1481,31 +1507,6 @@
     "category_emoji": "🏃",
     "score": 94,
     "community_temp": 230,
-    "is_monetized": true,
-    "published_at": "2026-12-29T23:08:08+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_9dda659d8d40af",
-    "title": "Pack 2 cintas métricas Stanley Tylon (5 m y 8 m) STA998985",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/pack-2-cintas-metricas-stanley-tylon-5-m-y-8-m-sta998985-2135817?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pack-2-cintas-metricas-stanley-tylon-5-m-y-8-m-sta998985-2135817",
-    "affiliate_url": "https://www.amazon.es/dp/B01GK974GC?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B01GK974GC",
-    "price": 16.67,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/8ZWhx/2135817_1/re/1024x1024/qt/90/2135817_1.jpg",
-    "description": "16,67€ - Amazon Buen precio en Amazon para este pack de dos flexómetros de bolsillo de Stanley (modelo STA998985 ), que incluye una cinta de...",
-    "category": "hogar_cocina",
-    "category_label": "Hogar y Cocina",
-    "category_emoji": "🏠",
-    "score": 100,
-    "community_temp": 222,
     "is_monetized": true,
     "published_at": "2026-12-29T23:08:08+00:00",
     "channels_posted": [
