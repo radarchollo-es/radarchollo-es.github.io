@@ -4706,7 +4706,8 @@
     "B0CG9TFYQV",
     "B0GZHBH65F",
     "B0FMS3PW7P",
-    "B075SFVQJW"
+    "B075SFVQJW",
+    "B07P768QLW"
   ],
   "published_deals": [
     {
@@ -4733,7 +4734,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_bricolaje_37c14eaecc0c67",
@@ -6227,13 +6228,13 @@
   ],
   "stats": {
     "total_published": 1508,
-    "total_shorts": 79,
-    "last_run_utc": "2027-01-01T14:00:38+00:00",
+    "total_shorts": 80,
+    "last_run_utc": "2027-01-01T14:26:14+00:00",
     "total_fb_photos": 187,
     "last_fb_photo_utc": "2027-01-01T14:00:38+00:00",
-    "last_short_category": "tecnologia_gaming",
+    "last_short_category": "hogar_cocina",
     "yt_uploads_date": "2027-01-01",
-    "yt_uploads_today": 1,
+    "yt_uploads_today": 2,
     "deals_published_date": "2027-01-01",
     "deals_published_today": 2
   }
