@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "chollometro_populares_99f49a19ba44a0",
+    "title": "Xiaomi Watch S5 46 mm",
+    "source_name": "chollometro_populares",
+    "original_url": "https://www.chollometro.com/ofertas/xiaomi-watch-s5-46-mm-2139180?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=xiaomi-watch-s5-46-mm-2139180",
+    "affiliate_url": "https://www.amazon.es/dp/B0HFZGH91T?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0HFZGH91T",
+    "price": 129.0,
+    "old_price": null,
+    "discount_pct": null,
+    "image_url": "https://static.chollometro.com/threads/raw/Gq4YD/2139180_1/re/1024x1024/qt/90/2139180_1.jpg",
+    "description": "129€ - Amazon Reloj inteligente de Xiaomi con diseño moderno y elegante, pantalla de formato circular y acabado en color verde. Diseñado para el seguimiento de la actividad d...",
+    "category": "tecnologia_gaming",
+    "category_label": "Tecnología y Gaming",
+    "category_emoji": "⚡",
+    "score": 94,
+    "community_temp": 289,
+    "is_monetized": true,
+    "published_at": "2027-01-01T18:52:50+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "nolodejesescapar_8c4ab74415312d",
     "title": "Rebaja Amazon! Coche teledirigido Carrera Mario Kart Mach 8 Luigi a escala 1:18 a 22€",
     "source_name": "nolodejesescapar",
@@ -23,7 +49,7 @@
       "telegram",
       "facebook_photo"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_bricolaje_37c14eaecc0c67",
@@ -1482,31 +1508,6 @@
     "category_emoji": "⚡",
     "score": 86,
     "community_temp": 238,
-    "is_monetized": true,
-    "published_at": "2026-12-29T23:08:08+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_fa9f199d963b1e",
-    "title": "Zapatillas PUMA Milenio Tech Suede (Tallas 42.5, 45, 46, 47 y 48 - Varias tallas en otros colores)",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/zapatillas-puma-milenio-tech-suede-tallas-425-45-46-47-y-48-varias-tallas-en-otros-colores-2135481?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=zapatillas-puma-milenio-tech-suede-tallas-425-45-46-47-y-48-varias-tallas-en-otros-colores-2135481",
-    "affiliate_url": "https://www.amazon.es/dp/B0DJCH34H2?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0DJCH34H2",
-    "price": 30.95,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/U1kWS/2135481_1/re/1024x1024/qt/90/2135481_1.jpg",
-    "description": "30,95€ - Amazon Las zapatillas PUMA Milenio Tech Suede unisex combinan malla transpirable, detalles metálicos y estética inspirada en el running de los años 2000 para uso diari...",
-    "category": "deporte_salud",
-    "category_label": "Deporte y Cuidado",
-    "category_emoji": "🏃",
-    "score": 94,
-    "community_temp": 230,
     "is_monetized": true,
     "published_at": "2026-12-29T23:08:08+00:00",
     "channels_posted": [
