@@ -1,5 +1,31 @@
 [
   {
+    "deal_id": "chollometro_nuevos_b9213ce75bc57d",
+    "title": "Colchón Grbsy BreezeNest 150 x 190 cm (30,5 cm, Muelles Ensacados y Viscoelástica Gel) | 95,49€ con Cupón de 60€",
+    "source_name": "chollometro_nuevos",
+    "original_url": "https://www.chollometro.com/ofertas/colchon-grbsy-breezenest-150-x-190-cm-305-cm-muelles-ensacados-y-viscoelastica-gel-9549eur-con-cupon-de-60eur-2139928?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=colchon-grbsy-breezenest-150-x-190-cm-305-cm-muelles-ensacados-y-viscoelastica-gel-9549eur-con-cupon-de-60eur-2139928",
+    "affiliate_url": "https://www.amazon.es/dp/B0H5WQ1H3D?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
+    "merchant": "Amazon",
+    "asin": "B0H5WQ1H3D",
+    "price": 95.49,
+    "old_price": 289.99,
+    "discount_pct": 67,
+    "image_url": "https://static.chollometro.com/threads/raw/UrRXu/2139928_1/re/1024x1024/qt/90/2139928_1.jpg",
+    "description": "95,49€ - Amazon Mínimo de los últimos 30 días para el colchón Grbsy BreezeNest de 150 x 190 cm y 30,5 cm de grosor , que baja de su precio recomendado de 289,99 € a 155,49 € (-46%) y se queda en 95,49 € finales aplicando el cupón de 60 € visible en la ficha (un 67% de descuento total). Es una rebaja destacada frente a ",
+    "category": "hogar_cocina",
+    "category_label": "Hogar y Cocina",
+    "category_emoji": "🏠",
+    "score": 100,
+    "community_temp": null,
+    "is_monetized": true,
+    "published_at": "2027-01-02T08:48:55+00:00",
+    "channels_posted": [
+      "telegram",
+      "facebook_photo"
+    ],
+    "short_generated": false
+  },
+  {
     "deal_id": "chollometro_populares_99f49a19ba44a0",
     "title": "Xiaomi Watch S5 46 mm",
     "source_name": "chollometro_populares",
@@ -1287,7 +1313,7 @@
       "telegram",
       "facebook_photo"
     ],
-    "short_generated": false
+    "short_generated": true
   },
   {
     "deal_id": "chollometro_hogar_72e74b5fe27bdf",
@@ -1485,31 +1511,6 @@
     "community_temp": null,
     "is_monetized": true,
     "published_at": "2026-12-29T23:08:09+00:00",
-    "channels_posted": [
-      "telegram"
-    ],
-    "short_generated": false
-  },
-  {
-    "deal_id": "chollometro_populares_ebcb97ea2e291f",
-    "title": "Levi'S Red Tab Vintage tee Camiseta Hombre",
-    "source_name": "chollometro_populares",
-    "original_url": "https://www.chollometro.com/ofertas/levis-red-tab-vintage-tee-camiseta-hombre-2135816?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=levis-red-tab-vintage-tee-camiseta-hombre-2135816",
-    "affiliate_url": "https://www.amazon.es/dp/B0G4WGS6GS?tag=radarchollo07-21&linkCode=ogi&th=1&psc=1",
-    "merchant": "Amazon",
-    "asin": "B0G4WGS6GS",
-    "price": 9.99,
-    "old_price": null,
-    "discount_pct": null,
-    "image_url": "https://static.chollometro.com/threads/raw/mdole/2135816_1/re/1024x1024/qt/90/2135816_1.jpg",
-    "description": "9,99€ - Amazon LEVI'S Diseño clásico: encontramos esta prenda Levi's en una tienda vintage y nos encantó tanto que decidimos revivirla para el siglo XXI. La modelo mide 1...",
-    "category": "tecnologia_gaming",
-    "category_label": "Tecnología y Gaming",
-    "category_emoji": "⚡",
-    "score": 86,
-    "community_temp": 238,
-    "is_monetized": true,
-    "published_at": "2026-12-29T23:08:08+00:00",
     "channels_posted": [
       "telegram"
     ],
