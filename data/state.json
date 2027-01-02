@@ -4797,7 +4797,8 @@
     "B0FMS3PW7P",
     "B075SFVQJW",
     "B07P768QLW",
-    "B0FK5GFB45"
+    "B0FK5GFB45",
+    "B0H5WQ1H3D"
   ],
   "published_deals": [
     {
@@ -4824,7 +4825,7 @@
         "telegram",
         "facebook_photo"
       ],
-      "short_generated": false
+      "short_generated": true
     },
     {
       "deal_id": "chollometro_populares_99f49a19ba44a0",
@@ -6320,13 +6321,13 @@
   ],
   "stats": {
     "total_published": 1510,
-    "total_shorts": 81,
-    "last_run_utc": "2027-01-02T08:49:38+00:00",
+    "total_shorts": 82,
+    "last_run_utc": "2027-01-02T09:16:13+00:00",
     "total_fb_photos": 189,
     "last_fb_photo_utc": "2027-01-02T08:49:38+00:00",
-    "last_short_category": "otros_top",
-    "yt_uploads_date": "2027-01-01",
-    "yt_uploads_today": 3,
+    "last_short_category": "hogar_cocina",
+    "yt_uploads_date": "2027-01-02",
+    "yt_uploads_today": 1,
     "deals_published_date": "2027-01-02",
     "deals_published_today": 1
   }
